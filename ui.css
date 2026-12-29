@@ -100,7 +100,7 @@ summary{cursor:pointer;font-weight:560;padding:9px 0;color:var(--ink)}summary::m
 .linkpick,#lookup{min-width:0;flex:1;font-size:14px}
 .b{font-size:12px;border-radius:7px;padding:2px 7px;margin-left:6px;white-space:nowrap;background:var(--fill)}.b.v{color:var(--good)}.b.g{color:var(--warn)}.b.r{color:var(--bad)}
 .evidence{margin:5px 0 0;border:0;padding:0}.evidence summary{padding:0;font-weight:450;list-style:none;display:inline-block}.evidence summary::-webkit-details-marker{display:none}.evidence .b{margin:0}.evidence .b::after{content:" ›"}.evidence pre{font:inherit;white-space:pre-wrap;max-height:160px;overflow:auto}
-.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}.legend i{width:110px;height:8px;border-radius:4px;background:linear-gradient(90deg,#e25a4f,#e7c35a,#3fae78)}
+.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dim)}.legend i{width:110px;height:8px;border-radius:4px;background:linear-gradient(90deg,#d95f0e,#f0daaa,#2166be)}
 .vascular{margin:3px 0}.vascular[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
 code{background:var(--fill);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere;user-select:all}
 .shot{position:sticky;top:0;z-index:2;max-height:40vh;overflow:auto;border-radius:12px;margin:8px 0;background:#111;-webkit-overflow-scrolling:touch}
@@ -273,3 +273,15 @@ button.diffRow:hover{background:var(--fill)}
   #dayNext{position:sticky;bottom:0;box-shadow:0 12px 0 12px var(--glass-solid)}
   #side[data-view=daily] #panel{scroll-padding-bottom:80px;padding-bottom:10px}
 }
+
+/* Connections: names pinned to the body */
+#conn{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#conn g{pointer-events:auto;cursor:pointer;outline:none}
+#conn path{fill:none;stroke-width:1.8;opacity:.72;pointer-events:none}
+#conn .end{stroke:var(--glass-solid);stroke-width:1.4;pointer-events:none}
+#conn rect{fill:var(--glass-solid);stroke:var(--line)}
+#conn text{fill:var(--ink);font-size:13px;font-weight:540}
+#conn g:hover rect,#conn g:focus-visible rect{stroke:var(--acc);stroke-width:2}
+#conn g:hover path,#conn g:focus-visible path{stroke-width:3;opacity:1}
+.memo{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){#conn text{font-size:12px}}

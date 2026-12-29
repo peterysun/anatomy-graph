@@ -82,3 +82,6 @@ The owner prefers real questions. A model on the Mac writes them (`Notes.draftWi
 
 ## Using textbooks
 Facts come from books; wording does not. Each fact is written in the app's own words and links its source. Gray's 1918 is public domain and its passages may be shown. StatPearls is CC BY-NC-ND, so link to it and never copy its text into the app. OpenStax is CC BY 4.0 and must be credited.
+
+## The node map stays local
+Never draw the whole graph: it becomes a hairball. Connections shows one structure and its direct links from data the app already holds (nerve and artery supply, injury levels, the student's cards). It adds no medical facts. The 3D body stays primary, and the nodes are pinned to it. The heatmap is one score (`mastery`) shown on the body, on the nodes and on the Progress page.

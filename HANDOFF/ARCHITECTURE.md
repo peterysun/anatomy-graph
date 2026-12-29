@@ -131,3 +131,6 @@ The root remains the static app. Stage only public files using `build/stage.py`.
 ### Verification
 
 Run the default suite as in AGENTS.md. The extra environment variable `METAL=1` requests Chromium’s Mac graphics backend for an additional pass. For repeatable images run `python HANDOFF/tests/astra_walk.py after`. Pass a second path to walk a previous static version. For upgrade testing, export d1b3997 to a separate directory and run `python HANDOFF/tests/astra_offline.py /path/to/export`. The test switches static roots on a single loopback origin, then takes the browser offline. All QA uses disposable browser profiles and synthetic data.
+
+## Connections
+`connect.js` owns the `connect` view and the `#conn` SVG. `links(at)` returns two columns, `spot(x)` a point on the right side of the model, `know(x)` the heatmap score. `frame()` runs in each drawn frame so lines follow the body. `S.memo[name]` holds personal notes, `S.heat` the color switch. `quizGroup(cards, at)` in index.html runs a short quiz and returns to the view.

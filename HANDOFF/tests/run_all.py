@@ -863,6 +863,44 @@ async def check_astra_grounding(pg):
 
 
 
+async def check_connections(pg):
+    """One structure, its real links, each pinned to its own place on the right side of the body."""
+    import json
+    P=json.loads((ROOT/'parts.json').read_text())['parts']
+    assert not [p['n'] for p in P if p.get('m') and ((p['side']=='right' and p['c'][0]>15) or (p['side']=='left' and p['c'][0]<-15))],'a part is labelled with the wrong side'
+    keep=await pg.evaluate("JSON.stringify([S.cards,S.heat??null,S.memo??null,S.track])")
+    await pg.evaluate("()=>{if(['mine','cases'].includes(S.track)){S.track='nursing';buildCards()}S.cards={};S.heat=false;setView('explore')}")
+    await pg.click('#exConn');await pg.wait_for_selector('#cnName');await pg.wait_for_timeout(1400)
+    bad=await pg.evaluate("""()=>{const o=[],all=[...Object.keys(M()).map(n=>['muscle',n]),...Object.keys(G.nerves).map(n=>['nerve',n]),...arteryList().map(n=>['artery',n])];
+      for(const[kind,name]of all){const L=Connect.links({kind,name});
+        for(const x of[...L.left,...L.right]){
+          if(x.kind==='muscle'&&(!M()[x.name]||(kind==='nerve'&&!nervesOf(x.name).includes(name))||(kind==='muscle'&&!nervesOf(x.name).some(n=>nervesOf(name).includes(n)))||(kind==='artery'&&!AJ.supply[x.name].includes(name))))o.push([name,x.name]);
+          if(x.kind==='injury'&&kind==='muscle'){const[n,k]=x.name.split('|'),s=Injury.SITES[n][+k];if(s.spare==='all'||s.spare.includes(name)||!musclesOf(n).includes(name))o.push([name,x.name])}
+          const q=Connect.spot(x);if(x.kind==='muscle'&&q&&q[0]>15)o.push([name,x.name,'left side'])}}
+      return o}""")
+    assert not bad,bad[:5]
+    r=await pg.evaluate("""()=>{Connect.go({kind:'nerve',name:'ulnar nerve'});return 0}""");await pg.wait_for_timeout(1500)
+    box=await pg.evaluate("""()=>{const g=[...document.querySelectorAll('#conn g')].map(e=>e.querySelector('rect').getBoundingClientRect()),s=$('side').getBoundingClientRect().left,r=$('rail').getBoundingClientRect().right;
+      return[g.length,g.every(b=>b.left>=r&&b.right<=s&&b.top>60&&b.bottom<innerHeight),g.some((a,i)=>g.some((b,j)=>i<j&&a.left<b.right&&b.left<a.right&&a.top<b.bottom&&b.top<a.bottom))]}""")
+    assert 6<=box[0]<=16 and box[1] and not box[2],box
+    n=await pg.evaluate("$('cnName').textContent");await pg.locator('#conn g[aria-label^="Muscle"] rect').first.click();await pg.wait_for_timeout(300)
+    assert await pg.inner_text('#cnName')!=n;await pg.click('#cnBack');assert (await pg.inner_text('#cnName'))==n
+    # the heatmap colours the same nodes, from the same score the Progress page uses
+    await pg.evaluate("""()=>{for(const[m,b]of[['palmaris brevis',0],['adductor digiti',0],['set of dorsal interossei of hand',5]])CARDS.filter(c=>c.m===m).forEach(c=>S.cards[c.id]={box:b,due:0,seen:1,right:1,wrong:0})}""")
+    await pg.click('#cnHeat');await pg.wait_for_timeout(200)
+    k=await pg.evaluate("[mastery('palmaris brevis'),mastery('set of dorsal interossei of hand'),heat(0)[0]>heat(0)[2],heat(1)[2]>heat(1)[0],S.heat]");assert k==[0,1,True,True,True],k
+    await pg.screenshot(path=str(SHOTS/'connections-heat.png'))
+    # a note stays with the structure and shows on its page
+    await pg.fill('#cnMemo','Think of <b>claw</b> hand');await pg.click('#cnPage');await pg.wait_for_timeout(500)
+    assert 'Think of <b>claw</b> hand' in await pg.inner_text('.memo') and not await pg.locator('.memo b >> text=claw').count()
+    await pg.click('#cutConn');await pg.wait_for_selector('#cnQuiz');await pg.click('#cnQuiz')
+    for _ in range(10):
+        assert await pg.evaluate("G.nerves['ulnar nerve'].includes(quiz.m)");await pg.evaluate("nextCard()")
+    assert await pg.evaluate("view==='connect'&&$('cnName').textContent==='Ulnar nerve'")
+    await pg.click('#cnDone');assert await pg.evaluate("view==='explore'&&!document.querySelectorAll('#conn g').length")
+    await pg.evaluate("k=>{const[c,h,m,t]=JSON.parse(k);S.cards=c;S.heat=h||false;S.memo=m||{};S.track=t;save();buildCards()}",keep)
+
+
 async def check_offline_list(pg):
     """Every script and data file the page asks for is in the offline list or the save-on-use list."""
     import re
