@@ -1,5 +1,16 @@
 # Changelog
 
+## Astra · branch preview from v19, 2026-12-29
+
+- The opening compares the patient's two hands, with a nerve label anchored in the mesh. Explore puts a six-question session ahead of the searchable muscle index.
+- Uses warmer surfaces, quieter muscle highlights, larger controls, improved portrait framing and an interruptible camera. Empty scan and lab setup retain a neutral body. A lost WebGL context offers a reload with a warning about unsaved work.
+- Daily study alternates nerve recall, locating a muscle in 3D and simulated cases. It resumes after a reload. Corrected answers on a second try leave the first score intact.
+- Compare levels, case alternatives and Ask predictions on the same body. Reverse one observed movement to rerun the model. The answer occupies the existing details area.
+- Local note AI accepts validated quotes from Ollama or the on-demand WebLLM runtime. Rule cards remain available. AI drafts start unticked. Deck backups can include a grounded entity key.
+- The service worker upgrades v19 installations and carries over unchanged optional downloads. The public build stays static.
+
+See [Astra audit](ASTRA_AUDIT.md) and [results](ASTRA_REPORT.md).
+
 ## 2026-12-29: The living body
 Organs and beating heart, blood-flow tree with block-anywhere, nerve injury levels, needle path, CT/MRI import, female body and builds, Ask with an injury solver, generated cases, dissection, on-body names, attachments, measured neighbours and vertebral levels, fact review, first-run tour, offline save. Facts: 251 of 251 muscles complete. To return to the version before this one: `git checkout before-big-update`.
 

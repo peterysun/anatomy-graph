@@ -54,7 +54,7 @@ PASS check_dissect_and_names
     ask_heldout 19/20 first, 20/20 in the top three
     ask_unseen 15/16 first, 15/16 in the top three
 PASS check_ask
-    70 cases from 20 injuries, for example: A pianist cannot push the tongue straight out. 
+    70 cases from 20 injuries, for example: A pianist cannot push the tongue straight out.
 PASS check_quick_cases
 PASS check_review_and_intro
 PASS check_offline_list

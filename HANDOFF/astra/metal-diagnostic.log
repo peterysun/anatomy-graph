@@ -1,0 +1,143 @@
+PASS check_load_and_pick
+PASS check_cut_radial
+PASS check_variant_reversible
+PASS check_artery_tree
+PASS check_disc_mapping
+PASS check_laterality
+PASS check_cord_monotonic
+PASS check_cards_honest
+PASS check_slices
+PASS check_anki
+Fixture 30 / 30 []
+Round trips [[909, 910, 910], [1360, 1361, 1361], [1407, 1408, 1408]]
+PASS check_personal_deck
+PASS check_evidence
+Localization ranks [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+FAIL check_localization - Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("[data-rank]").first
+    - locator resolved to <button data-rank="0" class="btn small">Open simulation</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visi
+Traceback (most recent call last):
+  File "./HANDOFF/tests/run_all.py", line 863, in main
+    try: await fn(pg); print('PASS', name)
+         ^^^^^^^^^^^^
+  File "./HANDOFF/tests/run_all.py", line 199, in check_localization
+    await pg.locator('[data-rank]').first.click()
+playwright._impl._errors.TimeoutError: Locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("[data-rank]").first
+    - locator resolved to <button data-rank="0" class="btn small">Open simulation</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <dialog open="" id="graphicsLoss">…</dialog> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <dialog open="" id="graphicsLoss">…</dialog> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <dialog open="" id="graphicsLoss">…</dialog> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+FAIL check_case_review - Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#previewCase")
+    - locator resolved to <button class="btn" id="previewCase">Preview for review</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, ena
+Traceback (most recent call last):
+  File "./HANDOFF/tests/run_all.py", line 863, in main
+    try: await fn(pg); print('PASS', name)
+         ^^^^^^^^^^^^
+  File "./HANDOFF/tests/run_all.py", line 223, in check_case_review
+    await pg.click('#previewCase')
+playwright._impl._errors.TimeoutError: Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("#previewCase")
+    - locator resolved to <button class="btn" id="previewCase">Preview for review</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <dialog open="" id="graphicsLoss">…</dialog> intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <dialog open="" id="graphicsLoss">…</dialog> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <dialog open="" id="graphicsLoss">…</dialog> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "./HANDOFF/tests/run_all.py", line 863, in main
+    try: await fn(pg); print('PASS', name)
+         ^^^^^^^^^^^^
+  File "./HANDOFF/tests/run_all.py", line 236, in check_slice_practice
+    await pg.click('#plane3d')
+  File "/private/tmp/agraph-qa/lib/python3.13/site-packages/playwright/async_api/_generated.py", line 16379, in click
+    await self._impl_obj.click(
+    ...<12 lines>...
+    )
+  File "/private/tmp/agraph-qa/lib/python3.13/site-packages/playwright/_impl/page.py", line 1127, in click
+    return await self._main_frame.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<12 lines>...
+    )
+    ^
+  File "/private/tmp/agraph-qa/lib/python3.13/site-packages/playwright/_impl/frame.py", line 575, in click
+    return await self._channel.click(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+    )
+    ^
+  File "/private/tmp/agraph-qa/lib/python3.13/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/agraph-qa/lib/python3.13/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "./HANDOFF/tests/run_all.py", line 874, in <module>
+    asyncio.run(main())
+    ~~~~~~~~~~~^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/runners.py", line 123, in run
+    raise KeyboardInterrupt()
+KeyboardInterrupt

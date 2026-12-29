@@ -1,0 +1,59 @@
+PASS check_load_and_pick
+PASS check_cut_radial
+PASS check_variant_reversible
+PASS check_artery_tree
+PASS check_disc_mapping
+PASS check_laterality
+PASS check_cord_monotonic
+PASS check_cards_honest
+PASS check_slices
+PASS check_anki
+Fixture 30 / 30 []
+FAIL check_personal_deck - Page.wait_for_function: Timeout 5000ms exceeded.
+Traceback (most recent call last):
+  File "./HANDOFF/tests/run_all.py", line 859, in main
+    try: await fn(pg); print('PASS', name)
+         ^^^^^^^^^^^^
+  File "./HANDOFF/tests/run_all.py", line 115, in check_personal_deck
+    await pg.wait_for_function(expr,timeout=5000)
+playwright._impl._errors.TimeoutError: Page.wait_for_function: Timeout 5000ms exceeded.
+PASS check_evidence
+Localization ranks [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+PASS check_localization
+Distinct cases 49
+PASS check_case_review
+PASS check_slice_practice
+PASS check_tablet_controls
+PASS check_vascular_variants
+PASS check_muscle_roots
+PASS check_class_notes
+PASS check_skin_map
+PASS check_move
+PASS check_photo_notes
+PASS check_examine_patient
+PASS check_lab_practical
+PASS check_torso_layers
+PASS check_shell
+PASS check_living_blood
+PASS check_organ_facts
+PASS check_body_builds
+PASS check_needle
+PASS check_injury_levels
+PASS check_scan_reader
+PASS check_dissect_and_names
+    ask_bench 28/28 first, 28/28 in the top three
+    ask_heldout 19/20 first, 20/20 in the top three
+    ask_unseen 15/16 first, 15/16 in the top three
+PASS check_ask
+    70 cases from 20 injuries, for example: A runner cannot shrug the shoulder. They can still turn the head.
+PASS check_quick_cases
+PASS check_review_and_intro
+PASS check_astra_focus
+PASS check_astra_daily
+PASS check_astra_contrast
+Astra new stories 5 first, 6 top three of 6
+PASS check_astra_stories
+PASS check_graphics_available
+PASS check_astra_grounding
+PASS check_offline_list
+1 failed

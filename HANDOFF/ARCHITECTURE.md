@@ -104,3 +104,30 @@ vascular.js derives an alternative parent map for a single scenario. The first a
 - **Scan** (`scan.js`): everything is reordered to x to the patient's left, y to the back, z up. Checked by saving one phantom four ways and comparing hashes.
 - Source files for rebuilding (not in the repo): BodyParts3D atlas export, `ccf-releases` v2.0 `3d-vh-f-united.glb` and v1.4 `3d-vh-m-lung.glb`, MakeHuman `data/`.
 - Known limits: female muscles are refitted, not scanned; subclavian artery and anterior scalene relations are suppressed because the model's thin vessels disagree with anatomy there; collateral blood flow is not modelled.
+
+## Astra branch additions
+
+The root remains the static app. Stage only public files using `build/stage.py`. The existing classic scripts share the renderer and global graph. `daily.js`, `contrast.js` and `ai.js` are small shell scripts. `vendor/web-llm.mjs` is dynamically imported. Browser model weights and WebAssembly runtime files are downloaded by WebLLM on demand. There is no inference service in this repository.
+
+### Renderer and shell
+
+- `setView('daily')` dispatches to Daily.open. `onTap` routes body taps to Daily during spotting. A separate compare view lets Ask leave a root or nerve renderer without stale callbacks. Direct comparisons within Injure, Daily and Quick keep the original view and a return callback. Selection is on the patient’s right in the cut simulation.
+- `stopCamera` cancels translation and pending yaw. The intro label projects Injury.point through the current VP matrix. Entering a practical station cancels prior motion before surveying visible pixels. The survey and the pick pass use the same floor and vertical origin convention.
+- Contrast.snapshot temporarily selects a site to query Move.state for each muscle and restores the previous site in a finally block. The paired view paints the set of muscles with different states. Both alternatives use the same coordinates. A row focuses an individual mesh. Ask.splitter supplies a movement when one candidate predicts loss and the other predicts preservation. A missing distinction is left unresolved. Changing a finding goes through diagnose and solve again.
+
+### Local storage
+
+`anatomygraph_v1` keeps the original S.cards, S.quick and review data. An optional S.day contains version, local date, ordered items, index, picks and the original set during retries. Old saves lack this property and receive it on first use. The quiz grade operation and Daily call the same recordGrade and Quick.record functions. The session date follows local time. The underlying card interval calculation remains unchanged. A disabled automatic-fact setting invalidates an ineligible daily set. Local progress erase includes the daily and quick records. The notes deck remains independent.
+
+`anatomygraph_deck_v1` still reads version 1 backups. The optional entity_id is a graph muscle or nerve key, rechecked against the quoted line while linking. Old backups and rule cards require no rewrite. An edited card is the student's text. Only explicitly accepted drafts are persisted.
+
+### Inference boundary
+
+1. Notes.split produces normalized lines. Notes.chunks keeps short batches. Deck.scan identifies allowed keys. For local note inference the dynamic data is an array of line numbers, text and candidates. No course, file metadata, previous cards, graph facts or diagnostic history are part of that prompt.
+2. NoteAI.ollama and NoteAI.webllm return an object implementing `complete(prompt, schema)`. The system instruction is fixed. Schema enums come from the batch. The web provider pins the bundled WebLLM release and model identifier. Only model initialization needs an external asset download. Photos retain their separate vision path.
+3. The independent validator requires exactly one top-level concepts array, exact property names and types, distinct line numbers, an exact quote, a matching candidate and a bounded answer span. Invalid batches have a total budget of three attempts. The preview merges unchecked drafts with the untouched rule list. Validation never mutates the anatomy graph.
+4. The existing Ask explanation setting uses only the engine's fact strings and a local model from the filtered tag list. It cannot update scores, simulation states or graph records.
+
+### Verification
+
+Run the default suite as in AGENTS.md. The extra environment variable `METAL=1` requests Chromium’s Mac graphics backend for an additional pass. For repeatable images run `python HANDOFF/tests/astra_walk.py after`. Pass a second path to walk a previous static version. For upgrade testing, export d1b3997 to a separate directory and run `python HANDOFF/tests/astra_offline.py /path/to/export`. The test switches static roots on a single loopback origin, then takes the browser offline. All QA uses disposable browser profiles and synthetic data.

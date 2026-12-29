@@ -23,6 +23,7 @@ async def walk():
             async def shot(name,js,ms=600):
                 await p.evaluate('async()=>{'+js+'}')
                 await p.wait_for_timeout(ms)
+                if name=='slices': await p.wait_for_selector('#slc',timeout=90000)
                 stat=await p.evaluate("""()=>[panel.querySelector('h2')?.textContent, panel.scrollWidth-panel.clientWidth,panel.scrollHeight-panel.clientHeight, [...document.querySelectorAll('button')].filter(b=>b.offsetHeight&&b.offsetHeight<40).length]""")
                 print(w,name,*stat,flush=True)
                 await p.screenshot(path=str(out/f'{w}-{name}.jpg'),quality=72)
@@ -43,7 +44,10 @@ async def walk():
             if await p.evaluate("typeof Daily!=='undefined'"):
                 await shot('daily',"setView('practice');$('startDay').click()")
                 await shot('feedback',"document.querySelector('[data-daily-choice]').click()")
-                await shot('compare',"setView('cut');selectNerve('radial nerve');$('compareLevel').click()")
+                await shot('spot',"$('dayNext').click()")
+                await shot('compare',"setView('cut');selectNerve('radial nerve');$('compareLevel').click()",900)
+                await shot('alternate',"document.querySelector('[data-side-b]').click()")
+                await shot('dim',"Shell.lights('dim');setView('explore');frameRegion('all');anim0Yaw(0)",900)
             await p.close()
         await browser.close()
     srv.shutdown()
