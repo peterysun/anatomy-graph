@@ -156,8 +156,13 @@ async def check_evidence(pg):
             e=r['audit'][k]
             assert e['agree']==len(set(e['sources']))
             if status=='verified':assert e['agree']>=2,(m,k)
-            elif status=='MATCH':assert len(passages[e['gray']])>=12,(m,k)
+            elif status=='MATCH':assert (len(passages[e['gray']])>=12 if e.get('gray') else e['books']) and all(b['u'].startswith('https://') and b['t'] for b in e.get('books',[])),(m,k)
             else:assert (m,k) in review
+    # each nerve lists its muscles, and nothing still uses the misleading name for the deep head
+    M=g['muscles'];assert all(m in g['nerves'][n] for m,r in M.items() for n in r['nerve']) and all(n in M[m]['nerve'] for n,ms in g['nerves'].items() for m in ms)
+    assert M['deep head of flexor pollicis brevis']['nerve']==['ulnar nerve'] and M['superficial head of flexor pollicis brevis']['nerve']==['median nerve'] and 'flexor pollicis brevis' not in M
+    assert M['pronator quadratus']['nerve']==['anterior interosseous nerve'] and M['semimembranosus']['nerve']==['tibial nerve']
+    assert sum(s=='needs review' for r in M.values() for s in r['status'].values())<=1
     await pg.evaluate("()=>{$('track').value='pa';$('track').onchange({target:$('track')})}")
     await pg.evaluate("()=>{setView('explore');sel='teres major';renderExplore()}")
     await pg.click('details.evidence summary >> nth=0')

@@ -79,3 +79,6 @@ Setting: an operating theatre. Scrub teal is the complement of muscle red, so th
 
 ## Two ways to make cards from notes
 The owner prefers real questions. A model on the Mac writes them (`Notes.draftWith`), and each one must be backed by a single line of the student's notes. The small in-browser model only picks a phrase to hide (`Notes.hideWith`). Do not replace the first with the second.
+
+## Using textbooks
+Facts come from books; wording does not. Each fact is written in the app's own words and links its source. Gray's 1918 is public domain and its passages may be shown. StatPearls is CC BY-NC-ND, so link to it and never copy its text into the app. OpenStax is CC BY 4.0 and must be credited.

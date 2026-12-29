@@ -1,0 +1,801 @@
+{
+"date": "2026-12-29",
+"how": "AI read each page against the fact. S = StatPearls article id, O = OpenStax A&P 2e chapter 11 section, G = Gray 1918 (archive.org 101532328.nlm.nih.gov). Not a human review.",
+"checked": [
+[
+"abdominal part of pectoralis major",
+"origin",
+"S26786 O5"
+],
+[
+"adductor brevis",
+"action",
+"S36113 O6"
+],
+[
+"adductor longus",
+"insertion",
+"S32251 S32218"
+],
+[
+"adductor magnus",
+"nerve",
+"S17186"
+],
+[
+"aryepiglotticus",
+"origin",
+"S24044"
+],
+[
+"auricular muscles",
+"nerve",
+"S20828"
+],
+[
+"auricular muscles",
+"action",
+"S21549 S21543"
+],
+[
+"auricular muscles",
+"origin",
+"G S20828"
+],
+[
+"auricular muscles",
+"insertion",
+"G S21543"
+],
+[
+"buccinator",
+"action",
+"S18679"
+],
+[
+"bulbospongiosus",
+"action",
+"S29692 O4"
+],
+[
+"bulbospongiosus",
+"origin",
+"S29692 G"
+],
+[
+"bulbospongiosus",
+"insertion",
+"G S29692"
+],
+[
+"cervical rotator",
+"nerve",
+"S32133 S32138"
+],
+[
+"cervical rotator",
+"insertion",
+"S34466"
+],
+[
+"clavicular part of deltoid",
+"action",
+"S28998"
+],
+[
+"clavicular part of pectoralis major",
+"action",
+"S32396"
+],
+[
+"coccygeus",
+"action",
+"S32217"
+],
+[
+"coccygeus",
+"origin",
+"S26855"
+],
+[
+"corrugator supercilii",
+"action",
+"S36301"
+],
+[
+"deep transverse perineal",
+"insertion",
+"S675"
+],
+[
+"depressor labii inferioris",
+"action",
+"S131377"
+],
+[
+"descending part of trapezius",
+"action",
+"S28736 S30528"
+],
+[
+"diaphragm",
+"origin",
+"S20464"
+],
+[
+"extensor carpi radialis longus",
+"origin",
+"S32406"
+],
+[
+"extensor digiti minimi",
+"nerve",
+"S32559"
+],
+[
+"extensor digiti minimi",
+"insertion",
+"S32406"
+],
+[
+"extensor digitorum brevis",
+"insertion",
+"G S20675"
+],
+[
+"external anal sphincter",
+"nerve",
+"S805"
+],
+[
+"external anal sphincter",
+"origin",
+"G O4"
+],
+[
+"external urethral sphincter",
+"nerve",
+"S29289"
+],
+[
+"external urethral sphincter",
+"action",
+"S20294"
+],
+[
+"fibularis brevis",
+"action",
+"S27042"
+],
+[
+"fibularis longus",
+"action",
+"S27041 S32230"
+],
+[
+"first lumbrical of foot",
+"origin",
+"S32230 O6"
+],
+[
+"first lumbrical of foot",
+"insertion",
+"S32230 S21883"
+],
+[
+"first plantar interosseous of foot",
+"origin",
+"S30175 S32230"
+],
+[
+"flexor digiti minimi brevis of foot",
+"insertion",
+"S32230 S30175"
+],
+[
+"flexor digiti minimi brevis of hand",
+"origin",
+"S22523 S36136"
+],
+[
+"flexor digitorum brevis",
+"origin",
+"S32230"
+],
+[
+"flexor digitorum longus",
+"action",
+"S30185 S27434"
+],
+[
+"flexor digitorum superficialis",
+"action",
+"S21819 O5"
+],
+[
+"fourth lumbrical of foot",
+"origin",
+"S32230 O6"
+],
+[
+"fourth lumbrical of foot",
+"insertion",
+"S32230 S21883"
+],
+[
+"frontal belly of occipitofrontalis",
+"insertion",
+"S89284 O3"
+],
+[
+"gluteus maximus",
+"origin",
+"S32218"
+],
+[
+"gluteus medius",
+"origin",
+"S32218"
+],
+[
+"iliococcygeus",
+"nerve",
+"S24225"
+],
+[
+"iliococcygeus",
+"action",
+"S24225"
+],
+[
+"inferior oblique part of longus colli",
+"origin",
+"S32316"
+],
+[
+"innermost intercostal muscle",
+"action",
+"O4 S26786"
+],
+[
+"internal intercostal muscle",
+"action",
+"S26786 O4"
+],
+[
+"interspinalis thoracis",
+"nerve",
+"S32138"
+],
+[
+"interspinalis thoracis",
+"insertion",
+"G"
+],
+[
+"ischiocavernosus",
+"action",
+"S29692 O4"
+],
+[
+"ischiocavernosus",
+"insertion",
+"S29692"
+],
+[
+"lateral crico-arytenoid",
+"insertion",
+"S24044 S32286"
+],
+[
+"lateral head of flexor hallucis brevis",
+"origin",
+"S32230 S30175"
+],
+[
+"lateral lumbar intertransversarius",
+"nerve",
+"G"
+],
+[
+"levator anguli oris",
+"origin",
+"G S21543"
+],
+[
+"levator veli palatini",
+"origin",
+"S32194"
+],
+[
+"longissimus capitis",
+"insertion",
+"O3"
+],
+[
+"lumbar rotator",
+"nerve",
+"S32133 S32138"
+],
+[
+"lumbar rotator",
+"insertion",
+"S34466"
+],
+[
+"medial lumbar intertransversarius",
+"nerve",
+"G"
+],
+[
+"multifidus",
+"nerve",
+"S34466 S32133"
+],
+[
+"multifidus",
+"origin",
+"G"
+],
+[
+"multifidus",
+"insertion",
+"G S34466"
+],
+[
+"nasalis",
+"insertion",
+"G S32545"
+],
+[
+"obliquus capitis inferior",
+"action",
+"S78984"
+],
+[
+"obliquus capitis superior",
+"origin",
+"S29635"
+],
+[
+"occipital belly of occipitofrontalis",
+"action",
+"G"
+],
+[
+"opponens digiti minimi of hand",
+"action",
+"S22523 S36136"
+],
+[
+"opponens digiti minimi of hand",
+"origin",
+"S22523"
+],
+[
+"opponens digiti minimi of hand",
+"insertion",
+"S22523 O5"
+],
+[
+"orbicularis oris",
+"origin",
+"S21543 S26288"
+],
+[
+"orbicularis oris",
+"insertion",
+"S21543"
+],
+[
+"palmaris brevis",
+"action",
+"S22523 S36136"
+],
+[
+"piriformis",
+"nerve",
+"S32571 S32220"
+],
+[
+"platysma",
+"origin",
+"S32302"
+],
+[
+"posterior crico-arytenoid",
+"insertion",
+"S32286"
+],
+[
+"psoas minor",
+"origin",
+"S35962 S36113"
+],
+[
+"pubococcygeus",
+"nerve",
+"S24225"
+],
+[
+"pubococcygeus",
+"action",
+"S24225"
+],
+[
+"puborectalis",
+"nerve",
+"S24225"
+],
+[
+"puborectalis",
+"action",
+"S24225"
+],
+[
+"puborectalis",
+"insertion",
+"S24225"
+],
+[
+"quadratus femoris",
+"insertion",
+"S32218"
+],
+[
+"quadratus lumborum",
+"action",
+"S28131 G"
+],
+[
+"quadratus lumborum",
+"insertion",
+"S28131"
+],
+[
+"rectus abdominis",
+"nerve",
+"S28277"
+],
+[
+"rectus abdominis",
+"action",
+"S673 S32105"
+],
+[
+"rectus femoris",
+"insertion",
+"S28274"
+],
+[
+"rhomboid major",
+"action",
+"O5 S32431"
+],
+[
+"rhomboid minor",
+"action",
+"O5 S32431"
+],
+[
+"risorius",
+"origin",
+"S36306"
+],
+[
+"scalenus anterior",
+"origin",
+"S36139"
+],
+[
+"second lumbrical of foot",
+"origin",
+"S32230 O6"
+],
+[
+"second lumbrical of foot",
+"insertion",
+"S32230 S21883"
+],
+[
+"second plantar interosseous of foot",
+"origin",
+"S30175 S32230"
+],
+[
+"semispinalis capitis",
+"nerve",
+"S129128 S32133"
+],
+[
+"semispinalis capitis",
+"insertion",
+"G"
+],
+[
+"semitendinosus",
+"action",
+"S28873 O6"
+],
+[
+"set of anterior cervical intertransversarii",
+"nerve",
+"G"
+],
+[
+"set of dorsal interossei of hand",
+"origin",
+"S22523"
+],
+[
+"set of interspinales cervicis",
+"nerve",
+"S32138"
+],
+[
+"set of interspinales cervicis",
+"insertion",
+"G"
+],
+[
+"set of interspinales lumborum",
+"nerve",
+"S32138"
+],
+[
+"set of interspinales lumborum",
+"insertion",
+"G"
+],
+[
+"set of palmar interossei of hand",
+"action",
+"O5 S26548"
+],
+[
+"set of palmar interossei of hand",
+"origin",
+"O5 S26548"
+],
+[
+"set of palmar interossei of hand",
+"insertion",
+"S26548"
+],
+[
+"spinal part of deltoid",
+"action",
+"S28998"
+],
+[
+"splenius capitis",
+"nerve",
+"S34466"
+],
+[
+"splenius cervicis",
+"nerve",
+"S34466"
+],
+[
+"stapedius",
+"action",
+"S36151"
+],
+[
+"stapedius",
+"origin",
+"S26313"
+],
+[
+"sternocostal part of pectoralis major",
+"action",
+"S32424 G"
+],
+[
+"sternohyoid",
+"origin",
+"S32396"
+],
+[
+"stylohyoid",
+"action",
+"S36373 O3"
+],
+[
+"subclavius",
+"origin",
+"S32431"
+],
+[
+"superficial transverse perineal",
+"action",
+"O4"
+],
+[
+"superior oblique",
+"insertion",
+"S29709 G"
+],
+[
+"superior pharyngeal constrictor",
+"action",
+"S27102"
+],
+[
+"tensor fasciae latae",
+"origin",
+"O6 S32218"
+],
+[
+"third lumbrical of foot",
+"origin",
+"S32230 O6"
+],
+[
+"third lumbrical of foot",
+"insertion",
+"S32230 S21883"
+],
+[
+"third plantar interosseous of foot",
+"origin",
+"S30175 S32230"
+],
+[
+"thoracic rotator",
+"nerve",
+"S32133 S32138"
+],
+[
+"thoracic rotator",
+"origin",
+"S34466"
+],
+[
+"thoracic rotator",
+"insertion",
+"S34466"
+],
+[
+"thyro-arytenoid",
+"action",
+"S21480 S28281"
+],
+[
+"thyro-arytenoid",
+"insertion",
+"S24044"
+],
+[
+"tibialis posterior",
+"action",
+"S30185"
+],
+[
+"tibialis posterior",
+"origin",
+"S27434"
+],
+[
+"vastus intermedius",
+"origin",
+"S32250"
+],
+[
+"vastus medialis",
+"origin",
+"S36113"
+],
+[
+"vastus medialis",
+"insertion",
+"S28274"
+],
+[
+"vertical intermediate part of longus colli",
+"origin",
+"G"
+],
+[
+"vertical intermediate part of longus colli",
+"insertion",
+"G"
+],
+[
+"pronator quadratus",
+"nerve",
+"S22525 S17648"
+],
+[
+"semimembranosus",
+"nerve",
+"S36086 S28770"
+],
+[
+"brachioradialis",
+"action",
+"https://www.kenhub.com/en/library/anatomy/brachioradialis-muscle"
+],
+[
+"deep head of flexor pollicis brevis",
+"origin",
+"https://radiopaedia.org/articles/flexor-pollicis-brevis-muscle"
+],
+[
+"medial head of flexor hallucis brevis",
+"origin",
+" G"
+],
+[
+"opponens digiti minimi of foot",
+"action",
+"https://www.ncbi.nlm.nih.gov/books/NBK546698/"
+],
+[
+"vocalis",
+"origin",
+" G"
+],
+[
+"vocalis",
+"insertion",
+" G"
+],
+[
+"external urethral sphincter",
+"insertion",
+"https://www.ncbi.nlm.nih.gov/books/NBK538272/ https://www.ncbi.nlm.nih.gov/books/NBK537345/"
+],
+[
+"deep transverse perineal",
+"action",
+"https://radiopaedia.org/articles/85448"
+],
+[
+"cervical rotator",
+"origin",
+"https://ra.edugen.wiley.com/structure/5118/1458"
+],
+[
+"set of levatores costarum breves",
+"nerve",
+"https://radiopaedia.org/articles/levator-costarum-muscle"
+],
+[
+"set of levatores costarum longi",
+"nerve",
+"https://radiopaedia.org/articles/levator-costarum-muscle"
+],
+[
+"set of posterior cervical intertransversarii",
+"nerve",
+"https://anatomy.app/encyclopedia/intertransversarii"
+]
+],
+"changed": [
+[
+"set of palmar interossei of hand",
+"origin"
+],
+[
+"pronator quadratus",
+"nerve"
+],
+[
+"semimembranosus",
+"nerve"
+],
+[
+"orbicularis oris",
+"insertion"
+]
+],
+"open": [
+[
+"external urethral sphincter",
+"origin"
+]
+],
+"second_pass": "The owner answered the last 12 questions; each answer was then compared with a page AI opened. StatPearls gives intercostal nerves for the levatores costarum, against Radiopaedia, Kenhub and Wikipedia."
+}

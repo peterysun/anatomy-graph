@@ -35,7 +35,7 @@ C = {
 'flexor digitorum superficialis': (None, 'flexion of the fingers at the proximal interphalangeal joints; assists flexion of the wrist', 'medial epicondyle of the humerus, coronoid process of the ulna and anterior border of the radius', 'middle phalanges of the medial four fingers'),
 'flexor digitorum profundus': (None, 'flexion of the fingers at the distal interphalangeal joints; assists flexion of the wrist', 'anterior surface of the ulna and interosseous membrane', 'distal phalanges of the medial four fingers'),
 'flexor pollicis longus': (['anterior interosseous nerve'], 'flexion of the thumb at the interphalangeal joint', 'anterior surface of the radius and interosseous membrane', 'distal phalanx of the thumb'),
-'flexor pollicis brevis': (None, 'flexion of the thumb at the metacarpophalangeal joint', 'trapezoid and capitate (deep head)', 'proximal phalanx of the thumb'),
+'deep head of flexor pollicis brevis': (None, 'flexion of the thumb at the metacarpophalangeal joint', 'trapezoid and capitate (deep head)', 'proximal phalanx of the thumb'),
 'opponens pollicis': (None, 'opposition of the thumb', 'flexor retinaculum and trapezium', 'lateral side of the first metacarpal'),
 'abductor digiti minimi of hand': (None, 'abduction of the little finger', 'pisiform', 'proximal phalanx of the little finger'),
 'opponens digiti minimi of hand': (None, 'opposition of the little finger (draws the fifth metacarpal forward)', 'hook of the hamate and flexor retinaculum', 'medial side of the fifth metacarpal'),
