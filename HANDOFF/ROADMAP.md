@@ -12,13 +12,25 @@ Each item lists **why** it matters, the **simplest version that works**, and the
 3. **Check their card against the graph:** when the graph has the same fact, show *agree* or *conflict* (e.g. the user's card says "axillary nerve → teres major" and the graph says lower subscapular). Never silently "correct" the user. Show both, with the graph's source.
 4. **Teach it on the body:** every imported card gets a "Show me" action that runs the matching engine view: focus the muscle, cut the nerve, block the artery, run the lesion, jump the slice. Cards that mention no known structure stay plain text cards.
 5. **Tailor the study plan:** a "My deck" track. Spaced repetition runs on their cards. The heatmap shows coverage of their material on the body. "Gaps": structures adjacent in the graph to what they study that their deck never mentions (e.g. they have radial nerve cards but none on posterior interosseous). One tap generates graph cards for those gaps.
-6. **Optional AI pass (clearly labelled, off by default):** where the page runs inside Claude with an AI capability, or the user supplies their own API key, an LLM may propose entity links and intents for lines the deterministic linker missed. Every AI proposal needs one tap from the user before it changes anything, and it never writes a medical fact into the graph.
+6. **AI reads the notes (core feature, local-first on a Mac).** Rules handle names and links. AI does what rules can't: read messy lecture notes and slides, pull out the testable concepts, turn them into cards, map each concept to graph entities and an engine action ("Show me"), and explain a card using the body.
+   - **One provider interface** (`aiProvider.complete(prompt, schema)` → JSON) so the backend can be swapped without touching features. Ship two local providers now:
+     - **Ollama (default on Mac):** `http://localhost:11434/api/chat` with `format: "json"`. Detect it at startup (GET `/api/tags`), let the user pick an installed model (suggest `qwen2.5:7b` or `llama3.1:8b`). Document the one-time setup: `brew install ollama`, `ollama pull qwen2.5:7b`, and allowing the site's origin with `OLLAMA_ORIGINS=https://peterysun.github.io` (and `http://localhost:8765` for development). Show a clear "AI offline — using rules only" state when it's not running.
+     - **WebLLM (no install fallback):** in-browser WebGPU model (vendor `@mlc-ai/web-llm`, lazy-loaded only when chosen). Warn about the one-time download size before it starts. Desktop only.
+     - Leave stubs for later providers, **API key** (user-supplied, stored only on the device) and **hosted server**, behind the same interface. Don't build a server now.
+   - **Grounding, so the AI can't make anatomy up:** send the model only the user's text plus the list of candidate graph entities found by the rules (names, ids). Require JSON output validated against a schema (`{concepts:[{text, entity_ids[], intent, card:{front, back}, quote}]}`). Every concept must quote the user's own line it came from, and every `entity_id` must exist in the graph. Reject and retry anything else (at most twice), then fall back to rules only.
+   - **Facts stay sourced:** AI-made cards are the *user's* cards, labelled "AI-drafted from your notes." They are never written into graph.json and never change a verified fact. When an AI card disagrees with the graph, show both with the graph's source.
+   - **Human in the loop:** the student previews the AI cards (accept all, edit, or reject) before they join "My deck."
+   - **Privacy:** with the local providers nothing leaves the Mac. Say so in the UI. Any future remote provider must ask first and say exactly what is sent.
+   - **Speed:** process notes in chunks with a progress bar. Cache results by content hash so a re-import is instant.
 **Accept:**
 - importing the app's own Anki export (Progress → Export) links ≥95% of cards to the right structure (a round-trip test)
 - a 30-card fixture deck in `HANDOFF/tests/fixtures/` with deliberate errors and messy wording: ≥90% correctly linked; every planted error is flagged as a conflict
 - "Show me" works for every linked intent type (muscle, nerve cut, artery block, lesion, slice) and is covered by tests
 - all data stays on the device (localStorage or IndexedDB); nothing is uploaded; export and import of "My deck" round-trips
 - the UI says plainly which links came from rules and which from AI
+- with Ollama running, a 2-page lecture-notes fixture yields ≥15 accepted cards, every one quoting a real line and linking only to real graph ids (test with a stubbed provider in CI, and once for real on the Mac)
+- with no AI available, the import still works on rules alone, with no errors
+- switching provider (Ollama ↔ WebLLM ↔ stub) changes no feature code
 
 ## P0-1 · Multi-source fact audit
 **Why:** accuracy is the product's survival condition. One viral "this app taught me the wrong nerve" post ends it.

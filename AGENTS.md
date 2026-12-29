@@ -6,7 +6,7 @@ Anatomy Graph is a static, offline 3D anatomy PWA for clinical reasoning. The re
 
 ## Rules
 - Never invent a medical fact. Every new fact carries a nameable source; otherwise mark it `needs review` and keep it out of quizzes.
-- Keep it a static site: no server, no accounts, no runtime build step. Python is allowed in `build/` only.
+- Keep it a static site: no server, no accounts, no runtime build step. Python is allowed in `build/` only. AI runs locally (Ollama on localhost or WebLLM in the browser) behind one provider interface; no hosted backend until the owner decides.
 - Don't break the data formats in ARCHITECTURE.md without migrating every reader and writer, and bump the cache name in `sw.js` when cached files change.
 - Licences: `geom.bin` is CC BY-SA 4.0 (Z-Anatomy); BodyParts3D and the Visible Human SIO are CC BY 4.0. Credit new assets in README.md.
 - Performance: first frame < 6 s, 30+ fps orbit on an iPad Air, first-load download ≤ 13 MB, heavy data lazy-loaded.
