@@ -110,7 +110,7 @@ See [the verification report](HANDOFF/REPORT.md) in the full repository. Stage p
 
 ## Read your notes locally
 
-Open **Notes → Import class notes**. Paste text or choose files, then select **Make cards**. The first pass works offline with rules. Choose **Find local models** to check Ollama on this computer. The app checks `http://localhost:11434/api/tags` and filters out cloud and embedding models. Choose a locally installed text model and press **Start**.
+Open **Notes → Import class notes**. Paste text or choose files, then select **Make cards**. The first pass works offline with rules. Choose **Find models on this Mac** to check Ollama on this computer. The app checks `http://localhost:11434/api/tags` and filters out cloud and embedding models. Choose a locally installed text model and press **Start**. It writes real questions, and keeps only those backed by a line in your notes.
 
 On Mac, install [Ollama](https://ollama.com), open it and pull a local model such as `ollama pull qwen2.5:7b`. If the browser blocks the site origin, allow just the origin you trust. For the GitHub Pages origin, run
 
@@ -120,7 +120,7 @@ launchctl setenv OLLAMA_ORIGINS "https://peterysun.github.io"
 
 Quit and reopen Ollama. For the preview, substitute `http://127.0.0.1:8789` if needed. Remove the override with `launchctl unsetenv OLLAMA_ORIGINS` and restart Ollama. [Ollama configuration](https://docs.ollama.com/faq) covers other environments. Browsers may ask for local network access. A model running on a Mac is local to that Mac. On a phone, localhost points to the phone itself.
 
-For a browser with WebGPU, **Download and use WebLLM** loads the engine only on demand. It downloads model weights from Hugging Face and a WebAssembly runtime from the MLC project. Use Wi-Fi and allow space for a large download. Availability offline depends on the browser retaining those files. Model downloads make network requests. The app supplies the note text to local inference only. A failure leaves the rules preview available.
+For a browser with WebGPU, **Download the small model** makes fill-in-the-blank cards without Ollama. It loads the engine only on demand. It downloads model weights from Hugging Face and a WebAssembly runtime from the MLC project. Use Wi-Fi and allow space for a large download. Availability offline depends on the browser retaining those files. Model downloads make network requests. The app supplies the note text to local inference only. A failure leaves the rules preview available.
 
 Each draft hides text from an exact line of the parsed notes. Check the quotation and tick the drafts you want before choosing **Add**. Your local deck backup carries the quotation, validated entity identifier and origin. AI never edits the anatomy graph or certifies a medical claim.
 

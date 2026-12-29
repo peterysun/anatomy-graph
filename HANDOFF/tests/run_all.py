@@ -802,7 +802,7 @@ async def check_astra_grounding(pg):
           const item=list[Math.min(calls++,list.length-1)]
           return {concepts:[item]}
         }}
-        const {good,bad}=await Notes.draftWith('stub',all,'private course',{aiProvider})
+        const {good,bad}=await Notes.hideWith(aiProvider,all,'private course')
         return [calls,good.length,good[0]?.quote,good[0]?.back,good[0]?.origin]
       }
       const ok=await run([{...valid,quote:'wrong'}, {...valid,entity_id:'soleus'},valid])
@@ -819,16 +819,35 @@ async def check_astra_grounding(pg):
       $('raw').value='- Adductor longus - obturator nerve';$('readNotes').click()}""")
     await pg.click('#aiFind')
     await pg.wait_for_selector('#aiBrowser')
-    assert 'AI offline, rules only' in await pg.inner_text('#aiBox')
-    await pg.evaluate("""()=>{Notes.use({label:'Local test',models:async()=>['local'],
-      complete:async(prompt,schema)=>({concepts:[{line:1,quote:JSON.parse(prompt)[0].text,
-       entity_id:'adductor longus',answer:'obturator nerve'}]})})}""")
-    await pg.click('#aiFind')
-    await pg.click('#aiGo')
+    assert 'other cards still work' in await pg.inner_text('#aiBox')
+    # The model on the Mac writes real questions, about arteries too. They replace the blanks from the same lines.
+    await pg.evaluate("""()=>{const b=$('noteBack');b.click()}""")
+    await pg.evaluate("""async()=>{await Deck.ready();await Notes.open();
+      $('raw').value='- Adductor longus - obturator nerve\\n- Popliteal artery is the continuation of the femoral artery\\n- Soleus - tibial nerve';$('readNotes').click()}""")
+    await pg.wait_for_selector('#keep')
+    before=await pg.locator('article [data-front]').count()
+    k=await pg.evaluate("[...panel.querySelectorAll('article')].findIndex(a=>/soleus/i.test(a.querySelector('[data-front]').value))")
+    await pg.locator('article').nth(k).locator('[data-front]').fill('My own soleus question');await pg.locator('article').nth(k).locator('[data-front]').blur()
+    await pg.evaluate("""()=>{Notes.use({label:'Local test',models:async()=>['local'],complete:async({schema,system,prompt})=>{
+      if(!schema.properties.cards||!/question/.test(system)||!/Popliteal/.test(prompt))throw Error('not asked for questions');
+      return{cards:[{line:1,question:'Which nerve supplies adductor longus?',answer:'obturator nerve',structure:'adductor longus'},
+        {line:2,question:'Which artery is the popliteal artery a continuation of?',answer:'femoral artery',structure:'popliteal artery'},
+        {line:3,question:'What supplies soleus?',answer:'tibial nerve',structure:'soleus'},
+        {line:3,question:'What supplies soleus?',answer:'femoral nerve',structure:'soleus'}]}}})}""")
+    await pg.click('#aiFind');await pg.click('#aiGo')
     await pg.wait_for_selector('article:has-text("AI-drafted from your notes")')
-    assert await pg.is_enabled('#keep')
-    await pg.screenshot(path=str(SHOTS/'astra-notes.png'))
-    assert not await pg.locator('article:has-text("AI-drafted from your notes") [data-on]').first.is_checked()
+    c=await pg.evaluate("[...panel.querySelectorAll('article')].map(a=>[a.querySelector('[data-front]').value,a.querySelector('[data-on]').checked,a.textContent.includes('AI-drafted')])")
+    ai=[x for x in c if x[2]];assert len(ai)==3 and all(x[1] and x[0].endswith('?') for x in ai),c
+    assert len(c)==before+3 and ['My own soleus question',True,False] in c,c
+    assert not any(x[1] for x in c if not x[2] and x[0]!='My own soleus question'),c
+    await pg.screenshot(path=str(SHOTS/'notes-ai-questions.png'))
+    k=await pg.evaluate('''()=>{const l=Notes.split([{loc:'',text:'- SO is trochlear nerve.\\n- Soleus - tibial nerve'}]),p=Notes.chunks(l)[0],w=(q,a,line)=>Notes.check({question:q,answer:a,line,structure:''},p).why||'';
+      return[w('Which nerve is the trochlear nerve?','SO',1),w('Which nerve supplies the soleus?','tibial nerve',2),w('Which muscle does the tibial nerve supply?','soleus',2),w('Which nerve is in the line about the soleus?','soleus muscle',2)]}''')
+    assert k[0] and not k[1] and not k[2] and k[3],k
+    # Running it again replaces its own cards and still keeps the edited one
+    await pg.click('#aiFind');await pg.click('#aiGo');await pg.wait_for_timeout(700)
+    assert await pg.locator('article').count()==before+3
+    assert await pg.locator('#aiBrowser').count()==1,'the in-browser choice is gone'
     assert await pg.evaluate('''async()=>{
       const {CreateMLCEngine,prebuiltAppConfig}=await import('./vendor/web-llm.mjs')
       return typeof CreateMLCEngine==='function'&&prebuiltAppConfig.model_list.some(m=>m.model_id==='Qwen2.5-0.5B-Instruct-q4f32_1-MLC')

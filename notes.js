@@ -151,11 +151,18 @@ const Notes=(()=>{
 
   /* ---------- 3. a model on this Mac ----------
      One small interface, so a hosted model or an API key can be added later without touching the rest:
-     provider.models() -> [names]      aiProvider.complete(prompt,schema) -> object */
+     provider.models() -> [names]      provider.complete({model,system,prompt,schema,signal}) -> {cards:[…]}
+     The small in-browser model is not good enough to write questions. It only picks a phrase to hide: hideWith(). */
   const HOST='http://localhost:11434';              // this computer only; never a remote address
   const ollama={
     label:'Ollama on this Mac',
     models:NoteAI.models,
+    async complete({model,system,prompt,schema,signal}){
+      const r=await fetch(HOST+'/api/chat',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:false,format:schema,think:false,
+        options:{temperature:0,num_ctx:4096},messages:[{role:'system',content:system},{role:'user',content:prompt}]})});
+      if(!r.ok)throw Error('Ollama answered '+r.status+'. '+(await r.text()).slice(0,120));
+      return JSON.parse((await r.json()).message.content);
+    },
     // models that can see. Ollama accepts a picture for a text-only model without complaint, so ask before sending one.
     async seers(){
       const ms=await this.models(),ok=await Promise.all(ms.map(async m=>{try{const r=await fetch(HOST+'/api/show',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:m}),signal:AbortSignal.timeout(20000)});return r.ok&&((await r.json()).capabilities||[]).includes('vision')}catch{return false}}));
@@ -170,7 +177,16 @@ const Notes=(()=>{
       for(;;){const{done,value}=await rd.read();if(done)break;buf+=value;const l=buf.split('\n');buf=l.pop();l.forEach(line)}line(buf);
     }};
   let provider=ollama;
-  const SCHEMA=NoteAI.schema,SYSTEM=NoteAI.instruction;
+  const SCHEMA={type:'object',required:['cards'],properties:{cards:{type:'array',items:{type:'object',required:['line','question','answer','structure'],
+    properties:{line:{type:'integer'},question:{type:'string'},answer:{type:'string'},structure:{type:'string'}}}}}};
+  const SYSTEM=`You turn a student's own lecture notes into recall cards for anatomy.
+Use ONLY what the numbered lines say. Never add, correct or complete facts, even if you know better.
+Go through the lines one by one, in order. Write one card for EVERY line that teaches a testable fact. Never combine two lines in one card. For each card give:
+- line: the number of the line the fact comes from
+- question: a short, complete question that does not contain the answer
+- answer: a few words copied from that line
+- structure: the one muscle, nerve or artery the card is about, spelled in full (for example "pec minor" is "pectoralis minor"). Use "" if there is none.
+Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"cards":[...]}`;
   function chunks(all){
     const out=[];let c=[],n=0;
     let head='';
@@ -202,14 +218,33 @@ const Notes=(()=>{
     if(!c||typeof c.question!=='string'||typeof c.answer!=='string'||!c.question.trim()||!c.answer.trim()||c.question.length>300||c.answer.length>300)return{why:'incomplete'};
     if(words(c.answer).length&&Deck.norm(c.question).includes(Deck.norm(c.answer)))return{why:'question gives the answer away'};
     const qe=entities(c.question),ae=entities(c.answer);if(ae.size&&[...ae].every(x=>qe.has(x)))return{why:'answer repeats the question'};
+    // "Which nerve…?" answered with a muscle, or "Which nerve is the trochlear nerve?" answered with something unknown: the model mixed up the line
+    const asks=c.question.match(/\b(?:which|what)\s+(nerve|muscle|artery)\b/i)?.[1].toLowerCase(),kinds=x=>new Set(Deck.scan(x).hits.flatMap(h=>h.links).filter(l=>['nerve','muscle','artery'].includes(l.kind)).map(l=>l.kind)),got=kinds(c.answer);
+    if(asks&&!got.has(asks)&&(got.size||kinds(c.question).has(asks)))return{why:'answer is the wrong kind of structure'};
     const cited=chunk.find(l=>l.id===c.line),order=cited?[cited,...chunk.filter(l=>l!==cited)]:chunk;let why='';
     for(const l of order){const w=backs(c,l);if(!w)return{line:l};why=why||w}      // models miscount lines; trust the text, not the number
     return{why};
   }
-  async function draftWith(model,all,course,{signal,progress=()=>{},aiProvider}={}){
+  /** Real questions, written by a model on this Mac. Every card must be backed by one of the student's own lines. */
+  async function draftWith(model,all,course,{signal,progress=()=>{}}={}){
+    const parts=chunks(all),good=[],bad=[],seen=new Set();
+    for(let i=0;i<parts.length;i++){
+      progress(i,parts.length,good.length);
+      const prompt=parts[i].map((l,j,p)=>(l.head&&l.head!==p[j-1]?.head?'Section: '+l.head+'\n':'')+l.id+': '+l.text).join('\n');let r=null;
+      for(let t=0;t<2&&!r;t++)try{r=await provider.complete({model,system:SYSTEM,prompt,schema:SCHEMA,signal});if(!Array.isArray(r?.cards))r=null}
+        catch(e){if(signal?.aborted)throw e;if(!(e instanceof SyntaxError))throw e}    // retry once on broken JSON only
+      for(const c of r?.cards||[]){
+        const{why,line:src}=check(c,parts[i]);if(why){bad.push({...c,why});continue}
+        const k=Deck.norm(c.question);if(seen.has(k))continue;seen.add(k);
+        good.push({front:c.question.trim(),back:c.answer.trim(),course,loc:[src.loc,src.head].filter(Boolean).join(' · '),origin:'ai',quote:src.text,suggest:typeof c.structure==='string'?c.structure.slice(0,80):''});
+      }
+    }
+    progress(parts.length,parts.length,good.length);return{good,bad};
+  }
+  /** Fill in the blank: the in-browser model picks the phrase; every word shown is the student's. */
+  async function hideWith(aiProvider,all,course,{signal,progress=()=>{}}={}){
     await Deck.ready();
     const parts=chunks(all),good=[],bad=[],seen=new Set();
-    const chosen=aiProvider||(provider===ollama?NoteAI.ollama(model,signal):provider);
     for(let i=0;i<parts.length;i++){
       const part=parts[i],rows=part.map(l=>({line:l.id,text:l.text,candidates:NoteAI.candidates(l.text)}));
       if(!rows.some(r=>r.candidates.length))continue;
@@ -220,25 +255,15 @@ const Notes=(()=>{
         signal?.throwIfAborted();
         try{
           const format=NoteAI.schemaFor(rows,t);
-          const r=await chosen.complete(prompt,format);
+          const r=await aiProvider.complete(prompt,format);
           signal?.throwIfAborted();
-          // Older integrations supplied cards. Require the exact numbered source,
-          // validate each conversion and keep individual rejection reasons.
-          if(!aiProvider&&provider!==ollama&&Array.isArray(r?.cards)){
-            concepts=[];
-            for(const c of r.cards){
-              const {why,line}=check(c,part);
-              const concept={line:c?.line,quote:line?.text,entity_id:c?.structure,answer:c?.answer};
-              if(why||!NoteAI.validate({concepts:[concept]},rows)){bad.push({why:why||'source mismatch'});continue}
-              concepts.push({...concept,front:c.question})
-            }
-          }else concepts=NoteAI.validate(r,rows,format);
+          concepts=NoteAI.validate(r,rows,format);
           if(concepts)break
-        }catch(e){if(signal?.aborted)throw e;if(!(e instanceof SyntaxError))break}
+        }catch(e){if(signal?.aborted||!(e instanceof SyntaxError))throw e}   // say why it failed; retry only on broken JSON
       }
       if(!concepts){bad.push({why:'Could not validate this batch'});continue}
       for(const c of concepts){
-        const src=part.find(l=>l.id===c.line),front=c.front||c.quote.replaceAll(c.answer,'_____');
+        const src=part.find(l=>l.id===c.line),front=c.quote.replaceAll(c.answer,'_____');
         const key=front+'|'+c.answer;if(seen.has(key))continue;seen.add(key);
         good.push({front,back:c.answer,course,loc:[src.loc,src.head].filter(Boolean).join(' · '),origin:'ai',quote:c.quote,entity_id:c.entity_id})
       }
@@ -247,7 +272,7 @@ const Notes=(()=>{
   }
 
   /* ---------- 4. screens ---------- */
-  const quoteless=c=>{const{suggest,on,...x}=c;return x};
+  const quoteless=c=>{const{suggest,on,mine,...x}=c;return x};
   function linked(c){                                // link by rules; use the model's structure name only when the rules find nothing
     const r=Deck.link(quoteless(c));if(r.links.length||!c.suggest)return r;
     const s=Deck.link({front:c.suggest,back:''});return s.links.length?{...r,links:s.links,guessed:true}:r;
@@ -282,7 +307,7 @@ const Notes=(()=>{
     const cs=draft.map(linked),bad=cs.filter(c=>c.verdict==='conflict').length,order=cs.map((c,i)=>i).sort((a,b)=>(cs[b].verdict==='conflict')-(cs[a].verdict==='conflict')||a-b);
     panel.innerHTML='<h2>'+esc(name)+'</h2><p>'+draft.length+' card'+(draft.length===1?'':'s')+' from '+lines.length+' lines.'+(left?' <span class="note">'+left+' line'+(left===1?'':'s')+' had nothing the rules could turn into a card.</span>':'')+'</p>'+
       (bad?'<p class="conflict">'+bad+' card'+(bad>1?'s disagree':' disagrees')+' with the app’s sources. Check '+(bad>1?'them':'it')+' against your lecture.</p>':'')+
-      '<div class="dc" id="aiBox"><strong>Read my notes with AI</strong><div class="note">Selects phrases to recall from your own lines. Review every draft before adding it.</div><div class="row"><button class="btn small" id="aiFind">Find local models</button></div><div class="note" role="status" id="aiMsg"></div></div>'+
+      '<div class="dc" id="aiBox"><strong>Read my notes with AI</strong><div class="note">Writes proper questions from messy lines, using a model that runs on this Mac. Each one is checked against your notes.</div><div class="row"><button class="btn small" id="aiFind">Find models on this Mac</button></div><div class="note" role="status" id="aiMsg"></div></div>'+
       '<div class="row"><button class="btn primary" id="keep"></button><button class="btn small" id="none">Clear all ticks</button><button class="btn small" id="noteBack">Cancel</button></div><div class="note" role="status" id="noteMsg">'+esc(msg)+'</div>'+
       order.map(i=>{const c=cs[i];return'<article class="dc" data-i="'+i+'"><label class="row" style="margin:0"><input type="checkbox" data-on '+(draft[i].on?'checked':'')+' aria-label="Include this card"> <span class="note">'+(c.origin==='ai'?'AI-drafted from your notes':'Rules')+(c.loc?' · '+esc(c.loc):'')+'</span></label>'+
         '<textarea data-front rows="2" class="edit" aria-label="Question">'+esc(c.front)+'</textarea><textarea data-back rows="1" class="edit" aria-label="Answer">'+esc(c.back)+'</textarea>'+
@@ -292,7 +317,7 @@ const Notes=(()=>{
     const count=()=>{const n=draft.filter(c=>c.on).length;$('keep').textContent='Add '+n+' card'+(n===1?'':'s');$('keep').disabled=!n};count();
     panel.querySelectorAll('article[data-i]').forEach(a=>{const c=draft[+a.dataset.i];
       a.querySelector('[data-on]').onchange=e=>{c.on=e.target.checked;count()};
-      a.querySelector('[data-front]').onchange=e=>{c.front=e.target.value.trim()||c.front};a.querySelector('[data-back]').onchange=e=>{c.back=e.target.value.trim()||c.back}});
+      a.querySelector('[data-front]').onchange=e=>{c.front=e.target.value.trim()||c.front;c.mine=true};a.querySelector('[data-back]').onchange=e=>{c.back=e.target.value.trim()||c.back;c.mine=true}});
     $('none').onclick=()=>{const all=draft.some(c=>c.on);draft.forEach(c=>c.on=!all);review()};
     $('noteBack').onclick=()=>{job?.abort();draft=[];setView('deck')};
     $('keep').onclick=()=>{try{
@@ -307,15 +332,15 @@ const Notes=(()=>{
   }
   function browserChoice(){
     const box=$('aiBox');if(!box||$('aiBrowser'))return;
-    box.insertAdjacentHTML('beforeend','<p class="note">No installation with WebLLM. The first use downloads a large model from Hugging Face and its runtime. Requires WebGPU. The text stays here.</p><button id="aiBrowser" class="btn small">Download and use WebLLM</button>');
+    box.insertAdjacentHTML('beforeend','<p class="note">No Ollama? A smaller model can run in this browser. It makes fill-in-the-blank cards only. The first use downloads a large file from Hugging Face. Your notes stay here.</p><button id="aiBrowser" class="btn small">Download the small model</button>');
     $('aiBrowser').onclick=()=>runModel(true)
   }
   async function findModels(){
-    const box=$('aiBox');$('aiMsg').textContent='Looking for Ollama on this computer…';
+    const box=$('aiBox');$('aiMsg').textContent='Looking for Ollama. If the browser asks to reach devices on your network, allow it.';
     let ms=[];try{ms=await provider.models()}catch{}
     if(!box.isConnected)return;
     if(!ms.length){
-      box.innerHTML=setup('qwen2.5:7b','4.7 GB','aiFind')+'<div class="note" role="status" id="aiMsg">AI offline, rules only. You can still add the cards below.</div>';
+      box.innerHTML=setup('qwen2.5:7b','4.7 GB','aiFind')+'<div class="note" role="status" id="aiMsg">Your other cards still work without it.</div>';
       $('aiFind').onclick=findModels;browserChoice();return
     }
     let last='';try{last=localStorage.getItem('anatomygraph_ai_model')||''}catch{}
@@ -331,16 +356,17 @@ const Notes=(()=>{
     button.textContent='Stop';
     const others=[...box.querySelectorAll('button,select')].filter(b=>b!==button);
     others.forEach(b=>b.disabled=true);
-    const aiProvider=browser?NoteAI.webllm(ctrl.signal,say):undefined;
+    const opt={signal:ctrl.signal,progress:(i,n,k)=>say('Reading part '+Math.min(i+1,n)+' of '+n+' · '+k+' cards so far. Ticks and edits below are kept.')};
     try{
-      const {good,bad}=await draftWith(model,lines,name,{signal:ctrl.signal,aiProvider,
-        progress:(i,n,k)=>say('Reading part '+Math.min(i+1,n)+' of '+n+' · '+k+' drafts')});
+      const {good,bad}=browser?await hideWith(NoteAI.webllm(ctrl.signal,say),lines,name,opt):await draftWith(model,lines,name,opt);
       if(!box.isConnected||ctrl.signal.aborted)return;
-      if(!good.length){say(bad.length?'AI offline, rules only. No validated drafts.':'No matching concepts. Your rule cards are unchanged.');return}
-      // Never overwrite edits. Acceptance is explicit and separate from generation.
-      draft=[...good.filter(c=>!draft.some(d=>d.origin==='ai'&&d.front===c.front&&d.back===c.back)).map(c=>({...c,on:false})),...draft];
-      review('Review the AI drafts and tick the ones to keep. Untick any duplicate rule cards.'+(bad.length?' Unverified batches were discarded.':''))
-    }catch(e){say(ctrl.signal.aborted?'Stopped.':'AI offline, rules only. '+e.message)}
+      if(!good.length){say((bad.length?'The model’s cards went beyond your notes, so none were kept.':'The model found nothing to ask about.')+' Your other cards are unchanged.');return}
+      // Cards the student edited are never dropped or unticked. Running it again replaces only untouched AI cards.
+      const covered=new Set(good.map(c=>c.quote)),rest=draft.filter(c=>c.mine||c.origin==='rules'||browser),fresh=good.filter(c=>!rest.some(d=>d.front===c.front&&d.back===c.back));
+      // a real question replaces the blank made from the same line; the small model's blanks only add to the list, unticked
+      draft=[...fresh.map(c=>({...c,on:!browser})),...rest.map(c=>!browser&&!c.mine&&covered.has(c.quote)?{...c,on:false}:c)];
+      review(browser?fresh.length+' more blank'+(fresh.length===1?'':'s')+' to look at. Tick the ones to keep.':'AI wrote '+good.length+' card'+(good.length===1?'':'s')+(bad.length?'. '+bad.length+' more '+(bad.length===1?'was':'were')+' thrown out for not matching your notes':'')+'. Fill-in-the-blank cards from the same lines are unticked.')
+    }catch(e){say(ctrl.signal.aborted?'Stopped.':'The model failed: '+e.message+' Your other cards still work.')}
     finally{
       if(job===ctrl)job=null;
       if(box.isConnected){button.textContent=title;others.forEach(b=>b.disabled=false)}
@@ -365,5 +391,5 @@ const Notes=(()=>{
     }
     return step();
   }
-  return {open,read,split,propose,cloze,check,chunks,draftWith,walk,SCHEMA,SYSTEM,use:p=>{provider=p||ollama}};
+  return {open,read,split,propose,cloze,check,chunks,draftWith,hideWith,walk,SCHEMA,SYSTEM,use:p=>{provider=p||ollama}};
 })();

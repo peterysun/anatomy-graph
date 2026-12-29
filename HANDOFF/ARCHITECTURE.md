@@ -124,7 +124,7 @@ The root remains the static app. Stage only public files using `build/stage.py`.
 ### Inference boundary
 
 1. Notes.split produces normalized lines. Notes.chunks keeps short batches. Deck.scan identifies allowed keys. For local note inference the dynamic data is an array of line numbers, text and candidates. No course, file metadata, previous cards, graph facts or diagnostic history are part of that prompt.
-2. NoteAI.ollama and NoteAI.webllm return an object implementing `complete(prompt, schema)`. The system instruction is fixed. Schema enums come from the batch. The web provider pins the bundled WebLLM release and model identifier. Only model initialization needs an external asset download. Photos retain their separate vision path.
+2. Two writers. `Notes.draftWith(model, lines, course)` asks the Ollama model for question cards and keeps those `Notes.check` can back with one line of the notes. `Notes.hideWith(NoteAI.webllm(…), lines, course)` asks the in-browser model for a phrase to hide, with schema enums taken from the batch. The web provider pins the bundled WebLLM release and model identifier. Only model initialization needs an external asset download. Photos retain their separate vision path.
 3. The independent validator requires exactly one top-level concepts array, exact property names and types, distinct line numbers, an exact quote, a matching candidate and a bounded answer span. Invalid batches have a total budget of three attempts. The preview merges unchecked drafts with the untouched rule list. Validation never mutates the anatomy graph.
 4. The existing Ask explanation setting uses only the engine's fact strings and a local model from the filtered tag list. It cannot update scores, simulation states or graph records.
 
