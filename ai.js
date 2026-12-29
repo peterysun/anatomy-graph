@@ -6,6 +6,24 @@ const NoteAI=(()=>{
   const schema={type:'object',additionalProperties:false,required:['concepts'],properties:{
     concepts:{type:'array',maxItems:8,items:{type:'object',additionalProperties:false,
       required:['line','quote','answer','entity_id'],properties:{line:{type:'integer'},quote:{type:'string'},answer:{type:'string'},entity_id:{type:'string'}}}}}};
+  function schemaFor(rows,retry=0){
+    const s=structuredClone(schema),list=s.properties.concepts,fields=list.items.properties;
+    const allowed=rows.filter(r=>r.candidates.length);
+    list.maxItems=allowed.length;
+    fields.line.enum=allowed.map(r=>r.line);
+    fields.entity_id.enum=[...new Set(allowed.flatMap(r=>r.candidates))];
+    fields.quote.enum=[...new Set(allowed.map(r=>r.text))];
+    // Smaller models may return a lowercased answer. On retry, constrain to
+    // the original surface forms of the rule matches when they are present.
+    if(retry){
+      const spans=allowed.flatMap(r=>r.candidates.map(id=>{
+        const p=r.text.toLowerCase().indexOf(id.toLowerCase());
+        return p<0?null:r.text.slice(p,p+id.length)
+      })).filter(Boolean);
+      if(spans.length)fields.answer.enum=[...new Set(spans)]
+    }
+    return s
+  }
   async function models(){
     const r=await fetch(host+'/api/tags',{signal:AbortSignal.timeout(5000),redirect:'error'});
     if(!r.ok)throw Error('Ollama unavailable');
@@ -48,12 +66,16 @@ const NoteAI=(()=>{
     return [...new Set(ids.map(l=>l.name))]
   }
   const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
-  function validate(json,lines){
+  function validate(json,lines,format=schema){
     if(!exact(json,['concepts'])||!Array.isArray(json.concepts)||json.concepts.length>schema.properties.concepts.maxItems)return null;
+    if(json.concepts.length>format.properties.concepts.maxItems)return null;
     const seen=new Set();
     for(const c of json.concepts){
       if(!exact(c,schema.properties.concepts.items.required)||!Number.isInteger(c.line)||
         !['answer','quote','entity_id'].every(k=>typeof c[k]==='string'&&c[k].trim()))return null;
+      for(const [key,field] of Object.entries(format.properties.concepts.items.properties)){
+        if(field.enum&&!field.enum.includes(c[key]))return null
+      }
       const src=lines.find(l=>l.line===c.line);
       if(!src||seen.has(c.line)||src.text!==c.quote||!src.candidates.includes(c.entity_id)||
          !c.quote.includes(c.answer)||c.answer.length>300||c.answer.trim()!==c.answer||
@@ -64,5 +86,5 @@ const NoteAI=(()=>{
     }
     return json.concepts
   }
-  return {host,models,ollama,webllm,apiKey,hosted,candidates,validate,schema,instruction}
+  return {host,schemaFor,models,ollama,webllm,apiKey,hosted,candidates,validate,schema,instruction}
 })();

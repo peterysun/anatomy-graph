@@ -219,7 +219,8 @@ const Notes=(()=>{
       for(let t=0;t<3;t++){
         signal?.throwIfAborted();
         try{
-          const r=await chosen.complete(prompt,SCHEMA);
+          const format=NoteAI.schemaFor(rows,t);
+          const r=await chosen.complete(prompt,format);
           signal?.throwIfAborted();
           // Older integrations supplied cards. Require the exact numbered source,
           // validate each conversion and keep individual rejection reasons.
@@ -231,7 +232,7 @@ const Notes=(()=>{
               if(why||!NoteAI.validate({concepts:[concept]},rows)){bad.push({why:why||'source mismatch'});continue}
               concepts.push({...concept,front:c.question})
             }
-          }else concepts=NoteAI.validate(r,rows);
+          }else concepts=NoteAI.validate(r,rows,format);
           if(concepts)break
         }catch(e){if(signal?.aborted)throw e;if(!(e instanceof SyntaxError))break}
       }

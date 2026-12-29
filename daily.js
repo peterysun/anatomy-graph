@@ -49,6 +49,18 @@ const Daily=(()=>{
     setXray(other?[m,other]:[m]);paint=x=>x===m?SEL:x===other?BAD:DIM;
     npaint=()=>NDIM;recolor();focusMuscle(m)
   }
+  function spot(i){
+    let at=0;
+    const select=offset=>{
+      at=(at+offset+i.choices.length)%i.choices.length;
+      showMuscle(i.choices[at]);
+      $('spotPosition').textContent='Structure '+(at+1)+' of '+i.choices.length
+    };
+    $('spotNext').onclick=()=>select(1);
+    $('spotPrev').onclick=()=>select(-1);
+    $('chooseSpot').onclick=()=>answer(i.choices[at]);
+    select(0)
+  }
   function explain(i){
     if(i.kind==='case'){
       const ranked=Ask.solve(i.st),a=ranked.find(r=>r.label===i.right),b=ranked.find(r=>r.label===i.pick);
@@ -62,7 +74,7 @@ const Daily=(()=>{
     const wrong=i.pick!==i.right,spot=i.kind==='spot';
     const other=wrong&&(spot?i.pick:musclesOf(i.pick).find(x=>eligibleNerve(x)&&muscleParts[x]?.length&&M()[x].nerve.includes(i.pick)));
     showMuscle(i.m,other);
-    const why=other?`<p>Red shows the ${esc(other)}, supplied by the ${esc(M()[other].nerve.join(', '))}.</p>`:'';
+    const why=other?`<p>Red shows the ${esc(other)}, supplied by the ${esc(M()[other].nerve.join(', '))}.</p><div class="row"><button class="btn small" data-focus="${esc(i.m)}">Find teal</button><button class="btn small" data-focus="${esc(other)}">Find red</button></div>`:'';
     return `<p>Teal shows the ${esc(i.m)}, supplied by the ${esc(M()[i.m].nerve.join(', '))}.</p>${why}${evidence(i.m,'nerve')}`
   }
   function answer(pick){
@@ -79,8 +91,8 @@ const Daily=(()=>{
     panel.scrollTop=0;setXray([]);paint=npaint=()=>null;recolor();
     if(!i)return finish(d);
     const done=i.pick!==undefined,correct=i.pick===i.right;
-    const title=i.kind==='case'?'Where is the injury?':i.kind==='spot'?'Which muscle is teal?':`Which nerve supplies the ${i.m}?`;
-    const buttons=i.choices.map((x,j)=>`<button data-daily-choice="${j}" class="btn opt">${esc(x)}</button>`).join('');
+    const title=i.kind==='case'?'Where is the injury?':i.kind==='spot'?'Find the '+i.m:`Which nerve supplies the ${i.m}?`;
+    const buttons=i.kind==='spot'?'<p>Compare four structures on the body. When the right one is teal, choose it.</p><div class="row spotNav"><button class="btn" id="spotPrev" aria-label="Previous structure">←</button><b id="spotPosition" aria-live="polite"></b><button class="btn" id="spotNext" aria-label="Next structure">→</button></div><button id="chooseSpot" class="launch">Choose the teal muscle</button>':i.choices.map((x,j)=>`<button data-daily-choice="${j}" class="btn opt">${esc(x)}</button>`).join('');
     panel.innerHTML=`<div class="kicker">${d.retry?'Retry':kinds[i.kind]} · ${d.index+1} of ${d.items.length}</div>
       <progress class="dayMeter" value="${d.index+Number(done)}" max="${d.items.length}"></progress>
       <h2>${esc(title)}</h2>${i.text?`<p>${esc(i.text)}</p>`:''}
@@ -89,12 +101,14 @@ const Daily=(()=>{
       <button id="dayNext" class="launch">${d.index+1===d.items.length?'See results':'Continue'}</button>`:buttons}`;
     if(done){
       wireEvidence();
+      panel.querySelectorAll('[data-focus]').forEach(b=>b.onclick=()=>focusMuscle(b.dataset.focus));
       if($('dayCompare'))$('dayCompare').onclick=()=>{
         const r=Ask.solve(i.st),a=r.find(x=>x.label===i.right);
         Contrast.open(a,correct?r.find(x=>x!==a):r.find(x=>x.label===i.pick),draw)
       };
       $('dayNext').onclick=()=>{d.index++;save();draw()};return
     }
+    if(i.kind==='spot')return spot(i);
     if(i.m)showMuscle(i.m);else{frameRegion('all');anim0Yaw(0)}
     panel.querySelectorAll('[data-daily-choice]').forEach((b,j)=>b.onclick=()=>answer(i.choices[j]))
   }

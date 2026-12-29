@@ -1,0 +1,11 @@
+Rejected synthetic result {
+  concepts: [
+    {
+      line: 1,
+      quote: 'Adductor longus - obturator nerve',
+      answer: 'adductor longus',
+      entity_id: 'adductor longus'
+    }
+  ]
+}
+PASS qwen2.5-coder:3b synthetic line via Ollama, schema, quote, answer and ID, attempt 2

@@ -1,2 +1,2 @@
-PASS fresh install ['anatomygraph-/-astra-4'] offline reload, study, saved note, progress, optional rig
-PASS v19 upgrade ['anatomygraph-/-astra-4'] offline reload, study, saved note, progress, optional rig
+PASS fresh install ['anatomygraph-/-astra-7'] offline reload, study, saved note, progress, optional rig
+PASS v19 upgrade ['anatomygraph-/-astra-7'] offline reload, study, saved note, progress, optional rig

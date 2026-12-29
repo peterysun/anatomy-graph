@@ -263,3 +263,13 @@ button.diffRow:hover{background:var(--fill)}
 .dayMeter{display:block;width:100%;height:6px;margin:0 0 20px;accent-color:var(--acc)}
 #dayWhy{margin-top:18px}
 #dayWhy b{display:block}
+
+.spotNav{justify-content:space-between;margin-top:20px}
+.spotNav button{min-width:48px}
+#prediction b{color:var(--acc-ink)}
+#prediction p{margin-top:4px}
+
+@media(max-width:700px){
+  #dayNext{position:sticky;bottom:0;box-shadow:0 12px 0 12px var(--glass-solid)}
+  #side[data-view=daily] #panel{scroll-padding-bottom:80px;padding-bottom:10px}
+}

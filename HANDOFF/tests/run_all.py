@@ -715,10 +715,19 @@ async def check_astra_daily(pg):
         assert await pg.evaluate("S.day.index===0 && S.cards[window.weak].seen===101 && !!$('dayWhy') && !!xray.length")
         await pg.evaluate("()=>{setView('explore');S.day=JSON.parse(localStorage.getItem(SKEY)).day;$('startDay').click()}")
         assert await pg.is_visible('#dayWhy')
+        await pg.set_viewport_size(dict(width=390,height=844))
+        await pg.wait_for_function("($('dayNext').getBoundingClientRect().bottom<=$('rail').getBoundingClientRect().top)&&$('dayNext').getBoundingClientRect().top>=panel.getBoundingClientRect().top")
+        await pg.screenshot(path=str(SHOTS/'astra-phone-feedback.png'))
+        await pg.set_viewport_size(dict(width=1180,height=820))
         await pg.click('#dayNext')
         for kind in order[1:]:
             if kind=='spot':
+                assert await pg.is_visible('#chooseSpot')
+                before=await pg.evaluate("xray.slice()")
+                await pg.click('#spotNext')
+                assert before!=await pg.evaluate("xray.slice()")
                 await pg.evaluate("()=>onTap(muscleParts[Daily.current.m][0])")
+                assert await pg.evaluate("Daily.current.pick===Daily.current.right")
             else:
                 await pg.click('[data-daily-choice]')
             assert await pg.inner_text('#dayWhy')
@@ -788,6 +797,7 @@ async def check_astra_grounding(pg):
         let calls=0;const aiProvider={complete:async(prompt,schema)=>{
           const context=JSON.parse(prompt)
           if(prompt.includes('private.pdf')||prompt.includes('private course')||!schema.properties.concepts||
+             !schema.properties.concepts.items.properties.entity_id.enum.includes(valid.entity_id)||
              !context[0].candidates.includes(valid.entity_id))throw Error('bad context')
           const item=list[Math.min(calls++,list.length-1)]
           return {concepts:[item]}
@@ -818,6 +828,11 @@ async def check_astra_grounding(pg):
     await pg.wait_for_selector('article:has-text("AI-drafted from your notes")')
     assert await pg.is_enabled('#keep')
     await pg.screenshot(path=str(SHOTS/'astra-notes.png'))
+    assert not await pg.locator('article:has-text("AI-drafted from your notes") [data-on]').first.is_checked()
+    assert await pg.evaluate('''async()=>{
+      const {CreateMLCEngine,prebuiltAppConfig}=await import('./vendor/web-llm.mjs')
+      return typeof CreateMLCEngine==='function'&&prebuiltAppConfig.model_list.some(m=>m.model_id==='Qwen2.5-0.5B-Instruct-q4f32_1-MLC')
+    }''')
     await pg.click('#noteBack')
     await pg.evaluate("()=>{Notes.use(null);setView('explore')}")
     return True

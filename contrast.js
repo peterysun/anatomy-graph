@@ -51,10 +51,10 @@ const Contrast=(()=>{
     const notes=c=>c.t==='nerve'?Injury.SITES[c.n][c.k].tell:c.why.join('. ');
     panel.innerHTML=`<button class="btn small" id="returnPair">← Back</button>
       <h2 id="difference">What changes?</h2>
-      <p class="note">Switch between A and B to see which muscles change.</p>
+      <p class="note">Patient’s right · Flip between A and B</p>
       <div class="switchPair">${option(a,'a')}${option(b,'b')}</div>
-      ${options?.length>2?`<label>Compare A with <select id="compareWith">${options.filter(o=>o!==a).map(o=>`<option value="${o.k}" ${o===b?'selected':''}>${esc(o.label)}</option>`).join('')}</select></label>`:''}
       <div id="prediction" aria-live="polite"></div>
+      ${options?.length>2?`<label>Compare A with <select id="compareWith">${options.filter(o=>o!==a).map(o=>`<option value="${o.k}" ${o===b?'selected':''}>${esc(o.label)}</option>`).join('')}</select></label>`:''}
       ${test?`<div class="ref"><b>Try to ${esc(test[0])}.</b> In the model, loss favors ${esc(test[1])}.</div>`:''}
       ${ms.length?`<h3>Only the differences · patient’s right</h3>
       <p class="note">Red for lost, amber for partial, teal for spared. Tap a row to locate it.</p>
@@ -65,7 +65,7 @@ const Contrast=(()=>{
     function show(i,focus=false){
       const c=i?b:a;
       buttons.forEach((e,k)=>e.setAttribute('aria-pressed',String(i===k)));
-      $('prediction').textContent=notes(c);
+      $('prediction').innerHTML=(test?'<b>'+esc(cap(test[0]))+' · '+(test[1]===c.label?'Lost':'Spared')+'</b>':'')+'<p>'+esc(notes(c))+'</p>';
       display(c,ms,focus)
     }
     buttons.forEach((e,i)=>e.onclick=()=>show(i));

@@ -1,0 +1,8 @@
+PASS check_astra_focus
+PASS check_astra_daily
+PASS check_astra_contrast
+Astra new stories 5 first, 6 top three of 6
+PASS check_astra_stories
+PASS check_astra_grounding
+PASS check_offline_list
+ALL PASS
