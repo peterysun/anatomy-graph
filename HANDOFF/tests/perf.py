@@ -8,7 +8,7 @@ async def main():
     proc=subprocess.Popen([sys.executable,'-m','http.server',str(port),'--bind','127.0.0.1'],cwd=root,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     try:
         async with async_playwright() as pw:
-            browser=await pw.chromium.launch(executable_path=os.getenv('CHROME'),args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+            browser=await pw.chromium.launch(executable_path=os.getenv('CHROME'),args=['--use-angle=metal','--ignore-gpu-blocklist'] if os.getenv('METAL')=='1' else ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
             pg=await browser.new_page(viewport={'width':1180,'height':820})
             await pg.add_init_script("""const drawOld=WebGL2RenderingContext.prototype.drawElements;
             WebGL2RenderingContext.prototype.drawElements=function(...args){

@@ -25,12 +25,23 @@ const Review=(()=>{
 
 /* First run: thirty seconds that show what this is. Cut a nerve, see the hand drop, answer one question. */
 const Intro=(()=>{
-  let step=0;const box=()=>{let b=$('intro');if(!b){b=document.createElement('section');b.id='intro';b.className='glass';document.body.append(b)}return b};
-  const end=()=>{S.seen=1;save();box().remove();document.body.classList.remove('intro')};
-  function show(h,f){const b=box();b.innerHTML=h+'<button class="skip" id="inX">Skip</button>';$('inX').onclick=end;f?.(b)}
-  function start(force){if((S.seen||navigator.webdriver)&&!force)return;document.body.classList.add('intro');step=0;show('<h2>This yellow line is the radial nerve.</h2><p>A broken arm can cut it. Try it.</p><button class="btn primary" id="inA">Cut the nerve</button>',()=>{$('inA').onclick=cut});paint=()=>DIM;npaint=n=>n==='radial nerve'?NERVE:NDIM;setXray([],['radial nerve']);const c=[-205,-80,1060];anim0Yaw(-.55);flyTo(c,215)}
-  function cut(){setView('cut');cutMode='nerve';region='all';Injury.choose('radial nerve',1);selectNerve('radial nerve');anim0Yaw(-.55);flyTo([-215,-85,1010],225);show('<h2>Everything red just stopped working.</h2><p>So what happens to the hand?</p><button class="btn primary" id="inB">Try to lift it</button>',()=>{$('inB').onclick=move})}
-  function move(){Injury.choose('radial nerve',1);cutN='radial nerve';Move.to('radial nerve');show('<h2>The hand on the left hangs. The other one lifts.</h2><p>Doctors call it wrist drop. One question: with this injury, what still works?</p><div class="row"><button class="btn" data-a="0">Lifting the wrist</button><button class="btn" data-a="1">Straightening the elbow</button><button class="btn" data-a="0">Straightening the thumb</button></div>',b=>b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>last(x.dataset.a==='1')))}
-  function last(ok){show(`<h2>${ok?'Right.':'It is the elbow.'}</h2><p>The triceps branches leave the nerve above the break, so the elbow still straightens. That is how a doctor finds the level.</p><div class="row"><button class="btn primary" data-g="ask">Ask a question</button><button class="btn" data-g="inside">See a beating heart</button><button class="btn" data-g="practice">Test myself</button></div>`,b=>b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{end();const g=x.dataset.g;if(g==='ask'){setView('explore');$('findQ').focus()}else setView(g)}))}
-  return{start}
+  let step=0,anchor;
+  // Project a point on the actual nerve mesh. Never infer a landmark from screen coordinates.
+  function pin(){
+    const pin=$('introPin');if(!pin)return;
+    anchor??=Injury.point('radial nerve',1);if(!anchor)return;
+    const [x,y,z]=Shape.at(anchor),w=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];
+    pin.style.left=(.5+.5*(VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/w)*100+'%';
+    pin.style.top=(.5-.5*(VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/w)*100+'%';
+    pin.hidden=false
+  }
+  const box=()=>{let b=$('intro');if(!b){b=document.createElement('section');b.id='intro';b.className='glass';document.body.append(b)}return b};
+  const end=()=>{S.seen=1;save();$('introPin')?.remove();box().remove();document.body.classList.remove('intro');setView('explore');frameRegion('all');anim0Yaw(0);cam.pitch=.12};
+  function show(h,f){$('introPin')?.remove();const b=box();b.setAttribute('aria-live','polite');b.innerHTML='<div class="kicker">Patient’s right &nbsp; / &nbsp; '+(++step)+' of 4</div>'+h+'<button class="skip" id="inX">Skip</button>';$('inX').onclick=end;dirty=true;f?.(b)}
+  function start(force){if((S.seen||navigator.webdriver)&&!force)return;document.body.classList.add('intro');setView('explore');step=0;show('<h2>Can you make a hand drop?</h2><p>Follow the yellow radial nerve down the right arm.</p><button class="btn primary" id="inA">Cut the nerve</button>',()=>{$('inA').onclick=cut});document.body.insertAdjacentHTML('beforeend','<span id="introPin" hidden>Radial nerve</span>');
+    paint=()=>DIM;npaint=(n,p)=>p.side==='right'&&n==='radial nerve'?NERVE:NDIM;setXray([],['radial nerve']);xray=xray.filter(k=>P.parts[k].side==='right');recolor();const c=[-205,-80,1060];anim0Yaw(-.55);flyTo(c,215)}
+  function cut(){setView('cut');cutMode='nerve';region='all';Injury.choose('radial nerve',1);selectNerve('radial nerve');anim0Yaw(-.55);flyTo([-215,-85,1010],225);show('<h2>Now try lifting both hands.</h2><p>Red marks the muscles affected by this cut.</p><button class="btn primary" id="inB">Try to lift it</button>',()=>{$('inB').onclick=move})}
+  function move(){Injury.choose('radial nerve',1);cutN='radial nerve';Move.to('radial nerve');show('<h2>Which movement is spared?</h2><p>Watch the red side. The right hand hangs in wrist drop.</p><div class="row"><button class="btn" data-a="0">Lifting the wrist</button><button class="btn" data-a="1">Straightening the elbow</button><button class="btn" data-a="0">Straightening the thumb</button></div>',b=>b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>last(x.dataset.a==='1')))}
+  function last(ok){show(`<h2>${ok?'Right.':'The elbow still straightens.'}</h2><p>The triceps branches leave the nerve above the break, so the elbow still straightens. That clue helps locate the cut.</p><div class="row"><button class="btn primary" data-g="ask">Ask a question</button><button class="btn" data-g="inside">See a beating heart</button><button class="btn" data-g="practice">Test myself</button></div>`,b=>b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{end();const g=x.dataset.g;if(g==='ask'){setView('explore');$('findQ').focus()}else setView(g)}))}
+  return{start,pin}
 })();

@@ -192,3 +192,53 @@ dialog::backdrop{background:#04262b66;backdrop-filter:blur(3px)}dialog .x{float:
 #intro{position:fixed;z-index:9;left:50%;bottom:calc(env(safe-area-inset-bottom) + 30px);transform:translateX(-50%);width:min(540px,calc(100vw - 24px));border-radius:28px;padding:22px 24px 20px}
 #intro.glass{background:color-mix(in srgb,var(--glass-solid) 94%,transparent)}#intro h2{font-size:23px;margin-right:52px}#intro .btn{margin-top:8px}#intro .skip{position:absolute;right:16px;top:16px;border:0;background:none;color:var(--dim);font-size:14px;cursor:pointer;padding:6px}
 body.intro #side,body.intro #layers,body.intro #top,body.intro #rail,body.intro #ring{opacity:0;pointer-events:none}
+
+/* Astra · paper and ink around a softly lit dissection field */
+:root:not([data-lights=dim]){
+  --room-a:#fffcf5;--room-b:#e7e9e3;--room-c:#b3c2be;
+  --glass:#fffefaeb;--glass-solid:#fffefa;--edge:#1739311a;
+  --ink:#132e30;--dim:#4e6262;--acc:#00665e;--acc-ink:#005f57;--tint:#00736514;
+  --shadow:0 2px 4px #16302c08,0 12px 32px -15px #16302c33
+}
+#side.glass,#intro.glass{background:var(--glass-solid)}
+#side,#intro,dialog{border-radius:20px}
+#intro{max-height:60dvh;overflow:auto;padding:20px 24px}
+#intro .skip,#answer .x{min-height:44px;min-width:44px;top:8px}
+#intro .skip{right:12px}
+#intro h2{margin-right:0}
+#seg{background:none;border-bottom:1px solid var(--line);border-radius:0;gap:0;margin:4px 12px 0;padding:0}
+#seg button,#seg button.on{min-height:46px;border-radius:0;padding:8px 4px;border-bottom:3px solid transparent;box-shadow:none}
+#seg button.on,:root[data-lights=dim] #seg button.on{border-color:var(--acc);color:var(--acc-ink);background:transparent}
+#panel{padding-top:20px}
+#panel h2,#intro h2{letter-spacing:-.025em;font-weight:650;font-size:clamp(21px,2vw,26px)}
+.note{font-size:14px;line-height:1.5}
+.kicker{font-size:12px;font-weight:680;text-transform:uppercase;letter-spacing:.12em;color:var(--acc-ink);margin:0 0 10px}
+.btn,select,.names button,#layers button,summary,.example{min-height:44px}
+.btn,.btn.small,.tl,.ref,select{border-radius:11px}
+.chip{min-height:40px;border-radius:10px}
+.names button{font-size:14px;border-bottom:1px solid var(--line);padding:7px;text-align:left;line-height:1.35}
+#atlas{border-bottom:1px solid var(--line)}
+#atlasFilter{width:100%}
+.launch,.example{display:flex;align-items:center;text-align:left;width:100%;border:0;cursor:pointer;gap:12px}
+.launch{border-radius:12px;min-height:56px;background:var(--acc);color:var(--on-acc);padding:13px 16px;font-weight:620;margin:16px 0}
+.launch::after,.example::after{content:'→';margin-left:auto;font-size:20px;font-weight:450}
+.example{padding:10px 0;background:none;color:var(--acc-ink);border-bottom:1px solid var(--line)}
+.example:hover{text-decoration:underline}
+.launch:hover{filter:brightness(.93)}
+#rail{border-radius:21px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:700px){
+  #rail{border-radius:0}
+  #side{border-radius:22px 22px 0 0}
+  #panel{padding:12px 18px 32px}
+  #intro{bottom:calc(env(safe-area-inset-bottom) + 12px);padding:18px}
+  #intro .row{gap:0}
+  #intro .row .btn{width:100%;text-align:left}
+  #seg{margin-top:0}
+  input,textarea,select{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+#introPin{position:fixed;pointer-events:none;transform:translate(22px,-50%);font-weight:600;padding:7px 12px;border-radius:9px;background:#132e30;color:white;font-size:14px}
+#introPin::before,#introPin::after{content:'';position:absolute;background:#ffcb42;top:50%;left:-22px;width:22px;height:2px}
+#introPin::after{width:10px;height:10px;border:2px solid #513808;border-radius:50%;transform:translate(-50%,-50%)}

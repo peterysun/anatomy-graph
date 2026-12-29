@@ -141,10 +141,10 @@ void main(){
   float k=max(dot(N,K),0.), f=max(dot(N,Fl),0.), up=N.z*.5+.5;
   vec3 amb=mix(vec3(.10,.09,.10),vec3(.24,.22,.21),up);                          // sky/ground hemisphere
   float gloss=tis==7?50.:tis==3?60.:(tis==1||tis==6)?34.:tis==5?80.:12.;
-  float sp=(tis==7?.45:tis==3?.5:(tis==1||tis==6)?.32:tis==5?.6:.06)*pow(max(dot(N,H),0.),gloss);
+  float sp=(tis==7?.39:tis==3?.38:(tis==1||tis==6)?.19:tis==5?.48:.052)*pow(max(dot(N,H),0.),gloss);
   float fres=pow(1.-max(dot(N,V),0.),3.);
-  vec3 c=base*(amb*occ+vec3(1.,.95,.88)*k*mix(.55,1.,occ)*1.05+vec3(.5,.58,.72)*f*.28*occ)+vec3(sp)*mix(.3,1.,occ);
-  if(tis==1||tis==6) c+=base*vec3(.9,.35,.28)*fres*.16*occ;                         // wet tissue sheen / scatter at grazing angles
+  vec3 c=base*(amb*occ+vec3(1.,.95,.88)*k*mix(.55,1.,occ)*1.05+vec3(.58,.69,.84)*f*.36*occ)+vec3(sp)*mix(.3,1.,occ);
+  if(tis==1||tis==6) c+=base*vec3(.94,.51,.41)*fres*.22*occ+vec3(.06,.09,.11)*fres*f;                         // wet tissue sheen / scatter at grazing angles
   else c+=vec3(.9,.92,1.)*fres*.06*occ;
   if(look<=0.){ float d=max(dot(N,normalize(V+vec3(.3,.2,.6))),0.)*.75+.22; c=col.rgb*d; }
   vec3 t=aces(c*.95); float lu=dot(t,vec3(.299,.587,.114)); t=clamp(mix(vec3(lu),t,1.18),0.,1.);   // tone map, then restore saturation
@@ -205,7 +205,7 @@ function partColor(k){
   if(p.k==='artery'&&Life.on&&!/carotid|facial|temporal|maxillary|occipital|labial|angular|submental|alveolar|mylohyoid|meningeal|supra-orbital|supratrochlear|pharyngeal|lingual/i.test(p.n))return HID;if(p.k==='artery')return showArt||view==='inside'?(apaint(p.ar)||ARTC):HID;
   if(view==='neuro'&&p.c[2]>SKULLZ&&(p.k==='bone'?!/vertebra/i.test(p.n):(p.k!=='muscle'||!lesion||!lesion.R.hit.has(k))))return HID;
   if(p.k==='bone') return showBones?BONE:HID;
-  if(p.k==='nerve') return showNerves?(npaint(p.nv)||NERVE):HID;
+  if(p.k==='nerve') return showNerves?(npaint(p.nv,p)||NERVE):HID;
   if(p.k==='ctx') return (!['explore','needle'].includes(view)||!showCtx)?HID:(k===ctxSel?[150,120,108,255]:CTX);   // context muscles only in Explore, so they never hide a quiz target
   const c=paint(p.m,p);return !showMus&&(!c||c===DIM)&&['explore','cut','neuro'].includes(view)?HID:c||MUS;
 }
@@ -223,7 +223,11 @@ function matrices(){
   if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
   const cp=Math.cos(cam.pitch);eye=[cam.t[0]+cam.dist*cp*Math.sin(cam.yaw),cam.t[1]-cam.dist*cp*Math.cos(cam.yaw),cam.t[2]+cam.dist*Math.sin(cam.pitch)];
   const Pm=persp(.62,W/H,cam.dist*.02,cam.dist*6),pr=$('side').getBoundingClientRect();const intro=document.body.classList.contains("intro");
-  if(intro)Pm[9]=-.16;else if(W>700){const an=$('answer'),l=an&&!an.hidden&&W>1000?an.getBoundingClientRect().right:$('rail').getBoundingClientRect().right;Pm[8]=((W-pr.left)-l)/W;const f=Math.min(1,(pr.left-l)/(H*.62));Pm[0]*=f;Pm[5]*=f}   // centre the body between the rail and the panel
+  if(intro){
+    const space=Math.max(150,$('intro').getBoundingClientRect().top-12);
+    const f=Math.min(1,space/H*1.24,W/(H*(view==='move'?.94:.55)));
+    Pm[9]=space/H-1;Pm[0]*=f;Pm[5]*=f
+  }else if(W>700){const an=$('answer'),l=an&&!an.hidden&&W>1000?an.getBoundingClientRect().right:$('rail').getBoundingClientRect().right;Pm[8]=((W-pr.left)-l)/W;const f=Math.min(1,(pr.left-l)/(H*(view==='explore'&&!sel&&!Skin.isMap()?.41:.62)));Pm[0]*=f;Pm[5]*=f}   // centre the body between the rail and the panel
   else{const head=$('top').getBoundingClientRect().top+46,low=H-pr.top,space=Math.max(120,H-low-head-12);Pm[9]=-(low-head)/H;Pm[0]*=space/H;Pm[5]*=space/H}   // or between the search field and the sheet
   VP=mul(Pm,look(eye,cam.t,[0,0,1]));
 }
@@ -238,7 +242,7 @@ precision highp float; in vec2 q; uniform float a; out vec4 O; void main(){float
     const c=bodyCentre();FL={p,v:gl.createVertexArray(),o:[c[0],c[1],P.lo[2]+4],VP:gl.getUniformLocation(p,'VP'),uo:gl.getUniformLocation(p,'o'),a:gl.getUniformLocation(p,'a')}}
   if(cam.pitch<0)return;gl.useProgram(FL.p);gl.uniformMatrix4fv(FL.VP,false,VP);gl.uniform3fv(FL.uo,FL.o);gl.uniform1f(FL.a,S.lights==='dim'?.75:.42);gl.bindVertexArray(FL.v);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.depthMask(true);gl.disable(gl.BLEND)}
 function draw(mode){
-  if(view==='scan'){if(mode===0)Scan.draw();Shell.ring();return}
+  if(view==='scan'&&Scan.vol){if(mode===0)Scan.draw();Shell.ring();return}
   gl.viewport(0,0,cv.width,cv.height);mode===1?gl.clearColor(0,0,0,0):gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
   gl.useProgram(prog);gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.lo,P.lo);gl.uniform1f(U.sc,P.sc);gl.uniform3fv(U.eye,eye);gl.uniform1i(U.mode,mode);gl.uniform1f(U.look,LOOK);gl.uniform3f(U.ld,Math.sin(cam.yaw),-Math.cos(cam.yaw),Math.max(-1,Math.min(1,(cam.pitch+.6)*4)));gl.uniformMatrix4fv(U.J,false,Move.J);Shape.uniforms(U);gl.uniform1f(U.fem,Body.female?1:0);gl.vertexAttrib3f(5,0,0,0);gl.vertexAttribI4ui(7,0,0,0,0);gl.vertexAttrib1f(8,0);gl.vertexAttrib1f(6,0);gl.vertexAttrib1f(9,0);
   if(mode===0){drawFloor();gl.useProgram(prog)}gl.uniform1f(U.ov,0);const cover=Skin.isPlain()&&!Needle.armOff;gl.bindVertexArray(VAO);if(!cover)LOD.draw(mode);
@@ -249,17 +253,19 @@ function draw(mode){
     for(const k of mk){const p=P.parts[k];gl.drawElements(gl.TRIANGLES,p.i[1],gl.UNSIGNED_INT,p.i[0]*4)}
     if(nk.length){gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform1f(U.ov,.95);for(const k of nk){const p=P.parts[k];gl.drawElements(gl.TRIANGLES,p.i[1],gl.UNSIGNED_INT,p.i[0]*4)}}   // nerves on top
     gl.disable(gl.BLEND)}
-  if(mode===0){drawPath();Skin.draw(mode,true);SliceTools.project();Practical.pin();Shell.ring();Dissect.frame()}
+  if(mode===0){drawPath();Skin.draw(mode,true);SliceTools.project();Practical.pin();Shell.ring();Dissect.frame();if($('introPin'))Intro.pin()}
 }
 let xray=[];const setXray=(ms,ns=[],as=null)=>{xray=ms.flatMap(m=>muscleParts[m]||[]).concat(P.parts.map((p,k)=>(p.k==='nerve'&&ns.includes(p.nv))||(as&&p.k==='artery'&&as.has(p.ar))?k:-1).filter(k=>k>=0));dirty=true};
-let anim=null;
-function loop(){requestAnimationFrame(loop);if(anim){const t=Math.min(1,(performance.now()-anim.s)/550),e=t<.5?2*t*t:1-(-2*t+2)**2/2;cam.t=anim.a.t.map((v,i)=>v+(anim.b.t[i]-v)*e);cam.dist=anim.a.dist+(anim.b.dist-anim.a.dist)*e;if(t>=1)anim=null;dirty=true}if(Life.tick(performance.now()))dirty=true;if(!dirty)return;dirty=false;matrices();draw(0)}
+let anim=null,yawFrame=0;
+const reducedMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function stopCamera(){anim=null;cancelAnimationFrame(yawFrame)}
+function loop(){requestAnimationFrame(loop);if(anim){const t=Math.min(1,(performance.now()-anim.s)/(reducedMotion()?1:510)),e=t<.5?2*t*t:1-(-2*t+2)**2/2;cam.t=anim.a.t.map((v,i)=>v+(anim.b.t[i]-v)*e);cam.dist=anim.a.dist+(anim.b.dist-anim.a.dist)*e;if(t>=1)anim=null;dirty=true}if(Life.tick(performance.now()))dirty=true;if(!dirty)return;dirty=false;matrices();draw(0)}
 function flyTo(c,r){anim={s:performance.now(),a:{t:cam.t.slice(),dist:cam.dist},b:{t:c.slice(),dist:Math.max(320,r*4.6)}}}
 // turn the camera to face the muscle from outside the body (front, back or side), then fly in
 let BC=null;function bodyCentre(){if(BC)return BC;const b=P.parts.filter(p=>p.k==='bone');BC=[0,0].map(i=>b.reduce((a,p)=>a+p.c[i],0)/b.length);return BC}
 function focusMuscle(m,side="right"){const ks=muscleParts[m];if(!ks)return;const k=ks.find(i=>P.parts[i].side===side)??ks[0],p=P.parts[k],c=bodyCentre();
   const dx=(p.c[0]-c[0])*.45,dy=p.c[1]-c[1];if(Math.hypot(dx,dy)>8){const y=Math.atan2(dx,-dy);anim0Yaw(y)}flyTo(p.c,p.r)}
-function anim0Yaw(y){const y0=cam.yaw;let d=((y-y0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;const s=performance.now();(function st(){const t=Math.min(1,(performance.now()-s)/550);cam.yaw=y0+d*(t<.5?2*t*t:1-(-2*t+2)**2/2);dirty=true;if(t<1)requestAnimationFrame(st)})()}
+function anim0Yaw(y){cancelAnimationFrame(yawFrame);if(reducedMotion()){cam.yaw=y;dirty=true;return}const y0=cam.yaw;let d=((y-y0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;const s=performance.now();(function st(){const t=Math.min(1,(performance.now()-s)/550);cam.yaw=y0+d*(t<.5?2*t*t:1-(-2*t+2)**2/2);dirty=true;if(t<1)yawFrame=requestAnimationFrame(st)})()}
 function frameRegion(rg){if(rg==='all'){const c=bodyCentre();flyTo([c[0],c[1],innerWidth>700?765:800],innerWidth>700?735:640);return}
   const ks=P.parts.map((p,k)=>k).filter(k=>P.parts[k].m&&(rg==='all'||G.muscles[P.parts[k].m].region===rg)&&P.parts[k].side!=='left');if(!ks.length)return;
   const c=[0,0,0];ks.forEach(k=>P.parts[k].c.forEach((v,i)=>c[i]+=v/ks.length));let r=0;ks.forEach(k=>r=Math.max(r,Math.hypot(...sub(P.parts[k].c,c))+P.parts[k].r*.5));flyTo(c,r*.62)}
@@ -268,9 +274,9 @@ function frameRegion(rg){if(rg==='all'){const c=bodyCentre();flyTo([c[0],c[1],in
 let pf=null,tapXY=[0,0];
 function pick(x,y){
   matrices();const W=cv.width,H=cv.height;
-  if(!pf||pf.w!==W||pf.h!==H){pf={w:W,h:H,f:gl.createFramebuffer(),t:gl.createTexture(),z:gl.createRenderbuffer()};gl.bindTexture(gl.TEXTURE_2D,pf.t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,W,H);gl.bindRenderbuffer(gl.RENDERBUFFER,pf.z);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,pf.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,pf.t,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,pf.z)}
+  if(!pf||pf.w!==W||pf.h!==H){if(pf){gl.deleteTexture(pf.t);gl.deleteRenderbuffer(pf.z);gl.deleteFramebuffer(pf.f)}pf={w:W,h:H,f:gl.createFramebuffer(),t:gl.createTexture(),z:gl.createRenderbuffer()};gl.bindTexture(gl.TEXTURE_2D,pf.t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,W,H);gl.bindRenderbuffer(gl.RENDERBUFFER,pf.z);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,pf.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,pf.t,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,pf.z)}
   gl.bindFramebuffer(gl.FRAMEBUFFER,pf.f);draw(1);
-  const dpr=W/cv.clientWidth,px=Math.round(x*dpr),py=Math.round(H-y*dpr),R=6,u=new Uint8Array((2*R+1)**2*4);
+  const dpr=W/cv.clientWidth,px=Math.floor(x*dpr),py=H-1-Math.floor(y*H/cv.clientHeight),R=matchMedia('(pointer:coarse)').matches?12:6,u=new Uint8Array((2*R+1)**2*4);
   gl.readPixels(px-R,py-R,2*R+1,2*R+1,gl.RGBA,gl.UNSIGNED_BYTE,u);gl.bindFramebuffer(gl.FRAMEBUFFER,null);dirty=true;
   let best=-1,bd=1e9;for(let i=0;i<(2*R+1)**2;i++)if(u[i*4+2]===255){const d=Math.hypot(i%(2*R+1)-R,Math.floor(i/(2*R+1))-R);if(d<bd){bd=d;best=u[i*4]+u[i*4+1]*256-1}}
   return best;
@@ -278,7 +284,7 @@ function pick(x,y){
 
 /* ---------- input: mouse + touch (rotate, pinch zoom, two-finger pan, tap) ---------- */
 const ptr=new Map();let downAt=null,moved=0,pinch0=null;
-cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button});if(ptr.size===1){downAt={x:e.clientX,y:e.clientY,t:performance.now()};moved=0}else downAt=null;pinch0=null});
+cv.addEventListener('pointerdown',e=>{stopCamera();cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button});if(ptr.size===1){downAt={x:e.clientX,y:e.clientY,t:performance.now()};moved=0}else downAt=null;pinch0=null});
 cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
   if(ptr.size===1&&p.b!==2&&!e.shiftKey){cam.yaw-=dx*.008;cam.pitch=Math.max(-1.45,Math.min(1.45,cam.pitch+dy*.006))}
   else if(ptr.size===1){pan(dx,dy)}
@@ -288,7 +294,7 @@ cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;
 const up=e=>{dirty=true;ptr.delete(e.pointerId);if(downAt&&moved<8&&performance.now()-downAt.t<500){if(Exam.on())Exam.tap(e.clientX,e.clientY);else if(view==='needle')Needle.tap(e.clientX,e.clientY);else{tapXY=[e.clientX,e.clientY];onTap(pick(e.clientX,e.clientY))}}downAt=null;pinch0=null};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{dirty=true;ptr.delete(e.pointerId);downAt=null});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-cv.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(120,Math.min(5000,cam.dist*Math.exp(e.deltaY*.0012)));anim=null;dirty=true},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(120,Math.min(5000,cam.dist*Math.exp(e.deltaY*.0012)));stopCamera();dirty=true},{passive:false});
 function pan(dx,dy){const k=cam.dist*.0011,cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw);cam.t[0]-=dx*k*cy;cam.t[1]-=dx*k*sy;cam.t[2]+=dy*k}
 addEventListener('resize',()=>dirty=true);
 
@@ -332,6 +338,7 @@ $('track').onchange=e=>{S.track=e.target.value;if(COURSES.has(S.track))S.course=
 function setView(v){if(Dissect.cutting)Dissect.stop(true);Dissect.endAttach();if(view==='scan'&&v!=='scan')frameRegion('all');if(!['cut','move'].includes(v))Injury.choose(null);Life.on=false;Life.cuts=[];Life.brainOn(false);if(view==='needle'&&v!=='needle')Needle.leave();Body.close();Vascular.reset();Skin.off();Move.stop();Practical.stop();if(v!=='slices')SliceTools.leave();view=v;panel.scrollTop=0;if(pathVAO){gl.deleteVertexArray(pathVAO.vao);pathVAO=null}sel=null;cutN=null;cutA=null;HLB=new Set();apaint=()=>null;if(v!=='cut')showArt=false;
   ({localize:Localize.open,deck:()=>Deck.open(),inside:Inside.open,needle:Needle.open,clinic:Clinic.open,scan:Scan.open,explore:renderExplore,cut:renderCut,quiz:()=>{nextCard()},neuro:()=>{renderNeuro().then(aimNeuro)},move:()=>Move.open(),slices:renderSlices,progress:renderProgress,practice:Shell.practice})[v]();Shell.sync()}
 function onTap(k){
+  if($('intro'))return;
   if(view==='scan')return;
   if(view==='inside')return Inside.tap(k);
   if(view==='cut'&&cutMode==='artery'&&k>=30000&&k<50000)return Inside.tapBlood(k-30000,tapXY[0],tapXY[1]);
@@ -357,9 +364,9 @@ function wireRegion(after){panel.querySelectorAll('[data-rg]').forEach(c=>c.oncl
 /* Explore: tap a muscle to see its verified facts and its graph neighbours */
 function renderExplore(){
   if(Skin.isMap())return Skin.panelMap();
-  setXray(sel?[sel]:[]);npaint=()=>null;paint=m=>m===sel?SEL:(sel&&siblings(sel).includes(m)?SIB:null);recolor();
+  setXray(sel?[sel]:[]);npaint=()=>null;paint=m=>m===sel?SEL:(sel?(siblings(sel).includes(m)?SIB:DIM):null);recolor();
   let h='';
-  if(!sel){h+='<h2>Tap anything on the body</h2><div class="tools">'+Shell.tool('exDis','cut','Dissect')+Shell.tool('exNam','label','Names')+Shell.tool('exQuiz','ask','Name them')+Shell.tool('exBody','body',Body.label())+'</div><p class="note">Or pick a muscle.</p>'+regionBar()+'<div id="list"></div>'}
+  if(!sel){h+='<div class="kicker">Anatomy Graph</div><h2>Tap anything on the body</h2><p class="note">Drag to turn. Pinch or scroll to zoom.</p><button id="startDay" class="launch">Practise today</button><h3>Explore in 3D</h3><div class="tools">'+Shell.tool('exDis','cut','Dissect')+Shell.tool('exNam','label','Names')+Shell.tool('exQuiz','ask','Name them')+Shell.tool('exBody','body',Body.label())+'</div><details id="atlas"><summary>Browse muscles</summary><input type="search" class="edit" id="atlasFilter" placeholder="Muscle or nerve" aria-label="Filter muscles by name or nerve">'+regionBar()+'<div id="list"></div></details><h3>Try a question</h3><button class="example" id="exAsk">Cannot lift the wrist, but the elbow still straightens</button><button class="example" id="exInside">What lies behind the stomach?</button>'}
   else{const m=M()[sel];
     h+=`<h2>${esc(cap(sel))}</h2><div class="note">${esc(cap(m.region))}</div><div class="row" style="margin-top:12px"><button class="btn small" id="hideIt">Hide</button><button class="btn small" id="onlyIt">${Shell.only===sel?'Show the rest':'Isolate'}</button><button class="btn small" id="attIt">${Dissect.act?'Show the muscle':'Attachments'}</button><button class="btn small" id="toslice">In a slice</button><button class="btn small" id="back">All muscles</button></div>`;
     h+=`<h3>Facts</h3>`+(m.nerve.length?`<div class="fact"><b>Nerve</b>${m.nerve.map(n=>`<span class="chip" data-n="${esc(n)}">${esc(n)}</span>`).join('')}${evidence(sel,'nerve')}${m.branch?`<div class="note">${esc(m.branch)}</div>`:''}</div>`:'');
@@ -371,8 +378,16 @@ function renderExplore(){
     const sib=siblings(sel);if(sib.length)h+=`<h3>Same nerve</h3>`+sib.map(s=>`<span class="chip" data-m="${esc(s)}">${esc(s)}</span>`).join('');
     const un=Object.entries(m.unverified);if(un.length)h+=`<h3>Not yet verified</h3>`+un.map(([k,v])=>`<div class="fact"><b>${cap(k)}</b> ${esc(v)} <span class="note">(one source)</span></div>`).join('');
   }
+  const open=$('atlas')?.open,filter=$('atlasFilter')?.value||'';
   panel.innerHTML=h;wireEvidence();wireRegion(renderExplore);
-  if(!sel){listMuscles('');$('exDis').onclick=Dissect.start;$('exNam').onclick=()=>{Dissect.toggle('names');renderExplore()};$('exQuiz').onclick=()=>{Dissect.toggle('quiz');renderExplore()};$('exBody').onclick=Body.open;if(Dissect.on)$(Dissect.mode==='quiz'?'exQuiz':'exNam').classList.add('on')}else Inside.info().then(()=>{const s=panel.querySelector('#rel');if(s){s.innerHTML=Inside.around(sel);Inside.wireNear()}});if($('hideIt')){$('hideIt').onclick=()=>Shell.hide(sel);$('onlyIt').onclick=()=>Shell.isolate(sel);$('attIt').onclick=()=>Dissect.attach(sel).then(ok=>{if(!ok&&$('attIt'))$('attIt').textContent='Not mapped for this one'})}
+  if(!sel){
+    $('startDay').onclick=()=>setView('practice');
+    $('exAsk').onclick=()=>Ask.ask(Ask.TRY[0]);$('exInside').onclick=()=>Ask.ask(Ask.TRY[1]);
+    $('atlas').open=!!open;$('atlasFilter').value=filter;
+    $('atlasFilter').oninput=e=>listMuscles(e.target.value);
+    $('atlas').ontoggle=()=>{if($('atlas')?.open)listMuscles($('atlasFilter').value)}
+  }else panel.scrollTop=0;
+  if(!sel){if(open)listMuscles(filter);$('exDis').onclick=Dissect.start;$('exNam').onclick=()=>{Dissect.toggle('names');renderExplore()};$('exQuiz').onclick=()=>{Dissect.toggle('quiz');renderExplore()};$('exBody').onclick=Body.open;if(Dissect.on)$(Dissect.mode==='quiz'?'exQuiz':'exNam').classList.add('on')}else Inside.info().then(()=>{const s=panel.querySelector('#rel');if(s){s.innerHTML=Inside.around(sel);Inside.wireNear()}});if($('hideIt')){$('hideIt').onclick=()=>Shell.hide(sel);$('onlyIt').onclick=()=>Shell.isolate(sel);$('attIt').onclick=()=>Dissect.attach(sel).then(ok=>{if(!ok&&$('attIt'))$('attIt').textContent='Not mapped for this one'})}
   panel.querySelectorAll('[data-m]').forEach(c=>c.onclick=()=>{sel=c.dataset.m;renderExplore();focusMuscle(sel)});
   panel.querySelectorAll('[data-n]').forEach(c=>c.onclick=()=>{setView('cut');selectNerve(c.dataset.n)});
   const b=$('back');if(b)b.onclick=()=>{sel=null;renderExplore()};const ts=$('toslice');if(ts)ts.onclick=()=>{const ks=muscleParts[sel]||[];const k=ks.find(i=>P.parts[i].side==='right')??ks[0];if(SV)jumpToPart(k);else slicePend=k;setView('slices')};
@@ -387,13 +402,13 @@ function renderCut(){
   const modeBar='';
   if(cutMode==='artery'){Skin.off();return renderBlock(modeBar)}
   if(cutN)Injury.fresh(cutN);const fam=cutN?family(cutN):[],hit=cutN?[...musclesOf(cutN).filter(m=>!Injury.spared(m,cutN)),...Injury.extra(cutN)]:[],V=cutN?variantFx(cutN):{spare:new Set(),add:new Set(),notes:[]};
-  setXray([...hit,...V.add],fam);apaint=()=>null;
-  paint=m=>{if(!cutN)return null;if(hit.includes(m))return V.spare.has(m)?PARTC:BAD;return V.add.has(m)?PARTC:DIM};npaint=n=>cutN?(fam.includes(n)?[255,224,110,255]:NDIM):null;recolor();
+  setXray([...hit,...V.add],fam);xray=xray.filter(k=>P.parts[k].side!=='left');apaint=()=>null;
+  paint=(m,p)=>{if(!cutN)return null;if(p?.side==='left')return DIM;if(hit.includes(m))return V.spare.has(m)?PARTC:BAD;return V.add.has(m)?PARTC:DIM};npaint=(n,p)=>cutN?(p?.side!=='left'&&fam.includes(n)?[255,224,110,255]:NDIM):null;recolor();
   const picker=()=>regionBar()+'<div class="names">'+ns.map(n=>`<button data-n="${esc(n)}">${esc(cap(n))}</button>`).join('')+'</div>';
   const ns=Object.keys(G.nerves).filter(n=>region==='all'||musclesOf(n).some(m=>M()[m].region===region)).sort();
   let h=cutN?'<h2>'+esc(cap(cutN))+' cut</h2>':'<h2>Which nerve is cut?</h2><p class="note">Tap a yellow nerve on the body. It is cut near the spot you touch.</p>'+Injury.list()+'<h3>Every nerve</h3>'+picker();
   if(cutN){const ms=hit,drawn=P.parts.some(p=>p.k==='nerve'&&fam.includes(p.nv));
-    h+=`<p class="note">Red has stopped working. Orange still works in part.</p><div class="row">${Move.best(cutN)?'<button class="btn primary" id="seeMove">See the movement</button>':''}<button class="btn" id="another">Another nerve</button></div>`+Injury.bar()+(Injury.site()?.skin?(Skin.off(),'<h3>Skin</h3><p>'+(Injury.site().skin==='none'?'No skin goes numb.':esc(Injury.site().skin)+'.')+'</p>'):Skin.numb({nerve:cutN}))+`<h3>${ms.length?ms.length+' muscle'+(ms.length>1?'s':'')+' affected':'No muscle is affected'}</h3>`+(fam.length>1&&!Injury.site()?.spare.length?`<p class="note">Includes its branches: ${esc(fam.slice(1).join(', '))}.</p>`:'')+
+    h+=`<p class="note">Patient’s right · Red marks affected muscles. Orange marks partial involvement.</p><div class="row">${Move.best(cutN)?'<button class="btn primary" id="seeMove">See the movement</button>':''}<button class="btn" id="another">Another nerve</button></div>`+Injury.bar()+(document.body.classList.contains('intro')?'':Injury.site()?.skin?(Skin.off(),'<h3>Skin</h3><p>'+(Injury.site().skin==='none'?'No skin goes numb.':esc(Injury.site().skin)+'.')+'</p>'):Skin.numb({nerve:cutN}))+`<h3>${ms.length?ms.length+' muscle'+(ms.length>1?'s':'')+' affected':'No muscle is affected'}</h3>`+(fam.length>1&&!Injury.site()?.spare.length?`<p class="note">Includes its branches: ${esc(fam.slice(1).join(', '))}.</p>`:'')+
       (drawn?`<p class="note">${P.parts.some(p=>p.k==='nerve'&&fam.includes(p.nv)&&!p.za)?'Yellow: the nerve (traced from Z-Anatomy where available, otherwise a schematic path from bone landmarks).':'Yellow: the nerve and its branches, traced meshes from Z-Anatomy.'}</p>`:'')+
       ms.map(m=>`<div class="fact"><b style="color:${V.spare.has(m)?'#ec9650':'var(--bad)'};min-width:0">●</b> ${esc(cap(m))}${V.spare.has(m)?' <span class="note">partly spared by a variant</span>':''}${M()[m].facts.action?` <span class="note">— loses: ${esc(M()[m].facts.action)}</span>`:''}${M()[m].nerve.filter(x=>!fam.includes(x)).length?` <span class="note">(also supplied by ${esc(M()[m].nerve.filter(x=>!fam.includes(x)).join(', '))}, so partly spared)</span>`:''}</div>`).join('')+
       [...V.add].map(m=>`<div class="fact"><b style="color:#ec9650;min-width:0">●</b> ${esc(cap(m))} <span class="note">partly weakened, only because of a variant</span></div>`).join('')+

@@ -60,7 +60,7 @@ const Practical=(()=>{
     return{off,s,score:c+(s.frac<.08?20:0)-s.frac};
   }
   function stage(o){
-    const k=o.k,p=P.parts[k],c=bodyCentre();anim=null;hide=new Set();keep=k;pinV=-1;recolor();
+    const k=o.k,p=P.parts[k],c=bodyCentre();stopCamera();hide=new Set();keep=k;pinV=-1;recolor();
     cam.t=p.c.slice();cam.dist=Math.max(330,Math.min(1500,p.r*5.2));
     const dx=(p.c[0]-c[0])*.45,dy=p.c[1]-c[1],y0=Math.hypot(dx,dy)>8?Math.atan2(dx,-dy):0;let best=null;
     // try each side and keep the one that needs the least taken away
@@ -87,7 +87,7 @@ const Practical=(()=>{
   const button=()=>'<div class="row" style="margin:6px 0"><button class="btn small" onclick="Practical.setup()">Start a lab practical</button></div>';
   const KIND={muscle:'Muscles',nerve:'Nerves',artery:'Arteries',bone:'Bones'};
   async function setup(){
-    quiz=null;run=null;stop();panel.innerHTML='<h2>Lab practical</h2><p class="note">Preparing…</p>';await Deck.ready();if(view!=='quiz')return;
+    quiz=null;run=null;stop();frameRegion('all');anim0Yaw(0);cam.pitch=.12;panel.innerHTML='<h2>Lab practical</h2><p class="note">Preparing…</p>';await Deck.ready();if(view!=='quiz')return;
     opts??={region:region,kinds:['muscle','nerve','artery','bone'],n:10,secs:60,lecture:''};const L=[...new Set(Deck.list().map(c=>c.course).filter(Boolean))];if(!L.includes(opts.lecture))opts.lecture='';
     paint=()=>null;npaint=()=>null;setXray([]);recolor();
     const chip=(a,v,l,on)=>`<span class="chip ${on?'on':''}" data-${a}="${esc(v)}">${esc(l)}</span>`;

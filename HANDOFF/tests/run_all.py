@@ -14,6 +14,9 @@ URL = f'http://127.0.0.1:{PORT}/index.html'
 ARGS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 
 
+if os.getenv('METAL')=='1':  # Additional Mac GPU run. Software WebGL remains the default.
+    ARGS=['--use-angle=metal','--ignore-gpu-blocklist']
+
 def ev(js):  # helper: evaluate an expression in the page
     return f'() => ({js})'
 
@@ -678,6 +681,24 @@ async def check_review_and_intro(pg):
     await pg.evaluate("()=>{delete S.review;Review.open()}");await pg.wait_for_selector('#rvOk');await pg.fill('#rvBy','Test Teacher, MD');await pg.click('#rvOk');assert await pg.evaluate("Object.values(S.review.facts).length")==1
     k=await pg.evaluate("()=>{const f=Object.keys(S.review.facts)[0].split('|');return Review.mark(...f)}");assert 'Approved by Test Teacher' in k
     await pg.evaluate("()=>{delete S.review;save();setView('explore');Intro.start(true)}");await pg.click('#inA');await pg.click('#inB');await pg.click('[data-a="1"]');assert 'Right' in await pg.inner_text('#intro');await pg.click('[data-g=practice]');assert await pg.evaluate("view==='practice'&&!document.body.classList.contains('intro')");await pg.evaluate("()=>setView('explore')")
+
+async def check_astra_focus(pg):
+    await pg.evaluate("()=>{setView('explore');Intro.start(true)}")
+    await pg.click('#inA')
+    assert await pg.evaluate("""()=>xray.length>0&&xray.every(k=>P.parts[k].side!=='left')&&
+       P.parts.every((p,k)=>p.side!=='left'||partColor(k)!==BAD)""")
+    await pg.click('#inX')
+    assert await pg.evaluate("view==='explore'&&!xray.length&&!!$('startDay')&&!$('atlas').open")
+    await pg.click('#atlas summary')
+    await pg.fill('#atlasFilter','soleus')
+    await pg.click('#list [data-m=soleus]')
+    assert await pg.evaluate("sel==='soleus'")
+    await pg.evaluate("()=>{anim0Yaw(1.6);stopCamera();cam.yaw=.35}")
+    await pg.wait_for_timeout(650)
+    assert await pg.evaluate("cam.yaw===.35")
+    await pg.evaluate("setView('explore')")
+    return True
+
 
 async def check_offline_list(pg):
     """Every script and data file the page asks for is in the offline list or the save-on-use list."""

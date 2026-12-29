@@ -1,6 +1,6 @@
 // One cache per app scope. Optional binary volumes download on first use.
 const prefix='anatomygraph-'+new URL(self.registration.scope).pathname+'-';
-const C=prefix+'v19';
+const C=prefix+'astra-1';
 const shell=['./','index.html','ui.css','mona.woff2','shell.js','parts.json','graph.json','arteries.json','geom.bin','look.bin','neuro.json','deck.js','notes.js','photos.js','shape.js','life.js','inside.js','needle.js','injury.js','scan.js','clinic.js','dissect.js','ask.js','review.js','cases2.js','organs.json','relations.json','life.json','shape.json','attach.json','sense.js','move.js','exam.js','practical.js','body_maps.json','vascular.js','tablet.js','slice-tools.js','cases.js','localize.js','evidence.bin','slices.json','manifest.json','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(C);
