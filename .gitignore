@@ -1,0 +1,6 @@
+__pycache__/
+*.npz
+.DS_Store
+HANDOFF/tests/shots/
+__pycache__/
+*.pyc

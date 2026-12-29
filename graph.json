@@ -1,0 +1,5719 @@
+{
+ "muscles": {
+  "abductor digiti minimi of hand": {
+   "name": "abductor digiti minimi of hand",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "acromial part of deltoid": {
+   "name": "acromial part of deltoid",
+   "region": "upper limb",
+   "nerve": [
+    "axillary nerve"
+   ],
+   "facts": {
+    "origin": "acromion; clavicle; scapula",
+    "insertion": "deltoid tuberosity of the humerus",
+    "action": "abduction of the arm at the shoulder joint"
+   },
+   "unverified": {
+    "blood supply": "anterior humeral circumflex artery; posterior humeral circumflex artery; thoracoacromial artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "adductor brevis": {
+   "name": "adductor brevis",
+   "region": "lower limb",
+   "nerve": [
+    "obturator nerve"
+   ],
+   "facts": {
+    "action": "adducting of the hip joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "adductor magnus": {
+   "name": "adductor magnus",
+   "region": "lower limb",
+   "nerve": [
+    "obturator nerve"
+   ],
+   "facts": {
+    "origin": "ischiopubic ramus; tuberosity of the ischium",
+    "insertion": "adductor tubercle of femur; linea aspera",
+    "action": "adducting of the hip joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "ascending part of trapezius": {
+   "name": "ascending part of trapezius",
+   "region": "upper limb",
+   "nerve": [
+    "spinal accessory nerve"
+   ],
+   "facts": {
+    "action": "extension of the head; extension of the neck; lateral flexion of the head and neck; lateral rotation of the pectoral girdle; retraction of the pectoral girdle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "brachialis": {
+   "name": "brachialis",
+   "region": "upper limb",
+   "nerve": [
+    "musculocutaneous nerve",
+    "radial nerve"
+   ],
+   "facts": {},
+   "unverified": {
+    "blood supply": "Superior ulnar collateral artery; brachial artery; radial recurrent artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "clavicular part of deltoid": {
+   "name": "clavicular part of deltoid",
+   "region": "upper limb",
+   "nerve": [
+    "axillary nerve"
+   ],
+   "facts": {
+    "origin": "acromion; clavicle; scapula",
+    "insertion": "deltoid tuberosity of the humerus",
+    "action": "abduction of the arm at the shoulder joint"
+   },
+   "unverified": {
+    "blood supply": "anterior humeral circumflex artery; posterior humeral circumflex artery; thoracoacromial artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "clavicular part of pectoralis major": {
+   "name": "clavicular part of pectoralis major",
+   "region": "upper limb",
+   "nerve": [
+    "lateral pectoral nerve"
+   ],
+   "facts": {},
+   "unverified": {
+    "blood supply": "lateral thoracic artery; superior thoracic artery; thoracoacromial artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "coracobrachialis": {
+   "name": "coracobrachialis",
+   "region": "upper limb",
+   "nerve": [
+    "musculocutaneous nerve"
+   ],
+   "facts": {
+    "origin": "coracoid process",
+    "insertion": "anteromedial surface of humerus",
+    "action": "adduction of the arm at the shoulder joint; flexion of the arm at the shoulder joint"
+   },
+   "unverified": {
+    "blood supply": "anterior humeral circumflex artery; brachial artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "descending part of trapezius": {
+   "name": "descending part of trapezius",
+   "region": "upper limb",
+   "nerve": [
+    "spinal accessory nerve"
+   ],
+   "facts": {
+    "action": "extension of the head; extension of the neck; lateral flexion of the head and neck; lateral rotation of the pectoral girdle; retraction of the pectoral girdle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "flexor digitorum profundus": {
+   "name": "flexor digitorum profundus",
+   "region": "upper limb",
+   "nerve": [
+    "anterior interosseous nerve",
+    "ulnar nerve"
+   ],
+   "facts": {
+    "origin": "anterior surface of ulna; coronoid process of the ulna; interosseous border of diaphysis of radius; interosseous membrane of forearm; medial surface of ulna",
+    "insertion": "distal phalanx of index finger; distal phalanx of little finger; distal phalanx of middle finger; distal phalanx of ring finger",
+    "action": "flexion of the fingers; flexion of the wrist joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "flexor digitorum superficialis": {
+   "name": "flexor digitorum superficialis",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "facts": {
+    "origin": "anterior border of diaphysis of radius; coronoid process of the ulna; medial epicondyle of the humerus",
+    "insertion": "middle phalanx of index finger; middle phalanx of little finger; middle phalanx of middle finger; middle phalanx of ring finger",
+    "action": "flexion of the fingers; flexion of the wrist joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "flexor pollicis brevis": {
+   "name": "flexor pollicis brevis",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "flexor pollicis longus": {
+   "name": "flexor pollicis longus",
+   "region": "upper limb",
+   "nerve": [
+    "anterior interosseous nerve",
+    "median nerve"
+   ],
+   "facts": {
+    "origin": "anterior surface of radius; interosseous membrane of forearm",
+    "insertion": "distal phalanx of thumb",
+    "action": "flexion of the thumb"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "humeral head of flexor carpi ulnaris": {
+   "name": "humeral head of flexor carpi ulnaris",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "facts": {
+    "origin": "medial epicondyle of the humerus"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified"
+   }
+  },
+  "infraspinatus muscle": {
+   "name": "infraspinatus muscle",
+   "region": "upper limb",
+   "nerve": [
+    "suprascapular nerve"
+   ],
+   "facts": {
+    "insertion": "greater tubercle",
+    "action": "abduction of the arm at the shoulder joint; lateral rotation of the arm at the shoulder joint"
+   },
+   "unverified": {
+    "blood supply": "Circumflex scapular artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "levator palpebrae superioris": {
+   "name": "levator palpebrae superioris",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "oculomotor nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "levator scapulae": {
+   "name": "levator scapulae",
+   "region": "upper limb",
+   "nerve": [
+    "dorsal scapular nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "levator veli palatini": {
+   "name": "levator veli palatini",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "facts": {
+    "origin": "petrous part of the temporal bone",
+    "insertion": "palatine aponeurosis"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified"
+   }
+  },
+  "long head of biceps brachii": {
+   "name": "long head of biceps brachii",
+   "region": "upper limb",
+   "nerve": [
+    "musculocutaneous nerve"
+   ],
+   "facts": {
+    "origin": "glenoid labrum; supraglenoid tubercle",
+    "action": "flexion of the arm at the shoulder joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "action": "verified"
+   }
+  },
+  "opponens digiti minimi of hand": {
+   "name": "opponens digiti minimi of hand",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "opponens pollicis": {
+   "name": "opponens pollicis",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "facts": {
+    "origin": "flexor retinaculum of the hand; tubercle of trapezium",
+    "insertion": "first metacarpal bone",
+    "action": "opposition of the thumb"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "pectoralis minor": {
+   "name": "pectoralis minor",
+   "region": "upper limb",
+   "nerve": [
+    "medial pectoral nerve"
+   ],
+   "facts": {
+    "origin": "fifth rib; fourth rib; third rib",
+    "insertion": "coracoid process"
+   },
+   "unverified": {
+    "blood supply": "superior thoracic artery; thoracoacromial artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified"
+   }
+  },
+  "rhomboid major": {
+   "name": "rhomboid major",
+   "region": "upper limb",
+   "nerve": [
+    "dorsal scapular nerve"
+   ],
+   "facts": {
+    "action": "medial rotation of the pectoral girdle; retraction of the pectoral girdle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "rhomboid minor": {
+   "name": "rhomboid minor",
+   "region": "upper limb",
+   "nerve": [
+    "dorsal scapular nerve"
+   ],
+   "facts": {
+    "action": "medial rotation of the pectoral girdle; retraction of the pectoral girdle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "serratus anterior": {
+   "name": "serratus anterior",
+   "region": "upper limb",
+   "nerve": [
+    "long thoracic nerve"
+   ],
+   "facts": {},
+   "unverified": {
+    "blood supply": "lateral thoracic artery; superior thoracic artery; thoracodorsal artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "serratus posterior superior": {
+   "name": "serratus posterior superior",
+   "region": "head, neck and trunk",
+   "nerve": [],
+   "facts": {},
+   "unverified": {
+    "nerve": "fifth intercostal nerve; fourth intercostal nerve; second intercostal nerve; sixth intercostal nerve; third intercostal "
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "set of dorsal interossei of hand": {
+   "name": "set of dorsal interossei of hand",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "set of palmar interossei of hand": {
+   "name": "set of palmar interossei of hand",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "facts": {},
+   "unverified": {
+    "blood supply": "palmar metacarpal arteries"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "short head of biceps brachii": {
+   "name": "short head of biceps brachii",
+   "region": "upper limb",
+   "nerve": [
+    "musculocutaneous nerve"
+   ],
+   "facts": {
+    "origin": "coracoid process"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified"
+   }
+  },
+  "spinal part of deltoid": {
+   "name": "spinal part of deltoid",
+   "region": "upper limb",
+   "nerve": [
+    "axillary nerve"
+   ],
+   "facts": {
+    "origin": "acromion; clavicle; scapula",
+    "insertion": "deltoid tuberosity of the humerus",
+    "action": "abduction of the arm at the shoulder joint"
+   },
+   "unverified": {
+    "blood supply": "anterior humeral circumflex artery; posterior humeral circumflex artery; thoracoacromial artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "sternocostal part of pectoralis major": {
+   "name": "sternocostal part of pectoralis major",
+   "region": "upper limb",
+   "nerve": [
+    "lateral pectoral nerve"
+   ],
+   "facts": {},
+   "unverified": {
+    "blood supply": "lateral thoracic artery; superior thoracic artery; thoracoacromial artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "subscapularis": {
+   "name": "subscapularis",
+   "region": "upper limb",
+   "nerve": [
+    "subscapular nerve"
+   ],
+   "facts": {},
+   "unverified": {
+    "blood supply": "Circumflex scapular artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "supinator": {
+   "name": "supinator",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "facts": {
+    "origin": "lateral epicondyle of the humerus; radial collateral ligament of elbow joint; supinator crest",
+    "action": "stabilisation; supination of the forearm"
+   },
+   "unverified": {
+    "blood supply": "radial recurrent artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "action": "verified"
+   }
+  },
+  "supraspinatus": {
+   "name": "supraspinatus",
+   "region": "upper limb",
+   "nerve": [
+    "suprascapular nerve"
+   ],
+   "facts": {
+    "insertion": "greater tubercle",
+    "action": "abduction of the arm at the shoulder joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "teres major": {
+   "name": "teres major",
+   "region": "upper limb",
+   "nerve": [
+    "subscapular nerve"
+   ],
+   "facts": {
+    "origin": "inferior angle of the scapula",
+    "insertion": "intertubercular sulcus of the humerus",
+    "action": "adduction of the arm at the shoulder joint; extension of the arm via the shoulder joint; medial rotation of the arm at the shoulder joint"
+   },
+   "unverified": {
+    "blood supply": "posterior humeral circumflex artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "teres minor": {
+   "name": "teres minor",
+   "region": "upper limb",
+   "nerve": [
+    "axillary nerve"
+   ],
+   "facts": {
+    "insertion": "greater tubercle"
+   },
+   "unverified": {
+    "blood supply": "posterior humeral circumflex artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "insertion": "verified"
+   }
+  },
+  "transverse part of trapezius": {
+   "name": "transverse part of trapezius",
+   "region": "upper limb",
+   "nerve": [
+    "spinal accessory nerve"
+   ],
+   "facts": {
+    "action": "extension of the head; extension of the neck; lateral flexion of the head and neck; lateral rotation of the pectoral girdle; retraction of the pectoral girdle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "ulnar head of flexor carpi ulnaris": {
+   "name": "ulnar head of flexor carpi ulnaris",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "facts": {
+    "origin": "coronoid process of the ulna; olecranon; posterior border of diaphysis of ulna"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified"
+   }
+  },
+  "abductor digiti minimi of foot": {
+   "name": "abductor digiti minimi of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "abductor hallucis": {
+   "name": "abductor hallucis",
+   "region": "lower limb",
+   "nerve": [
+    "medial plantar nerve"
+   ],
+   "facts": {
+    "origin": "flexor retinaculum of foot; medial process of calcanean tuberosity",
+    "insertion": "proximal phalanx of foot",
+    "action": "abduction of the toes"
+   },
+   "unverified": {
+    "blood supply": "medial plantar artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "brachioradialis": {
+   "name": "brachioradialis",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "facts": {},
+   "unverified": {
+    "blood supply": "radial recurrent artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "diaphragm": {
+   "name": "diaphragm",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "phrenic nerve"
+   ],
+   "facts": {
+    "action": "inspiration movement"
+   },
+   "unverified": {
+    "blood supply": "pericardiacophrenic artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "extensor digitorum longus": {
+   "name": "extensor digitorum longus",
+   "region": "lower limb",
+   "nerve": [
+    "deep fibular nerve"
+   ],
+   "facts": {
+    "origin": "Interosseous membrane of leg; medial surface of fibula",
+    "insertion": "distal phalanx of foot; middle phalanx of foot",
+    "action": "dorsiflexion of the ankle joint; extension of the toes"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "extensor hallucis longus": {
+   "name": "extensor hallucis longus",
+   "region": "lower limb",
+   "nerve": [
+    "deep fibular nerve"
+   ],
+   "facts": {
+    "origin": "Interosseous membrane of leg; medial surface of fibula",
+    "insertion": "distal phalanx of foot",
+    "action": "dorsiflexion of the ankle joint; extension of the toes"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "fibularis brevis": {
+   "name": "fibularis brevis",
+   "region": "lower limb",
+   "nerve": [
+    "superficial fibular nerve"
+   ],
+   "facts": {
+    "origin": "Interosseous membrane of leg; lateral surface of fibula",
+    "insertion": "tuberosity of fifth metatarsal bone",
+    "action": "eversion; plantar flexion the ankle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "fibularis longus": {
+   "name": "fibularis longus",
+   "region": "lower limb",
+   "nerve": [
+    "superficial fibular nerve"
+   ],
+   "facts": {
+    "origin": "anterior ligament of the head of the fibula; head of fibula; lateral condyle of tibia",
+    "insertion": "medial cuneiform bone; second metatarsal bone; tuberosity of first metatarsal bone",
+    "action": "plantar flexion the ankle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "fibularis tertius": {
+   "name": "fibularis tertius",
+   "region": "lower limb",
+   "nerve": [
+    "deep fibular nerve"
+   ],
+   "facts": {
+    "origin": "Interosseous membrane of leg; medial surface of fibula",
+    "insertion": "fifth metatarsal bone",
+    "action": "dorsiflexion of the ankle joint; eversion"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "flexor digiti minimi brevis of foot": {
+   "name": "flexor digiti minimi brevis of foot",
+   "region": "lower limb",
+   "nerve": [],
+   "facts": {},
+   "unverified": {
+    "blood supply": "lateral plantar artery",
+    "nerve": "lateral plantar nerve"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "flexor digitorum brevis": {
+   "name": "flexor digitorum brevis",
+   "region": "lower limb",
+   "nerve": [
+    "medial plantar nerve"
+   ],
+   "facts": {
+    "insertion": "middle phalanx of foot",
+    "action": "flexion of the toes"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "flexor digitorum longus": {
+   "name": "flexor digitorum longus",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "flexor hallucis longus": {
+   "name": "flexor hallucis longus",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {
+    "origin": "Interosseous membrane of leg; posterior surface of fibula",
+    "insertion": "distal phalanx of foot",
+    "action": "flexion of the toes; plantar flexion the ankle"
+   },
+   "unverified": {
+    "blood supply": "posterior tibial artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "gluteus maximus": {
+   "name": "gluteus maximus",
+   "region": "lower limb",
+   "nerve": [
+    "inferior gluteal nerve"
+   ],
+   "facts": {
+    "origin": "Lateral sacral crest; coccyx; gluteal surface of ilium; iliac crest; sacrospinous ligament; sacrotuberous ligament; sacrum",
+    "insertion": "Iliotibial tract; gluteal tuberosity",
+    "action": "abducting of the hip joint; extension of the hip joint; laterally rotation of the hip joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "gluteus minimus": {
+   "name": "gluteus minimus",
+   "region": "lower limb",
+   "nerve": [
+    "superior gluteal nerve"
+   ],
+   "facts": {
+    "origin": "gluteal surface of ilium",
+    "action": "abducting of the hip joint; medially rotating the hip joint"
+   },
+   "unverified": {
+    "blood supply": "superior gluteal artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "action": "verified"
+   }
+  },
+  "iliacus": {
+   "name": "iliacus",
+   "region": "lower limb",
+   "nerve": [
+    "femoral nerve"
+   ],
+   "facts": {
+    "action": "flexion of the hip joint; medially rotating the hip joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "lateral head of flexor hallucis brevis": {
+   "name": "lateral head of flexor hallucis brevis",
+   "region": "lower limb",
+   "nerve": [
+    "medial plantar nerve"
+   ],
+   "facts": {
+    "origin": "cuboid bone; lateral cuneiform bone",
+    "insertion": "proximal phalanx of foot",
+    "action": "flexion of the toes"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "lateral head of gastrocnemius": {
+   "name": "lateral head of gastrocnemius",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {
+    "origin": "lateral condyle of femur"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified"
+   }
+  },
+  "long head of biceps femoris": {
+   "name": "long head of biceps femoris",
+   "region": "lower limb",
+   "nerve": [
+    "common fibular nerve",
+    "tibial nerve"
+   ],
+   "facts": {
+    "origin": "linea aspera; tuberosity of the ischium",
+    "insertion": "head of fibula; lateral condyle of tibia",
+    "action": "extension of the hip joint; flexion of the knee joint; lateral rotation of the tibia at the knee joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "medial head of flexor hallucis brevis": {
+   "name": "medial head of flexor hallucis brevis",
+   "region": "lower limb",
+   "nerve": [
+    "medial plantar nerve"
+   ],
+   "facts": {
+    "origin": "cuboid bone; lateral cuneiform bone",
+    "insertion": "proximal phalanx of foot",
+    "action": "flexion of the toes"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "medial head of gastrocnemius": {
+   "name": "medial head of gastrocnemius",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {
+    "origin": "medial condyle of femur"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified"
+   }
+  },
+  "omohyoid": {
+   "name": "omohyoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ansa cervicalis"
+   ],
+   "facts": {
+    "origin": "scapula",
+    "insertion": "body of hyoid bone; greater horn"
+   },
+   "unverified": {
+    "blood supply": "inferior thyroid artery; infrahyoid branch of superior thyroid artery; superficial branch of transverse cervical artery; suprahyoid branch of lingual artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified"
+   }
+  },
+  "pectineus": {
+   "name": "pectineus",
+   "region": "lower limb",
+   "nerve": [
+    "femoral nerve",
+    "obturator nerve"
+   ],
+   "facts": {
+    "insertion": "pectineal line of femur",
+    "action": "adducting of the hip joint; flexion of the hip joint; internal rotation"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "plantaris": {
+   "name": "plantaris",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "popliteus": {
+   "name": "popliteus",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {
+    "insertion": "posterior surface of tibia",
+    "action": "flexion of the knee joint; medial rotation of the tibia at the knee joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "psoas major": {
+   "name": "psoas major",
+   "region": "head, neck and trunk",
+   "nerve": [],
+   "facts": {
+    "action": "flexion of the hip joint; flexion of the torso; medially rotating the hip joint"
+   },
+   "unverified": {
+    "nerve": "Anterior ramus of first lumbar nerve; Anterior ramus of second lumbar nerve; Anterior ramus of third lumbar nerve"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "action": "verified"
+   }
+  },
+  "sartorius": {
+   "name": "sartorius",
+   "region": "lower limb",
+   "nerve": [
+    "femoral nerve"
+   ],
+   "facts": {
+    "origin": "anterior superior iliac spine",
+    "insertion": "tibia",
+    "action": "flexion of the hip joint; flexion of the knee joint; medial rotation of the tibia at the knee joint"
+   },
+   "unverified": {
+    "blood supply": "femoral artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "semitendinosus": {
+   "name": "semitendinosus",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {
+    "origin": "tuberosity of the ischium",
+    "action": "extension of the hip joint; flexion of the knee joint; medial rotation of the tibia at the knee joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "action": "verified"
+   }
+  },
+  "short head of biceps femoris": {
+   "name": "short head of biceps femoris",
+   "region": "lower limb",
+   "nerve": [
+    "common fibular nerve",
+    "tibial nerve"
+   ],
+   "facts": {
+    "origin": "linea aspera; tuberosity of the ischium",
+    "insertion": "head of fibula; lateral condyle of tibia",
+    "action": "extension of the hip joint; flexion of the knee joint; lateral rotation of the tibia at the knee joint"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "soleus": {
+   "name": "soleus",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {
+    "origin": "Interosseous membrane of leg; Soleal line; head of fibula",
+    "action": "plantar flexion the ankle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "action": "verified"
+   }
+  },
+  "sternocleidomastoid": {
+   "name": "sternocleidomastoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "spinal accessory nerve"
+   ],
+   "facts": {
+    "origin": "clavicle; manubrium",
+    "insertion": "mastoid process; superior nuchal line",
+    "action": "flexion of the head; flexion of the neck; lateral flexion of the head and neck; lateral flexion of the neck; rotation of the head; rotation of the neck"
+   },
+   "unverified": {
+    "blood supply": "inferior thyroid artery; sternocleidomastoid branch of superior thyroid artery; sternocleidomastoid branches of occipital artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "sternohyoid": {
+   "name": "sternohyoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ansa cervicalis"
+   ],
+   "facts": {
+    "insertion": "hyoid bone"
+   },
+   "unverified": {
+    "blood supply": "inferior thyroid artery"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "insertion": "verified"
+   }
+  },
+  "stylohyoid": {
+   "name": "stylohyoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "facts": {
+    "origin": "styloid process of temporal bone"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified"
+   }
+  },
+  "stylopharyngeus": {
+   "name": "stylopharyngeus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "glossopharyngeal nerve"
+   ],
+   "facts": {
+    "origin": "styloid process of temporal bone"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified"
+   }
+  },
+  "superior pharyngeal constrictor": {
+   "name": "superior pharyngeal constrictor",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "facts": {},
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "tibialis anterior": {
+   "name": "tibialis anterior",
+   "region": "lower limb",
+   "nerve": [
+    "deep fibular nerve"
+   ],
+   "facts": {
+    "origin": "Interosseous membrane of leg; lateral condyle of tibia; lateral surface of tibia",
+    "insertion": "first metatarsal bone; medial cuneiform bone",
+    "action": "dorsiflexion of the ankle joint; inversion of the foot"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "tibialis posterior": {
+   "name": "tibialis posterior",
+   "region": "lower limb",
+   "nerve": [
+    "tibial nerve"
+   ],
+   "facts": {
+    "origin": "Interosseous membrane of leg; medial surface of fibula; posterior surface of tibia",
+    "insertion": "fourth metatarsal bone; intermediate cuneiform bone; lateral cuneiform bone; medial cuneiform bone; navicular tuberosity; second metatarsal bone; sustentaculum tali; third metatarsal bone; tuberosity of cuboid bone",
+    "action": "inversion of the foot; plantar flexion the ankle"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified",
+    "action": "verified"
+   }
+  },
+  "transversus thoracis": {
+   "name": "transversus thoracis",
+   "region": "head, neck and trunk",
+   "nerve": [],
+   "facts": {},
+   "unverified": {
+    "nerve": "set of intercostal nerves"
+   },
+   "source": "verified",
+   "status": {
+    "nerve": "verified"
+   }
+  },
+  "vastus lateralis": {
+   "name": "vastus lateralis",
+   "region": "lower limb",
+   "nerve": [
+    "femoral nerve"
+   ],
+   "facts": {
+    "origin": "greater trochanter; lateral intermuscular septum of thigh; lateral lip of linea aspera of femur",
+    "insertion": "patella"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified",
+    "insertion": "verified"
+   }
+  },
+  "vastus medialis": {
+   "name": "vastus medialis",
+   "region": "lower limb",
+   "nerve": [
+    "femoral nerve"
+   ],
+   "facts": {
+    "origin": "intertrochanteric line of femur; medial lip of linea aspera of femur; medial supracondylar line"
+   },
+   "unverified": {},
+   "source": "verified",
+   "status": {
+    "nerve": "verified",
+    "origin": "verified"
+   }
+  },
+  "abdominal part of pectoralis major": {
+   "name": "abdominal part of pectoralis major",
+   "region": "upper limb",
+   "nerve": [
+    "medial pectoral nerve",
+    "lateral pectoral nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "adduction and medial rotation of the arm at the shoulder",
+    "origin": "aponeurosis of the external oblique (anterior rectus sheath)",
+    "insertion": "lateral lip of the intertubercular sulcus of the humerus"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "pectoralis major"
+  },
+  "abductor pollicis brevis": {
+   "name": "abductor pollicis brevis",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "branch": "recurrent (thenar) branch",
+   "facts": {
+    "action": "abduction of the thumb",
+    "origin": "flexor retinaculum, scaphoid and trapezium",
+    "insertion": "lateral side of the base of the proximal phalanx of the thumb"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "abductor pollicis brevis"
+  },
+  "abductor pollicis longus": {
+   "name": "abductor pollicis longus",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "posterior interosseous nerve",
+   "facts": {
+    "action": "abduction and extension of the thumb at the carpometacarpal joint",
+    "origin": "posterior surfaces of the ulna, radius and interosseous membrane",
+    "insertion": "base of the first metacarpal"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "abductor pollicis longus"
+  },
+  "anconeus": {
+   "name": "anconeus",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "assists extension of the elbow; stabilises the elbow joint",
+    "origin": "lateral epicondyle of the humerus",
+    "insertion": "lateral surface of the olecranon and posterior ulna"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "MATCH"
+   },
+   "gray_name": "anconaeus"
+  },
+  "extensor carpi radialis brevis": {
+   "name": "extensor carpi radialis brevis",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "deep branch of the radial nerve",
+   "facts": {
+    "action": "extension and abduction of the wrist",
+    "origin": "lateral epicondyle of the humerus (common extensor origin)",
+    "insertion": "base of the third metacarpal"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "extensor carpi radialis brevis"
+  },
+  "extensor carpi radialis longus": {
+   "name": "extensor carpi radialis longus",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension and abduction of the wrist",
+    "origin": "lateral supracondylar ridge of the humerus",
+    "insertion": "base of the second metacarpal"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "extensor carpi radialis longus"
+  },
+  "extensor carpi ulnaris": {
+   "name": "extensor carpi ulnaris",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "posterior interosseous nerve",
+   "facts": {
+    "action": "extension and adduction of the wrist",
+    "origin": "lateral epicondyle of the humerus and posterior border of the ulna",
+    "insertion": "base of the fifth metacarpal"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "extensor carpi ulnaris"
+  },
+  "extensor digiti minimi": {
+   "name": "extensor digiti minimi",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "posterior interosseous nerve",
+   "facts": {
+    "action": "extension of the little finger",
+    "origin": "lateral epicondyle of the humerus (common extensor origin)",
+    "insertion": "extensor expansion of the little finger"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "extensor digiti quinti proprius"
+  },
+  "extensor digitorum": {
+   "name": "extensor digitorum",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "posterior interosseous nerve",
+   "facts": {
+    "action": "extension of the medial four fingers and the wrist",
+    "origin": "lateral epicondyle of the humerus (common extensor origin)",
+    "insertion": "extensor expansions of the medial four fingers"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "extensor digitorum communis"
+  },
+  "extensor indicis": {
+   "name": "extensor indicis",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "posterior interosseous nerve",
+   "facts": {
+    "action": "extension of the index finger",
+    "origin": "posterior surface of the ulna and interosseous membrane",
+    "insertion": "extensor expansion of the index finger"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "extensor indicis proprius"
+  },
+  "extensor pollicis brevis": {
+   "name": "extensor pollicis brevis",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "posterior interosseous nerve",
+   "facts": {
+    "action": "extension of the thumb at the metacarpophalangeal joint",
+    "origin": "posterior surface of the radius and interosseous membrane",
+    "insertion": "base of the proximal phalanx of the thumb"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "extensor pollicis brevis"
+  },
+  "extensor pollicis longus": {
+   "name": "extensor pollicis longus",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "posterior interosseous nerve",
+   "facts": {
+    "action": "extension of the thumb at all joints",
+    "origin": "posterior surface of the ulna and interosseous membrane",
+    "insertion": "base of the distal phalanx of the thumb"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "extensor pollicis longus"
+  },
+  "flexor carpi radialis": {
+   "name": "flexor carpi radialis",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "flexion and abduction of the wrist",
+    "origin": "medial epicondyle of the humerus (common flexor origin)",
+    "insertion": "base of the second metacarpal"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "flexor carpi radialis"
+  },
+  "flexor digiti minimi brevis of hand": {
+   "name": "flexor digiti minimi brevis of hand",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "branch": "deep branch of the ulnar nerve",
+   "facts": {
+    "action": "flexion of the little finger at the metacarpophalangeal joint",
+    "origin": "hook of the hamate and flexor retinaculum",
+    "insertion": "medial side of the base of the proximal phalanx of the little finger"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "flexor digiti quinti brevis"
+  },
+  "humeral head of pronator teres": {
+   "name": "humeral head of pronator teres",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "pronation of the forearm; assists elbow flexion",
+    "origin": "medial epicondyle of the humerus",
+    "insertion": "middle of the lateral surface of the radius"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "pronator teres"
+  },
+  "ulnar head of pronator teres": {
+   "name": "ulnar head of pronator teres",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "pronation of the forearm",
+    "origin": "coronoid process of the ulna",
+    "insertion": "middle of the lateral surface of the radius"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "pronator teres"
+  },
+  "lateral head of triceps brachii": {
+   "name": "lateral head of triceps brachii",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension of the elbow",
+    "origin": "posterior humerus above the radial groove",
+    "insertion": "olecranon of the ulna"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "triceps brachii"
+  },
+  "long head of triceps brachii": {
+   "name": "long head of triceps brachii",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension of the elbow; assists extension and adduction of the arm",
+    "origin": "infraglenoid tubercle of the scapula",
+    "insertion": "olecranon of the ulna"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "triceps brachii"
+  },
+  "medial head of triceps brachii": {
+   "name": "medial head of triceps brachii",
+   "region": "upper limb",
+   "nerve": [
+    "radial nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension of the elbow",
+    "origin": "posterior humerus below the radial groove",
+    "insertion": "olecranon of the ulna"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "triceps brachii"
+  },
+  "oblique head of adductor pollicis": {
+   "name": "oblique head of adductor pollicis",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "branch": "deep branch of the ulnar nerve",
+   "facts": {
+    "action": "adduction of the thumb",
+    "origin": "bases of the second and third metacarpals and capitate",
+    "insertion": "medial side of the base of the proximal phalanx of the thumb"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "adductor pollicis"
+  },
+  "transverse head of adductor pollicis": {
+   "name": "transverse head of adductor pollicis",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "branch": "deep branch of the ulnar nerve",
+   "facts": {
+    "action": "adduction of the thumb",
+    "origin": "anterior surface of the shaft of the third metacarpal",
+    "insertion": "medial side of the base of the proximal phalanx of the thumb"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "adductor pollicis"
+  },
+  "palmaris longus": {
+   "name": "palmaris longus",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "flexion of the wrist; tenses the palmar aponeurosis",
+    "origin": "medial epicondyle of the humerus (common flexor origin)",
+    "insertion": "flexor retinaculum and palmar aponeurosis"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "palmaris longus"
+  },
+  "pronator quadratus": {
+   "name": "pronator quadratus",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "branch": "anterior interosseous nerve",
+   "facts": {
+    "action": "pronation of the forearm",
+    "origin": "distal anterior surface of the ulna",
+    "insertion": "distal anterior surface of the radius"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "pronator quadratus"
+  },
+  "set of lumbricals of hand": {
+   "name": "set of lumbricals of hand",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve",
+    "ulnar nerve"
+   ],
+   "branch": "median nerve: lateral two; ulnar nerve (deep branch): medial two",
+   "facts": {
+    "action": "flexion of the metacarpophalangeal joints and extension of the interphalangeal joints",
+    "origin": "tendons of flexor digitorum profundus",
+    "insertion": "lateral sides of the extensor expansions of the medial four fingers"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "lumbricales"
+  },
+  "subclavius": {
+   "name": "subclavius",
+   "region": "upper limb",
+   "nerve": [
+    "nerve to subclavius"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "anchors and depresses the clavicle",
+    "origin": "first rib and its costal cartilage",
+    "insertion": "inferior surface of the middle third of the clavicle"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "subclavius"
+  },
+  "superficial head of flexor pollicis brevis": {
+   "name": "superficial head of flexor pollicis brevis",
+   "region": "upper limb",
+   "nerve": [
+    "median nerve"
+   ],
+   "branch": "recurrent (thenar) branch",
+   "facts": {
+    "action": "flexion of the thumb at the metacarpophalangeal joint",
+    "origin": "flexor retinaculum and trapezium",
+    "insertion": "lateral side of the base of the proximal phalanx of the thumb"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "flexor pollicis brevis"
+  },
+  "adductor longus": {
+   "name": "adductor longus",
+   "region": "lower limb",
+   "nerve": [
+    "obturator nerve"
+   ],
+   "branch": "anterior division",
+   "facts": {
+    "action": "adduction of the thigh",
+    "origin": "body of the pubis below the pubic crest",
+    "insertion": "middle third of the linea aspera of the femur"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "PARTIAL"
+   },
+   "gray_name": "adductor longus"
+  },
+  "adductor minimus": {
+   "name": "adductor minimus",
+   "region": "lower limb",
+   "nerve": [
+    "obturator nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "adduction and lateral rotation of the thigh",
+    "origin": "inferior ramus of the pubis",
+    "insertion": "upper linea aspera below the quadrate tubercle"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "adductor magnus"
+  },
+  "extensor hallucis brevis": {
+   "name": "extensor hallucis brevis",
+   "region": "lower limb",
+   "nerve": [
+    "deep fibular nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension of the big toe at the metatarsophalangeal joint",
+    "origin": "superolateral surface of the calcaneus",
+    "insertion": "base of the proximal phalanx of the big toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "extensor digitorum brevis"
+  },
+  "first lumbrical of foot": {
+   "name": "first lumbrical of foot",
+   "region": "lower limb",
+   "nerve": [
+    "medial plantar nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "flexion of the metatarsophalangeal joint and extension of the interphalangeal joints of the second toe",
+    "origin": "tendon of flexor digitorum longus",
+    "insertion": "extensor expansion of the second toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "lumbricales"
+  },
+  "second lumbrical of foot": {
+   "name": "second lumbrical of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "deep branch of the lateral plantar nerve",
+   "facts": {
+    "action": "flexion of the metatarsophalangeal joint and extension of the interphalangeal joints of the third toe",
+    "origin": "tendons of flexor digitorum longus",
+    "insertion": "extensor expansion of the third toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "lumbricales"
+  },
+  "third lumbrical of foot": {
+   "name": "third lumbrical of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "deep branch of the lateral plantar nerve",
+   "facts": {
+    "action": "flexion of the metatarsophalangeal joint and extension of the interphalangeal joints of the fourth toe",
+    "origin": "tendons of flexor digitorum longus",
+    "insertion": "extensor expansion of the fourth toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "lumbricales"
+  },
+  "fourth lumbrical of foot": {
+   "name": "fourth lumbrical of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "deep branch of the lateral plantar nerve",
+   "facts": {
+    "action": "flexion of the metatarsophalangeal joint and extension of the interphalangeal joints of the fifth toe",
+    "origin": "tendons of flexor digitorum longus",
+    "insertion": "extensor expansion of the fifth toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "lumbricales"
+  },
+  "first plantar interosseous of foot": {
+   "name": "first plantar interosseous of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "adduction of the third toe",
+    "origin": "medial side of the third metatarsal",
+    "insertion": "medial side of the base of the proximal phalanx of the third toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "interossei plantares"
+  },
+  "second plantar interosseous of foot": {
+   "name": "second plantar interosseous of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "adduction of the fourth toe",
+    "origin": "medial side of the fourth metatarsal",
+    "insertion": "medial side of the base of the proximal phalanx of the fourth toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "interossei plantares"
+  },
+  "third plantar interosseous of foot": {
+   "name": "third plantar interosseous of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "adduction of the fifth toe",
+    "origin": "medial side of the fifth metatarsal",
+    "insertion": "medial side of the base of the proximal phalanx of the fifth toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "interossei plantares"
+  },
+  "flexor accessorius": {
+   "name": "flexor accessorius",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "assists flexor digitorum longus in flexing the lateral four toes",
+    "origin": "medial and lateral surfaces of the calcaneus",
+    "insertion": "tendon of flexor digitorum longus"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "quadratus plantae"
+  },
+  "gemellus inferior": {
+   "name": "gemellus inferior",
+   "region": "lower limb",
+   "nerve": [
+    "nerve to quadratus femoris"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "lateral rotation of the extended thigh",
+    "origin": "ischial tuberosity",
+    "insertion": "greater trochanter via the obturator internus tendon"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "gemellus inferior"
+  },
+  "gemellus superior": {
+   "name": "gemellus superior",
+   "region": "lower limb",
+   "nerve": [
+    "nerve to obturator internus"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "lateral rotation of the extended thigh",
+    "origin": "ischial spine",
+    "insertion": "greater trochanter via the obturator internus tendon"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "gemellus superior"
+  },
+  "gluteus medius": {
+   "name": "gluteus medius",
+   "region": "lower limb",
+   "nerve": [
+    "superior gluteal nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "abduction and medial rotation of the thigh; keeps the pelvis level when walking",
+    "origin": "external surface of the ilium between the anterior and posterior gluteal lines",
+    "insertion": "lateral surface of the greater trochanter"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "glutaeus medius"
+  },
+  "gracilis": {
+   "name": "gracilis",
+   "region": "lower limb",
+   "nerve": [
+    "obturator nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "adduction of the thigh; flexion and medial rotation of the knee",
+    "origin": "body and inferior ramus of the pubis",
+    "insertion": "upper medial surface of the tibia (pes anserinus)"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "gracilis"
+  },
+  "oblique head of adductor hallucis": {
+   "name": "oblique head of adductor hallucis",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "deep branch of the lateral plantar nerve",
+   "facts": {
+    "action": "adduction of the big toe",
+    "origin": "bases of the second to fourth metatarsals",
+    "insertion": "lateral side of the base of the proximal phalanx of the big toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "adductor hallucis"
+  },
+  "transverse head of adductor hallucis": {
+   "name": "transverse head of adductor hallucis",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "deep branch of the lateral plantar nerve",
+   "facts": {
+    "action": "adduction of the big toe; supports the transverse arch",
+    "origin": "plantar ligaments of the third to fifth metatarsophalangeal joints",
+    "insertion": "lateral side of the base of the proximal phalanx of the big toe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "MATCH"
+   },
+   "gray_name": "adductor hallucis"
+  },
+  "obturator externus": {
+   "name": "obturator externus",
+   "region": "lower limb",
+   "nerve": [
+    "obturator nerve"
+   ],
+   "branch": "posterior division",
+   "facts": {
+    "action": "lateral rotation of the thigh",
+    "origin": "external surface of the obturator membrane and surrounding bone",
+    "insertion": "trochanteric fossa of the femur"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "obturator externus"
+  },
+  "obturator internus": {
+   "name": "obturator internus",
+   "region": "lower limb",
+   "nerve": [
+    "nerve to obturator internus"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "lateral rotation of the extended thigh; abduction of the flexed thigh",
+    "origin": "internal surface of the obturator membrane and surrounding bone",
+    "insertion": "medial surface of the greater trochanter"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "obturator internus"
+  },
+  "opponens digiti minimi of foot": {
+   "name": "opponens digiti minimi of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "draws the fifth metatarsal toward the sole (variable muscle)",
+    "origin": "long plantar ligament and sheath of fibularis longus",
+    "insertion": "lateral border of the fifth metatarsal"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "flexor digiti quinti brevis"
+  },
+  "piriformis": {
+   "name": "piriformis",
+   "region": "lower limb",
+   "nerve": [
+    "nerve to piriformis"
+   ],
+   "branch": "ventral rami of S1\u2013S2",
+   "facts": {
+    "action": "lateral rotation of the extended thigh; abduction of the flexed thigh",
+    "origin": "anterior surface of the sacrum",
+    "insertion": "superior border of the greater trochanter"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "piriformis"
+  },
+  "quadratus femoris": {
+   "name": "quadratus femoris",
+   "region": "lower limb",
+   "nerve": [
+    "nerve to quadratus femoris"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "lateral rotation of the thigh",
+    "origin": "lateral border of the ischial tuberosity",
+    "insertion": "quadrate tubercle of the femur"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "quadratus femoris"
+  },
+  "rectus femoris": {
+   "name": "rectus femoris",
+   "region": "lower limb",
+   "nerve": [
+    "femoral nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension of the knee; flexion of the hip",
+    "origin": "anterior inferior iliac spine and ilium above the acetabulum",
+    "insertion": "base of the patella, then tibial tuberosity via the patellar ligament"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "PARTIAL"
+   },
+   "gray_name": "rectus femoris"
+  },
+  "semimembranosus": {
+   "name": "semimembranosus",
+   "region": "lower limb",
+   "nerve": [
+    "sciatic nerve"
+   ],
+   "branch": "tibial division",
+   "facts": {
+    "action": "extension of the hip; flexion and medial rotation of the knee",
+    "origin": "ischial tuberosity",
+    "insertion": "posterior part of the medial condyle of the tibia"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "semimembranosus"
+  },
+  "tensor fasciae latae": {
+   "name": "tensor fasciae latae",
+   "region": "lower limb",
+   "nerve": [
+    "superior gluteal nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "abduction, medial rotation and flexion of the thigh; tenses the iliotibial tract",
+    "origin": "anterior superior iliac spine and anterior iliac crest",
+    "insertion": "iliotibial tract"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "tensor fasciae latae"
+  },
+  "vastus intermedius": {
+   "name": "vastus intermedius",
+   "region": "lower limb",
+   "nerve": [
+    "femoral nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension of the knee",
+    "origin": "anterior and lateral surfaces of the femoral shaft",
+    "insertion": "base of the patella, then tibial tuberosity via the patellar ligament"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "PARTIAL"
+   },
+   "gray_name": "vastus intermedius"
+  },
+  "aryepiglotticus": {
+   "name": "aryepiglotticus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "recurrent laryngeal nerve",
+   "facts": {
+    "action": "helps close the laryngeal inlet",
+    "origin": "apex of the arytenoid cartilage",
+    "insertion": "lateral margin of the epiglottis"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "aryepiglotticus"
+  },
+  "cervical rotator": {
+   "name": "cervical rotator",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "stabilises and rotates the cervical spine",
+    "origin": "transverse processes of cervical vertebrae",
+    "insertion": "laminae and spinous processes of the vertebrae above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rotatores"
+  },
+  "thoracic rotator": {
+   "name": "thoracic rotator",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "stabilises and rotates the thoracic spine",
+    "origin": "transverse processes of thoracic vertebrae",
+    "insertion": "laminae and spinous processes of the vertebrae above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rotatores"
+  },
+  "lumbar rotator": {
+   "name": "lumbar rotator",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "stabilises and rotates the lumbar spine",
+    "origin": "mammillary processes of lumbar vertebrae",
+    "insertion": "laminae and spinous processes of the vertebrae above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rotatores"
+  },
+  "coccygeus": {
+   "name": "coccygeus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of S4\u2013S5"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "supports the pelvic floor; flexes the coccyx",
+    "origin": "ischial spine",
+    "insertion": "lateral borders of the coccyx and lower sacrum"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "coccygeus"
+  },
+  "pubococcygeus": {
+   "name": "pubococcygeus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "nerve to levator ani"
+   ],
+   "branch": "ventral rami of S4, with the pudendal nerve",
+   "facts": {
+    "action": "supports the pelvic organs (part of levator ani)",
+    "origin": "body of the pubis",
+    "insertion": "anococcygeal body and coccyx"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "levator ani"
+  },
+  "puborectalis": {
+   "name": "puborectalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "nerve to levator ani"
+   ],
+   "branch": "ventral rami of S4, with the pudendal nerve",
+   "facts": {
+    "action": "maintains faecal continence by keeping the anorectal angle",
+    "origin": "body of the pubis",
+    "insertion": "forms a sling behind the anorectal junction"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "levator ani"
+  },
+  "iliococcygeus": {
+   "name": "iliococcygeus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "nerve to levator ani"
+   ],
+   "branch": "ventral rami of S4, with the pudendal nerve",
+   "facts": {
+    "action": "supports the pelvic organs (part of levator ani)",
+    "origin": "ischial spine and tendinous arch of the levator ani",
+    "insertion": "anococcygeal body and coccyx"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "levator ani"
+  },
+  "external anal sphincter": {
+   "name": "external anal sphincter",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "pudendal nerve"
+   ],
+   "branch": "inferior rectal nerve",
+   "facts": {
+    "action": "closes the anal canal",
+    "origin": "skin and fascia around the anus; anococcygeal body",
+    "insertion": "perineal body"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "sphincter ani externus"
+  },
+  "digastric": {
+   "name": "digastric",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "mandibular nerve",
+    "facial nerve"
+   ],
+   "branch": "anterior belly: nerve to mylohyoid (mandibular); posterior belly: facial nerve",
+   "facts": {
+    "action": "depresses the mandible; elevates the hyoid",
+    "origin": "anterior belly: digastric fossa of the mandible; posterior belly: mastoid notch of the temporal bone",
+    "insertion": "intermediate tendon attached to the hyoid bone"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "MATCH"
+   },
+   "gray_name": "digastricus"
+  },
+  "mylohyoid": {
+   "name": "mylohyoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "mandibular nerve"
+   ],
+   "branch": "nerve to mylohyoid",
+   "facts": {
+    "action": "elevates the hyoid and floor of the mouth; depresses the mandible",
+    "origin": "mylohyoid line of the mandible",
+    "insertion": "body of the hyoid and median raphe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "mylohyoideus"
+  },
+  "geniohyoid": {
+   "name": "geniohyoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "hypoglossal nerve"
+   ],
+   "branch": "C1 fibres carried by the hypoglossal nerve",
+   "facts": {
+    "action": "pulls the hyoid forward and up; depresses the mandible",
+    "origin": "inferior mental spine of the mandible",
+    "insertion": "body of the hyoid"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "geniohyoideus"
+  },
+  "genioglossus": {
+   "name": "genioglossus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "hypoglossal nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "protrudes the tongue and depresses its centre",
+    "origin": "superior mental spine of the mandible",
+    "insertion": "dorsum of the tongue and body of the hyoid"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "genioglossus"
+  },
+  "hyoglossus": {
+   "name": "hyoglossus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "hypoglossal nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "depresses and retracts the tongue",
+    "origin": "body and greater horn of the hyoid",
+    "insertion": "side and underside of the tongue"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "hyoglossus"
+  },
+  "sternothyroid": {
+   "name": "sternothyroid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ansa cervicalis"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "depresses the larynx",
+    "origin": "posterior surface of the manubrium of the sternum",
+    "insertion": "oblique line of the thyroid cartilage"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "sternothyreoideus"
+  },
+  "platysma": {
+   "name": "platysma",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "cervical branch",
+   "facts": {
+    "action": "tenses the skin of the neck; depresses the mandible and corners of the mouth",
+    "origin": "fascia over the upper pectoralis major and deltoid",
+    "insertion": "lower border of the mandible, skin of the lower face and angle of the mouth"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "MATCH"
+   },
+   "gray_name": "platysma"
+  },
+  "inferior pharyngeal constrictor": {
+   "name": "inferior pharyngeal constrictor",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "pharyngeal plexus; cricopharyngeus also recurrent laryngeal branches",
+   "facts": {
+    "action": "constricts the pharynx during swallowing",
+    "origin": "oblique line of the thyroid cartilage and side of the cricoid cartilage",
+    "insertion": "pharyngeal raphe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "constrictor pharyngis inferior"
+  },
+  "middle pharyngeal constrictor": {
+   "name": "middle pharyngeal constrictor",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "pharyngeal plexus",
+   "facts": {
+    "action": "constricts the pharynx during swallowing",
+    "origin": "stylohyoid ligament and horns of the hyoid",
+    "insertion": "pharyngeal raphe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "constrictor pharyngis medius"
+  },
+  "palatopharyngeus": {
+   "name": "palatopharyngeus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "pharyngeal plexus",
+   "facts": {
+    "action": "elevates the pharynx and larynx; closes the oropharyngeal isthmus",
+    "origin": "hard palate and palatine aponeurosis",
+    "insertion": "lateral wall of the pharynx and thyroid cartilage"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "pharyngopalatinus"
+  },
+  "salpingopharyngeus": {
+   "name": "salpingopharyngeus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "pharyngeal plexus",
+   "facts": {
+    "action": "elevates the pharynx and larynx during swallowing",
+    "origin": "cartilage of the auditory tube",
+    "insertion": "lateral wall of the pharynx (blends with palatopharyngeus)"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "MATCH"
+   },
+   "gray_name": "salpingopharyngeus"
+  },
+  "uvular muscle": {
+   "name": "uvular muscle",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "pharyngeal plexus",
+   "facts": {
+    "action": "shortens and elevates the uvula",
+    "origin": "posterior nasal spine and palatine aponeurosis",
+    "insertion": "mucosa of the uvula"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "musculus uvulae"
+  },
+  "tensor veli palatini": {
+   "name": "tensor veli palatini",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "mandibular nerve"
+   ],
+   "branch": "nerve to medial pterygoid",
+   "facts": {
+    "action": "tenses the soft palate; opens the auditory tube",
+    "origin": "scaphoid fossa of the sphenoid and cartilage of the auditory tube",
+    "insertion": "palatine aponeurosis"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "tensor veli palatini"
+  },
+  "inferior oblique": {
+   "name": "inferior oblique",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "oculomotor nerve"
+   ],
+   "branch": "inferior division",
+   "facts": {
+    "action": "elevates, abducts and laterally rotates the eye",
+    "origin": "floor of the orbit lateral to the lacrimal groove",
+    "insertion": "sclera behind the equator of the eye, posterolateral"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "obliquus inferior"
+  },
+  "inferior rectus": {
+   "name": "inferior rectus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "oculomotor nerve"
+   ],
+   "branch": "inferior division",
+   "facts": {
+    "action": "depresses, adducts and laterally rotates the eye",
+    "origin": "common tendinous ring",
+    "insertion": "sclera, inferior surface in front of the equator"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rectus inferior"
+  },
+  "lateral rectus": {
+   "name": "lateral rectus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "abducens nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "abducts the eye",
+    "origin": "common tendinous ring",
+    "insertion": "sclera, lateral surface in front of the equator"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rectus lateralis"
+  },
+  "medial rectus": {
+   "name": "medial rectus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "oculomotor nerve"
+   ],
+   "branch": "inferior division",
+   "facts": {
+    "action": "adducts the eye",
+    "origin": "common tendinous ring",
+    "insertion": "sclera, medial surface in front of the equator"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rectus medialis"
+  },
+  "superior rectus": {
+   "name": "superior rectus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "oculomotor nerve"
+   ],
+   "branch": "superior division",
+   "facts": {
+    "action": "elevates, adducts and medially rotates the eye",
+    "origin": "common tendinous ring",
+    "insertion": "sclera, superior surface in front of the equator"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rectus superior"
+  },
+  "superior oblique": {
+   "name": "superior oblique",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "trochlear nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "depresses, abducts and medially rotates the eye",
+    "origin": "body of the sphenoid above the optic canal",
+    "insertion": "sclera behind the equator, after passing through the trochlea"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "obliquus superior"
+  },
+  "external intercostal muscle": {
+   "name": "external intercostal muscle",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "intercostal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "elevates the ribs during inspiration",
+    "origin": "lower border of the rib above",
+    "insertion": "upper border of the rib below"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "intercostales externi"
+  },
+  "internal intercostal muscle": {
+   "name": "internal intercostal muscle",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "intercostal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "depresses the ribs during forced expiration",
+    "origin": "lower border of the rib above",
+    "insertion": "upper border of the rib below"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "intercostales interni"
+  },
+  "innermost intercostal muscle": {
+   "name": "innermost intercostal muscle",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "intercostal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "acts with the internal intercostals",
+    "origin": "inner surface of the rib above",
+    "insertion": "inner surface of the rib below"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "intercostales interni"
+  },
+  "external oblique": {
+   "name": "external oblique",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "thoracoabdominal nerves"
+   ],
+   "branch": "ventral rami of T7\u2013T11 and subcostal nerve",
+   "facts": {
+    "action": "compresses the abdomen; flexes and rotates the trunk",
+    "origin": "outer surfaces of the lower eight ribs",
+    "insertion": "linea alba, pubic tubercle and anterior iliac crest"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "PARTIAL"
+   },
+   "gray_name": "obliquus externus abdominis"
+  },
+  "serratus posterior inferior": {
+   "name": "serratus posterior inferior",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "intercostal nerves"
+   ],
+   "branch": "ventral rami of T9\u2013T12",
+   "facts": {
+    "action": "depresses the lower ribs",
+    "origin": "spinous processes of T11\u2013L2",
+    "insertion": "lower borders of ribs 9\u201312"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "serratus posterior inferior"
+  },
+  "set of levatores costarum breves": {
+   "name": "set of levatores costarum breves",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "C8\u2013T11",
+   "facts": {
+    "action": "elevates the ribs",
+    "origin": "transverse processes of C7\u2013T11",
+    "insertion": "rib immediately below"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "levatores costarum"
+  },
+  "set of levatores costarum longi": {
+   "name": "set of levatores costarum longi",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "C8\u2013T11",
+   "facts": {
+    "action": "elevates the ribs",
+    "origin": "transverse processes of lower thoracic vertebrae",
+    "insertion": "second rib below"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "levatores costarum"
+  },
+  "iliocostalis cervicis": {
+   "name": "iliocostalis cervicis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends and laterally flexes the neck",
+    "origin": "angles of ribs 3\u20136",
+    "insertion": "transverse processes of C4\u2013C6"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "iliocostalis cervicis"
+  },
+  "iliocostalis lumborum": {
+   "name": "iliocostalis lumborum",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends and laterally flexes the vertebral column",
+    "origin": "iliac crest, sacrum and thoracolumbar fascia",
+    "insertion": "angles of the lower six or seven ribs"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "iliocostalis lumborum"
+  },
+  "iliocostalis thoracis": {
+   "name": "iliocostalis thoracis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends and laterally flexes the vertebral column",
+    "origin": "angles of the lower six ribs",
+    "insertion": "angles of the upper six ribs and transverse process of C7"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "iliocostalis dorsi"
+  },
+  "longissimus capitis": {
+   "name": "longissimus capitis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the head and turns the face to the same side",
+    "origin": "transverse processes of upper thoracic and articular processes of lower cervical vertebrae",
+    "insertion": "mastoid process of the temporal bone"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "PARTIAL"
+   },
+   "gray_name": "longissimus capitis"
+  },
+  "longissimus cervicis": {
+   "name": "longissimus cervicis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends and laterally flexes the neck",
+    "origin": "transverse processes of upper thoracic vertebrae",
+    "insertion": "transverse processes of C2\u2013C6"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "longissimus cervicis"
+  },
+  "longissimus thoracis": {
+   "name": "longissimus thoracis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends and laterally flexes the vertebral column",
+    "origin": "transverse processes of lumbar vertebrae and thoracolumbar fascia",
+    "insertion": "transverse processes of thoracic vertebrae and lower ribs"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "longissimus dorsi"
+  },
+  "spinalis": {
+   "name": "spinalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the vertebral column",
+    "origin": "spinous processes of upper lumbar and lower thoracic vertebrae",
+    "insertion": "spinous processes of upper thoracic vertebrae"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "spinalis dorsi"
+  },
+  "spinalis thoracis": {
+   "name": "spinalis thoracis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the vertebral column",
+    "origin": "spinous processes of T11\u2013L2",
+    "insertion": "spinous processes of upper thoracic vertebrae"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "spinalis dorsi"
+  },
+  "semispinalis capitis": {
+   "name": "semispinalis capitis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the head and rotates it to the opposite side",
+    "origin": "transverse processes of C7\u2013T6 and articular processes of C4\u2013C6",
+    "insertion": "occipital bone between the superior and inferior nuchal lines"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "semispinalis capitis"
+  },
+  "semispinalis cervicis": {
+   "name": "semispinalis cervicis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the neck and rotates it to the opposite side",
+    "origin": "transverse processes of upper thoracic vertebrae",
+    "insertion": "spinous processes of C2\u2013C5"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "semispinalis cervicis"
+  },
+  "semispinalis thoracis": {
+   "name": "semispinalis thoracis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the thoracic spine and rotates it to the opposite side",
+    "origin": "transverse processes of T6\u2013T10",
+    "insertion": "spinous processes of C6\u2013T4"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "semispinalis dorsi"
+  },
+  "splenius capitis": {
+   "name": "splenius capitis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "middle cervical nerves",
+   "facts": {
+    "action": "extends the head and turns the face to the same side",
+    "origin": "ligamentum nuchae and spinous processes of C7\u2013T3",
+    "insertion": "mastoid process and lateral superior nuchal line"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "splenius capitis"
+  },
+  "splenius cervicis": {
+   "name": "splenius cervicis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "lower cervical nerves",
+   "facts": {
+    "action": "extends the neck and rotates it to the same side",
+    "origin": "spinous processes of T3\u2013T6",
+    "insertion": "transverse processes of C1\u2013C3"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "splenius cervicis"
+  },
+  "interspinalis thoracis": {
+   "name": "interspinalis thoracis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the spine (variable in the thoracic region)",
+    "origin": "spinous process of a thoracic vertebra",
+    "insertion": "spinous process of the vertebra above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "interspinales"
+  },
+  "set of interspinales cervicis": {
+   "name": "set of interspinales cervicis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the cervical spine",
+    "origin": "spinous process of a cervical vertebra",
+    "insertion": "spinous process of the vertebra above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "interspinales"
+  },
+  "set of interspinales lumborum": {
+   "name": "set of interspinales lumborum",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extends the lumbar spine",
+    "origin": "spinous process of a lumbar vertebra",
+    "insertion": "spinous process of the vertebra above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "interspinales"
+  },
+  "set of anterior cervical intertransversarii": {
+   "name": "set of anterior cervical intertransversarii",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "laterally flexes the neck",
+    "origin": "anterior tubercle of a cervical transverse process",
+    "insertion": "anterior tubercle of the transverse process above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "intertransversarii"
+  },
+  "set of posterior cervical intertransversarii": {
+   "name": "set of posterior cervical intertransversarii",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "laterally flexes the neck",
+    "origin": "posterior tubercle of a cervical transverse process",
+    "insertion": "posterior tubercle of the transverse process above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "intertransversarii"
+  },
+  "lateral lumbar intertransversarius": {
+   "name": "lateral lumbar intertransversarius",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of lumbar nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "laterally flexes the lumbar spine",
+    "origin": "transverse process of a lumbar vertebra",
+    "insertion": "transverse process of the vertebra above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "intertransversarii"
+  },
+  "medial lumbar intertransversarius": {
+   "name": "medial lumbar intertransversarius",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "laterally flexes the lumbar spine",
+    "origin": "mammillary process of a lumbar vertebra",
+    "insertion": "accessory process of the vertebra above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "intertransversarii"
+  },
+  "longus capitis": {
+   "name": "longus capitis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C1\u2013C3",
+   "facts": {
+    "action": "flexes the head and neck",
+    "origin": "anterior tubercles of transverse processes of C3\u2013C6",
+    "insertion": "basilar part of the occipital bone"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "longus capitis"
+  },
+  "inferior oblique part of longus colli": {
+   "name": "inferior oblique part of longus colli",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C2\u2013C6",
+   "facts": {
+    "action": "flexes the neck",
+    "origin": "bodies of T1\u2013T3",
+    "insertion": "anterior tubercles of transverse processes of C5\u2013C6"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "longus colli"
+  },
+  "superior oblique part of longus colli": {
+   "name": "superior oblique part of longus colli",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C2\u2013C6",
+   "facts": {
+    "action": "flexes the neck",
+    "origin": "anterior tubercles of transverse processes of C3\u2013C5",
+    "insertion": "anterior arch of the atlas"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "longus colli"
+  },
+  "vertical intermediate part of longus colli": {
+   "name": "vertical intermediate part of longus colli",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C2\u2013C6",
+   "facts": {
+    "action": "flexes the neck",
+    "origin": "bodies of C5\u2013T3",
+    "insertion": "bodies of C2\u2013C4"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "longus colli"
+  },
+  "rectus capitis anterior": {
+   "name": "rectus capitis anterior",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C1\u2013C2",
+   "facts": {
+    "action": "flexes the head at the atlanto-occipital joint",
+    "origin": "lateral mass of the atlas",
+    "insertion": "basilar part of the occipital bone"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rectus capitis anterior"
+  },
+  "rectus capitis lateralis": {
+   "name": "rectus capitis lateralis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C1\u2013C2",
+   "facts": {
+    "action": "laterally flexes the head",
+    "origin": "transverse process of the atlas",
+    "insertion": "jugular process of the occipital bone"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rectus capitis lateralis"
+  },
+  "rectus capitis posterior major": {
+   "name": "rectus capitis posterior major",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "suboccipital nerve"
+   ],
+   "branch": "dorsal ramus of C1",
+   "facts": {
+    "action": "extends the head and rotates it to the same side",
+    "origin": "spinous process of the axis",
+    "insertion": "lateral part of the inferior nuchal line"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "rectus capitis posterior major"
+  },
+  "rectus capitis posterior minor": {
+   "name": "rectus capitis posterior minor",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "suboccipital nerve"
+   ],
+   "branch": "dorsal ramus of C1",
+   "facts": {
+    "action": "extends the head",
+    "origin": "posterior tubercle of the atlas",
+    "insertion": "medial part of the inferior nuchal line"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "rectus capitis posterior minor"
+  },
+  "obliquus capitis inferior": {
+   "name": "obliquus capitis inferior",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "suboccipital nerve"
+   ],
+   "branch": "dorsal ramus of C1",
+   "facts": {
+    "action": "rotates the atlas and head to the same side",
+    "origin": "spinous process of the axis",
+    "insertion": "transverse process of the atlas"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "obliquus capitis inferior"
+  },
+  "obliquus capitis superior": {
+   "name": "obliquus capitis superior",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "suboccipital nerve"
+   ],
+   "branch": "dorsal ramus of C1",
+   "facts": {
+    "action": "extends and laterally flexes the head",
+    "origin": "transverse process of the atlas",
+    "insertion": "occipital bone between the superior and inferior nuchal lines"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "obliquus capitis superior"
+  },
+  "scalenus anterior": {
+   "name": "scalenus anterior",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C4\u2013C6",
+   "facts": {
+    "action": "elevates the first rib; laterally flexes the neck",
+    "origin": "anterior tubercles of transverse processes of C3\u2013C6",
+    "insertion": "scalene tubercle of the first rib"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "scalenus anterior"
+  },
+  "scalenus medius": {
+   "name": "scalenus medius",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C3\u2013C8",
+   "facts": {
+    "action": "elevates the first rib; laterally flexes the neck",
+    "origin": "posterior tubercles of transverse processes of C2\u2013C7",
+    "insertion": "upper surface of the first rib behind the subclavian groove"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "scalenus medius"
+  },
+  "scalenus posterior": {
+   "name": "scalenus posterior",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of cervical nerves"
+   ],
+   "branch": "C6\u2013C8",
+   "facts": {
+    "action": "elevates the second rib; laterally flexes the neck",
+    "origin": "posterior tubercles of transverse processes of C4\u2013C6",
+    "insertion": "outer surface of the second rib"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "scalenus posterior"
+  },
+  "latissimus dorsi": {
+   "name": "latissimus dorsi",
+   "region": "upper limb",
+   "nerve": [
+    "thoracodorsal nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension, adduction and medial rotation of the arm at the shoulder",
+    "origin": "spinous processes of T7\u2013L5, thoracolumbar fascia, iliac crest and lower three or four ribs",
+    "insertion": "floor of the intertubercular sulcus of the humerus"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "latissimus dorsi"
+  },
+  "palmaris brevis": {
+   "name": "palmaris brevis",
+   "region": "upper limb",
+   "nerve": [
+    "ulnar nerve"
+   ],
+   "branch": "superficial branch of the ulnar nerve",
+   "facts": {
+    "action": "wrinkles the skin of the hypothenar eminence and deepens the hollow of the palm",
+    "origin": "flexor retinaculum and palmar aponeurosis",
+    "insertion": "skin of the ulnar border of the palm"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO KEY TERMS",
+    "insertion": "MATCH"
+   },
+   "gray_name": "palmaris brevis"
+  },
+  "psoas minor": {
+   "name": "psoas minor",
+   "region": "lower limb",
+   "nerve": [
+    "ventral rami of lumbar nerves"
+   ],
+   "branch": "L1",
+   "facts": {
+    "action": "weak flexion of the lumbar spine (absent in about 40% of people)",
+    "origin": "sides of the bodies of T12 and L1",
+    "insertion": "pectineal line and iliopubic eminence"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "psoas minor"
+  },
+  "articularis genus": {
+   "name": "articularis genus",
+   "region": "lower limb",
+   "nerve": [
+    "femoral nerve"
+   ],
+   "branch": "nerve to vastus intermedius",
+   "facts": {
+    "action": "pulls the suprapatellar bursa upward during knee extension",
+    "origin": "distal anterior surface of the femur",
+    "insertion": "suprapatellar bursa (synovial membrane of the knee)"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "NOT FOUND",
+    "action": "NOT FOUND",
+    "origin": "NOT FOUND",
+    "insertion": "NOT FOUND"
+   },
+   "gray_name": "articularis genus"
+  },
+  "extensor digitorum brevis": {
+   "name": "extensor digitorum brevis",
+   "region": "lower limb",
+   "nerve": [
+    "deep fibular nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "extension of the second to fourth toes",
+    "origin": "superolateral surface of the calcaneus",
+    "insertion": "long extensor tendons of the second to fourth toes"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "extensor digitorum brevis"
+  },
+  "set of dorsal interossei of foot": {
+   "name": "set of dorsal interossei of foot",
+   "region": "lower limb",
+   "nerve": [
+    "lateral plantar nerve"
+   ],
+   "branch": "first and second also from the deep fibular nerve",
+   "facts": {
+    "action": "abduction of the second to fourth toes",
+    "origin": "adjacent sides of the metatarsals",
+    "insertion": "bases of the proximal phalanges of the second to fourth toes"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "interossei dorsales"
+  },
+  "rectus abdominis": {
+   "name": "rectus abdominis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "thoracoabdominal nerves"
+   ],
+   "branch": "ventral rami of T7\u2013T12",
+   "facts": {
+    "action": "flexion of the trunk; compresses the abdomen",
+    "origin": "pubic symphysis and pubic crest",
+    "insertion": "xiphoid process and costal cartilages of ribs 5\u20137"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "MATCH"
+   },
+   "gray_name": "rectus abdominis"
+  },
+  "pyramidalis": {
+   "name": "pyramidalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "subcostal nerve"
+   ],
+   "branch": "T12",
+   "facts": {
+    "action": "tenses the linea alba",
+    "origin": "body of the pubis and pubic symphysis",
+    "insertion": "linea alba"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "pyramidalis"
+  },
+  "internal oblique": {
+   "name": "internal oblique",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "thoracoabdominal nerves"
+   ],
+   "branch": "ventral rami of T7\u2013T12 and L1 (iliohypogastric, ilioinguinal)",
+   "facts": {
+    "action": "compresses the abdomen; flexes and rotates the trunk",
+    "origin": "thoracolumbar fascia, anterior iliac crest and lateral inguinal ligament",
+    "insertion": "inferior borders of ribs 10\u201312, linea alba and pubis via the conjoint tendon"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "PARTIAL"
+   },
+   "gray_name": "obliquus internus abdominis"
+  },
+  "transversus abdominis": {
+   "name": "transversus abdominis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "thoracoabdominal nerves"
+   ],
+   "branch": "ventral rami of T7\u2013T12 and L1",
+   "facts": {
+    "action": "compresses the abdominal contents",
+    "origin": "internal surfaces of costal cartilages 7\u201312, thoracolumbar fascia, iliac crest and inguinal ligament",
+    "insertion": "linea alba, pubic crest and pecten pubis via the conjoint tendon"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "transversus abdominis"
+  },
+  "quadratus lumborum": {
+   "name": "quadratus lumborum",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "ventral rami of lumbar nerves"
+   ],
+   "branch": "T12 and L1\u2013L4",
+   "facts": {
+    "action": "extends and laterally flexes the lumbar spine; fixes the twelfth rib in inspiration",
+    "origin": "iliolumbar ligament and posterior iliac crest",
+    "insertion": "twelfth rib and transverse processes of L1\u2013L4"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "PARTIAL"
+   },
+   "gray_name": "quadratus lumborum"
+  },
+  "multifidus": {
+   "name": "multifidus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "dorsal rami of spinal nerves"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "stabilises the vertebral column; extends and rotates it",
+    "origin": "sacrum, posterior superior iliac spine, mammillary processes of lumbar, transverse processes of thoracic and articular processes of lower cervical vertebrae",
+    "insertion": "spinous processes two to four vertebrae above"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "MATCH"
+   },
+   "gray_name": "multifidus"
+  },
+  "bulbospongiosus": {
+   "name": "bulbospongiosus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "pudendal nerve"
+   ],
+   "branch": "perineal branch",
+   "facts": {
+    "action": "empties the urethra; assists erection",
+    "origin": "perineal body and median raphe of the bulb",
+    "insertion": "perineal membrane and corpus spongiosum (and dorsum of the penis)"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "bulbocavernosus"
+  },
+  "ischiocavernosus": {
+   "name": "ischiocavernosus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "pudendal nerve"
+   ],
+   "branch": "perineal branch",
+   "facts": {
+    "action": "maintains erection by compressing the crus",
+    "origin": "ischial tuberosity and ischiopubic ramus",
+    "insertion": "crus of the penis or clitoris"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "ischiocavernosus"
+  },
+  "superficial transverse perineal": {
+   "name": "superficial transverse perineal",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "pudendal nerve"
+   ],
+   "branch": "perineal branch",
+   "facts": {
+    "action": "fixes and supports the perineal body",
+    "origin": "ischial tuberosity",
+    "insertion": "perineal body"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "PARTIAL",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "transversus perinaei superficialis"
+  },
+  "deep transverse perineal": {
+   "name": "deep transverse perineal",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "pudendal nerve"
+   ],
+   "branch": "dorsal nerve of the penis or clitoris",
+   "facts": {
+    "action": "fixes and supports the perineal body",
+    "origin": "medial surface of the ischial ramus",
+    "insertion": "perineal body"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "transversus perinaei profundus"
+  },
+  "external urethral sphincter": {
+   "name": "external urethral sphincter",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "pudendal nerve"
+   ],
+   "branch": "dorsal nerve of the penis or clitoris",
+   "facts": {
+    "action": "compresses the urethra to maintain continence",
+    "origin": "surrounds the urethra below the prostate or bladder neck",
+    "insertion": "blends with the perineal membrane and surrounding fascia"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "NOT FOUND",
+    "action": "NOT FOUND",
+    "origin": "NOT FOUND",
+    "insertion": "NOT FOUND"
+   },
+   "gray_name": "sphincter urethrae membranaceae"
+  },
+  "masseter": {
+   "name": "masseter",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "mandibular nerve"
+   ],
+   "branch": "masseteric nerve",
+   "facts": {
+    "action": "elevates the mandible (closes the jaw)",
+    "origin": "lower border and medial surface of the zygomatic arch",
+    "insertion": "lateral surface of the ramus and angle of the mandible"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "MATCH"
+   },
+   "gray_name": "masseter"
+  },
+  "temporalis": {
+   "name": "temporalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "mandibular nerve"
+   ],
+   "branch": "deep temporal nerves",
+   "facts": {
+    "action": "elevates and retracts the mandible",
+    "origin": "temporal fossa and temporal fascia",
+    "insertion": "coronoid process and anterior border of the ramus of the mandible"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "PARTIAL"
+   },
+   "gray_name": "temporalis"
+  },
+  "lateral pterygoid": {
+   "name": "lateral pterygoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "mandibular nerve"
+   ],
+   "branch": "nerve to lateral pterygoid",
+   "facts": {
+    "action": "protrudes the mandible and opens the jaw; side-to-side grinding",
+    "origin": "infratemporal surface of the greater wing of the sphenoid and lateral surface of the lateral pterygoid plate",
+    "insertion": "neck of the mandibular condyle and articular disc of the temporomandibular joint"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "PARTIAL",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "pterygoideus externus"
+  },
+  "medial pterygoid": {
+   "name": "medial pterygoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "mandibular nerve"
+   ],
+   "branch": "nerve to medial pterygoid",
+   "facts": {
+    "action": "elevates and protrudes the mandible; side-to-side grinding",
+    "origin": "medial surface of the lateral pterygoid plate and tuberosity of the maxilla",
+    "insertion": "medial surface of the ramus and angle of the mandible"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "pterygoideus internus"
+  },
+  "frontal belly of occipitofrontalis": {
+   "name": "frontal belly of occipitofrontalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "temporal branches",
+   "facts": {
+    "action": "raises the eyebrows and wrinkles the forehead",
+    "origin": "epicranial aponeurosis",
+    "insertion": "skin and fascia of the eyebrows and forehead"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "frontalis"
+  },
+  "occipital belly of occipitofrontalis": {
+   "name": "occipital belly of occipitofrontalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "posterior auricular branch",
+   "facts": {
+    "action": "pulls the scalp backward",
+    "origin": "lateral superior nuchal line of the occipital bone and mastoid process",
+    "insertion": "epicranial aponeurosis"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "occipitalis"
+  },
+  "orbicularis oculi": {
+   "name": "orbicularis oculi",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "temporal and zygomatic branches",
+   "facts": {
+    "action": "closes the eyelids",
+    "origin": "medial orbital margin, medial palpebral ligament and lacrimal bone",
+    "insertion": "skin around the orbit and the lateral palpebral raphe"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "orbicularis oculi"
+  },
+  "corrugator supercilii": {
+   "name": "corrugator supercilii",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "temporal branches",
+   "facts": {
+    "action": "draws the eyebrows medially and down (frowning)",
+    "origin": "medial end of the superciliary arch of the frontal bone",
+    "insertion": "skin of the middle of the eyebrow"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "corrugator"
+  },
+  "procerus": {
+   "name": "procerus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "buccal branches",
+   "facts": {
+    "action": "pulls the medial eyebrow down, wrinkling the skin over the nose",
+    "origin": "nasal bone and upper lateral nasal cartilage",
+    "insertion": "skin between the eyebrows"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "procerus"
+  },
+  "nasalis": {
+   "name": "nasalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "buccal branches",
+   "facts": {
+    "action": "compresses and flares the nostrils",
+    "origin": "maxilla above the incisor and canine teeth",
+    "insertion": "nasal cartilages and aponeurosis over the bridge of the nose"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "nasalis"
+  },
+  "orbicularis oris": {
+   "name": "orbicularis oris",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "buccal and marginal mandibular branches",
+   "facts": {
+    "action": "closes and protrudes the lips",
+    "origin": "maxilla, mandible and the other muscles around the mouth (modiolus)",
+    "insertion": "skin and mucosa of the lips"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "orbicularis oris"
+  },
+  "buccinator": {
+   "name": "buccinator",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "buccal branches",
+   "facts": {
+    "action": "presses the cheek against the teeth (chewing, blowing)",
+    "origin": "alveolar processes of the maxilla and mandible and the pterygomandibular raphe",
+    "insertion": "angle of the mouth and orbicularis oris"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "buccinator"
+  },
+  "zygomaticus major": {
+   "name": "zygomaticus major",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "zygomatic and buccal branches",
+   "facts": {
+    "action": "draws the angle of the mouth up and back (smiling)",
+    "origin": "lateral surface of the zygomatic bone",
+    "insertion": "angle of the mouth (modiolus)"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "zygomaticus"
+  },
+  "zygomaticus minor": {
+   "name": "zygomaticus minor",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "zygomatic and buccal branches",
+   "facts": {
+    "action": "elevates the upper lip",
+    "origin": "anterior surface of the zygomatic bone",
+    "insertion": "lateral part of the upper lip"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "zygomatic head"
+  },
+  "levator labii superioris": {
+   "name": "levator labii superioris",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "buccal branches",
+   "facts": {
+    "action": "elevates the upper lip",
+    "origin": "infraorbital margin of the maxilla",
+    "insertion": "skin and muscle of the upper lip"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "infraorbital head"
+  },
+  "levator labii superioris alaeque nasi": {
+   "name": "levator labii superioris alaeque nasi",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "buccal branches",
+   "facts": {
+    "action": "elevates the upper lip and flares the nostril",
+    "origin": "frontal process of the maxilla",
+    "insertion": "alar cartilage of the nose and the upper lip"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "angular head"
+  },
+  "levator anguli oris": {
+   "name": "levator anguli oris",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "buccal branches",
+   "facts": {
+    "action": "elevates the angle of the mouth",
+    "origin": "canine fossa of the maxilla below the infraorbital foramen",
+    "insertion": "angle of the mouth (modiolus)"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "caninus"
+  },
+  "risorius": {
+   "name": "risorius",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "buccal branches",
+   "facts": {
+    "action": "draws the angle of the mouth laterally",
+    "origin": "parotid fascia over the masseter",
+    "insertion": "angle of the mouth (modiolus)"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "risorius"
+  },
+  "depressor anguli oris": {
+   "name": "depressor anguli oris",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "marginal mandibular branch",
+   "facts": {
+    "action": "draws the angle of the mouth down",
+    "origin": "oblique line of the mandible",
+    "insertion": "angle of the mouth (modiolus)"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "triangularis"
+  },
+  "depressor labii inferioris": {
+   "name": "depressor labii inferioris",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "marginal mandibular branch",
+   "facts": {
+    "action": "draws the lower lip down and laterally",
+    "origin": "oblique line of the mandible between the symphysis and mental foramen",
+    "insertion": "skin and muscle of the lower lip"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "quadratus labii inferioris"
+  },
+  "mentalis": {
+   "name": "mentalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "marginal mandibular branch",
+   "facts": {
+    "action": "elevates and protrudes the lower lip; wrinkles the chin",
+    "origin": "incisive fossa of the mandible",
+    "insertion": "skin of the chin"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "mentalis"
+  },
+  "auricular muscles": {
+   "name": "auricular muscles",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "temporal and posterior auricular branches",
+   "facts": {
+    "action": "move the external ear slightly (weak in most people)",
+    "origin": "temporal fascia, epicranial aponeurosis and mastoid process",
+    "insertion": "helix and cranial surface of the auricle"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "PARTIAL",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "auricularis"
+  },
+  "styloglossus": {
+   "name": "styloglossus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "hypoglossal nerve"
+   ],
+   "branch": "",
+   "facts": {
+    "action": "retracts and elevates the tongue",
+    "origin": "styloid process of the temporal bone",
+    "insertion": "side and underside of the tongue"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "styloglossus"
+  },
+  "palatoglossus": {
+   "name": "palatoglossus",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "pharyngeal plexus",
+   "facts": {
+    "action": "elevates the back of the tongue and narrows the oropharyngeal isthmus",
+    "origin": "palatine aponeurosis of the soft palate",
+    "insertion": "side of the tongue"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "NO MATCH"
+   },
+   "gray_name": "glossopalatinus"
+  },
+  "stapedius": {
+   "name": "stapedius",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "facial nerve"
+   ],
+   "branch": "nerve to stapedius",
+   "facts": {
+    "action": "damps vibration of the stapes (protects against loud sounds)",
+    "origin": "pyramidal eminence in the middle ear",
+    "insertion": "neck of the stapes"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO KEY TERMS",
+    "origin": "NO KEY TERMS",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "stapedius"
+  },
+  "tensor tympani": {
+   "name": "tensor tympani",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "mandibular nerve"
+   ],
+   "branch": "nerve to medial pterygoid",
+   "facts": {
+    "action": "tenses the tympanic membrane, damping loud sounds",
+    "origin": "cartilage of the auditory tube and greater wing of the sphenoid",
+    "insertion": "handle of the malleus"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": true,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "tensor tympani"
+  },
+  "straight part of cricothyroid": {
+   "name": "straight part of cricothyroid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "external laryngeal nerve",
+   "facts": {
+    "action": "tilts the thyroid cartilage forward, tensing the vocal folds",
+    "origin": "anterolateral arch of the cricoid cartilage",
+    "insertion": "inferior border of the thyroid lamina"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "cricothyreoideus"
+  },
+  "oblique part of cricothyroid": {
+   "name": "oblique part of cricothyroid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "external laryngeal nerve",
+   "facts": {
+    "action": "tilts the thyroid cartilage forward, tensing the vocal folds",
+    "origin": "anterolateral arch of the cricoid cartilage",
+    "insertion": "inferior horn of the thyroid cartilage"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "cricothyreoideus"
+  },
+  "posterior crico-arytenoid": {
+   "name": "posterior crico-arytenoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "recurrent laryngeal nerve",
+   "facts": {
+    "action": "abducts the vocal folds (the only abductor)",
+    "origin": "posterior surface of the cricoid lamina",
+    "insertion": "muscular process of the arytenoid cartilage"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "cricoarytaenoideus posterior"
+  },
+  "lateral crico-arytenoid": {
+   "name": "lateral crico-arytenoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "recurrent laryngeal nerve",
+   "facts": {
+    "action": "adducts the vocal folds",
+    "origin": "arch of the cricoid cartilage",
+    "insertion": "muscular process of the arytenoid cartilage"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "NO MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "cricoarytaenoideus lateralis"
+  },
+  "transverse arytenoid": {
+   "name": "transverse arytenoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "recurrent laryngeal nerve",
+   "facts": {
+    "action": "closes the gap between the arytenoid cartilages",
+    "origin": "posterior surface of one arytenoid cartilage",
+    "insertion": "posterior surface of the other arytenoid cartilage"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "arytaenoideus"
+  },
+  "oblique arytenoid": {
+   "name": "oblique arytenoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "recurrent laryngeal nerve",
+   "facts": {
+    "action": "closes the laryngeal inlet",
+    "origin": "muscular process of one arytenoid cartilage",
+    "insertion": "apex of the opposite arytenoid cartilage"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "arytaenoideus"
+  },
+  "thyro-arytenoid": {
+   "name": "thyro-arytenoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "recurrent laryngeal nerve",
+   "facts": {
+    "action": "relaxes and shortens the vocal folds",
+    "origin": "inner surface of the thyroid cartilage",
+    "insertion": "anterolateral surface of the arytenoid cartilage"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "thyreoarytaenoideus"
+  },
+  "vocalis": {
+   "name": "vocalis",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "vagus nerve"
+   ],
+   "branch": "recurrent laryngeal nerve",
+   "facts": {
+    "action": "fine adjustment of vocal fold tension",
+    "origin": "vocal process of the arytenoid cartilage",
+    "insertion": "vocal ligament"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "MATCH",
+    "action": "MATCH",
+    "origin": "NO MATCH",
+    "insertion": "NO KEY TERMS"
+   },
+   "gray_name": "vocalis"
+  },
+  "thyrohyoid": {
+   "name": "thyrohyoid",
+   "region": "head, neck and trunk",
+   "nerve": [
+    "hypoglossal nerve"
+   ],
+   "branch": "C1 fibres carried by the hypoglossal nerve",
+   "facts": {
+    "action": "depresses the hyoid; elevates the larynx when the hyoid is fixed",
+    "origin": "oblique line of the thyroid cartilage",
+    "insertion": "greater horn and body of the hyoid"
+   },
+   "unverified": {},
+   "source": "ai",
+   "sculpted": false,
+   "status": {
+    "nerve": "NO MATCH",
+    "action": "MATCH",
+    "origin": "MATCH",
+    "insertion": "MATCH"
+   },
+   "gray_name": "thyreohyoideus"
+  }
+ },
+ "nerves": {
+  "ulnar nerve": [
+   "abductor digiti minimi of hand",
+   "flexor digitorum profundus",
+   "flexor pollicis brevis",
+   "humeral head of flexor carpi ulnaris",
+   "opponens digiti minimi of hand",
+   "set of dorsal interossei of hand",
+   "set of palmar interossei of hand",
+   "ulnar head of flexor carpi ulnaris",
+   "flexor digiti minimi brevis of hand",
+   "oblique head of adductor pollicis",
+   "transverse head of adductor pollicis",
+   "set of lumbricals of hand",
+   "palmaris brevis"
+  ],
+  "axillary nerve": [
+   "acromial part of deltoid",
+   "clavicular part of deltoid",
+   "spinal part of deltoid",
+   "teres minor"
+  ],
+  "obturator nerve": [
+   "adductor brevis",
+   "adductor magnus",
+   "pectineus",
+   "adductor longus",
+   "adductor minimus",
+   "gracilis",
+   "obturator externus"
+  ],
+  "spinal accessory nerve": [
+   "ascending part of trapezius",
+   "descending part of trapezius",
+   "transverse part of trapezius",
+   "sternocleidomastoid"
+  ],
+  "musculocutaneous nerve": [
+   "brachialis",
+   "coracobrachialis",
+   "long head of biceps brachii",
+   "short head of biceps brachii"
+  ],
+  "radial nerve": [
+   "brachialis",
+   "supinator",
+   "brachioradialis",
+   "abductor pollicis longus",
+   "anconeus",
+   "extensor carpi radialis brevis",
+   "extensor carpi radialis longus",
+   "extensor carpi ulnaris",
+   "extensor digiti minimi",
+   "extensor digitorum",
+   "extensor indicis",
+   "extensor pollicis brevis",
+   "extensor pollicis longus",
+   "lateral head of triceps brachii",
+   "long head of triceps brachii",
+   "medial head of triceps brachii"
+  ],
+  "lateral pectoral nerve": [
+   "clavicular part of pectoralis major",
+   "sternocostal part of pectoralis major",
+   "abdominal part of pectoralis major"
+  ],
+  "anterior interosseous nerve": [
+   "flexor digitorum profundus",
+   "flexor pollicis longus"
+  ],
+  "median nerve": [
+   "flexor digitorum superficialis",
+   "flexor pollicis longus",
+   "opponens pollicis",
+   "abductor pollicis brevis",
+   "flexor carpi radialis",
+   "humeral head of pronator teres",
+   "ulnar head of pronator teres",
+   "palmaris longus",
+   "pronator quadratus",
+   "set of lumbricals of hand",
+   "superficial head of flexor pollicis brevis"
+  ],
+  "suprascapular nerve": [
+   "infraspinatus muscle",
+   "supraspinatus"
+  ],
+  "oculomotor nerve": [
+   "levator palpebrae superioris",
+   "inferior oblique",
+   "inferior rectus",
+   "medial rectus",
+   "superior rectus"
+  ],
+  "dorsal scapular nerve": [
+   "levator scapulae",
+   "rhomboid major",
+   "rhomboid minor"
+  ],
+  "vagus nerve": [
+   "levator veli palatini",
+   "superior pharyngeal constrictor",
+   "aryepiglotticus",
+   "inferior pharyngeal constrictor",
+   "middle pharyngeal constrictor",
+   "palatopharyngeus",
+   "salpingopharyngeus",
+   "uvular muscle",
+   "palatoglossus",
+   "straight part of cricothyroid",
+   "oblique part of cricothyroid",
+   "posterior crico-arytenoid",
+   "lateral crico-arytenoid",
+   "transverse arytenoid",
+   "oblique arytenoid",
+   "thyro-arytenoid",
+   "vocalis"
+  ],
+  "medial pectoral nerve": [
+   "pectoralis minor",
+   "abdominal part of pectoralis major"
+  ],
+  "long thoracic nerve": [
+   "serratus anterior"
+  ],
+  "subscapular nerve": [
+   "subscapularis",
+   "teres major"
+  ],
+  "lateral plantar nerve": [
+   "abductor digiti minimi of foot",
+   "second lumbrical of foot",
+   "third lumbrical of foot",
+   "fourth lumbrical of foot",
+   "first plantar interosseous of foot",
+   "second plantar interosseous of foot",
+   "third plantar interosseous of foot",
+   "flexor accessorius",
+   "oblique head of adductor hallucis",
+   "transverse head of adductor hallucis",
+   "opponens digiti minimi of foot",
+   "set of dorsal interossei of foot"
+  ],
+  "medial plantar nerve": [
+   "abductor hallucis",
+   "flexor digitorum brevis",
+   "lateral head of flexor hallucis brevis",
+   "medial head of flexor hallucis brevis",
+   "first lumbrical of foot"
+  ],
+  "phrenic nerve": [
+   "diaphragm"
+  ],
+  "deep fibular nerve": [
+   "extensor digitorum longus",
+   "extensor hallucis longus",
+   "fibularis tertius",
+   "tibialis anterior",
+   "extensor hallucis brevis",
+   "extensor digitorum brevis"
+  ],
+  "superficial fibular nerve": [
+   "fibularis brevis",
+   "fibularis longus"
+  ],
+  "tibial nerve": [
+   "flexor digitorum longus",
+   "flexor hallucis longus",
+   "lateral head of gastrocnemius",
+   "long head of biceps femoris",
+   "medial head of gastrocnemius",
+   "plantaris",
+   "popliteus",
+   "semitendinosus",
+   "short head of biceps femoris",
+   "soleus",
+   "tibialis posterior"
+  ],
+  "inferior gluteal nerve": [
+   "gluteus maximus"
+  ],
+  "superior gluteal nerve": [
+   "gluteus minimus",
+   "gluteus medius",
+   "tensor fasciae latae"
+  ],
+  "femoral nerve": [
+   "iliacus",
+   "pectineus",
+   "sartorius",
+   "vastus lateralis",
+   "vastus medialis",
+   "rectus femoris",
+   "vastus intermedius",
+   "articularis genus"
+  ],
+  "common fibular nerve": [
+   "long head of biceps femoris",
+   "short head of biceps femoris"
+  ],
+  "ansa cervicalis": [
+   "omohyoid",
+   "sternohyoid",
+   "sternothyroid"
+  ],
+  "facial nerve": [
+   "stylohyoid",
+   "digastric",
+   "platysma",
+   "frontal belly of occipitofrontalis",
+   "occipital belly of occipitofrontalis",
+   "orbicularis oculi",
+   "corrugator supercilii",
+   "procerus",
+   "nasalis",
+   "orbicularis oris",
+   "buccinator",
+   "zygomaticus major",
+   "zygomaticus minor",
+   "levator labii superioris",
+   "levator labii superioris alaeque nasi",
+   "levator anguli oris",
+   "risorius",
+   "depressor anguli oris",
+   "depressor labii inferioris",
+   "mentalis",
+   "auricular muscles",
+   "stapedius"
+  ],
+  "glossopharyngeal nerve": [
+   "stylopharyngeus"
+  ],
+  "nerve to subclavius": [
+   "subclavius"
+  ],
+  "nerve to quadratus femoris": [
+   "gemellus inferior",
+   "quadratus femoris"
+  ],
+  "nerve to obturator internus": [
+   "gemellus superior",
+   "obturator internus"
+  ],
+  "nerve to piriformis": [
+   "piriformis"
+  ],
+  "sciatic nerve": [
+   "semimembranosus"
+  ],
+  "dorsal rami of spinal nerves": [
+   "cervical rotator",
+   "thoracic rotator",
+   "lumbar rotator",
+   "set of levatores costarum breves",
+   "set of levatores costarum longi",
+   "iliocostalis cervicis",
+   "iliocostalis lumborum",
+   "iliocostalis thoracis",
+   "longissimus capitis",
+   "longissimus cervicis",
+   "longissimus thoracis",
+   "spinalis",
+   "spinalis thoracis",
+   "semispinalis capitis",
+   "semispinalis cervicis",
+   "semispinalis thoracis",
+   "splenius capitis",
+   "splenius cervicis",
+   "interspinalis thoracis",
+   "set of interspinales cervicis",
+   "set of interspinales lumborum",
+   "set of posterior cervical intertransversarii",
+   "medial lumbar intertransversarius",
+   "multifidus"
+  ],
+  "ventral rami of S4\u2013S5": [
+   "coccygeus"
+  ],
+  "nerve to levator ani": [
+   "pubococcygeus",
+   "puborectalis",
+   "iliococcygeus"
+  ],
+  "pudendal nerve": [
+   "external anal sphincter",
+   "bulbospongiosus",
+   "ischiocavernosus",
+   "superficial transverse perineal",
+   "deep transverse perineal",
+   "external urethral sphincter"
+  ],
+  "mandibular nerve": [
+   "digastric",
+   "mylohyoid",
+   "tensor veli palatini",
+   "masseter",
+   "temporalis",
+   "lateral pterygoid",
+   "medial pterygoid",
+   "tensor tympani"
+  ],
+  "hypoglossal nerve": [
+   "geniohyoid",
+   "genioglossus",
+   "hyoglossus",
+   "styloglossus",
+   "thyrohyoid"
+  ],
+  "abducens nerve": [
+   "lateral rectus"
+  ],
+  "trochlear nerve": [
+   "superior oblique"
+  ],
+  "intercostal nerves": [
+   "external intercostal muscle",
+   "internal intercostal muscle",
+   "innermost intercostal muscle",
+   "serratus posterior inferior"
+  ],
+  "thoracoabdominal nerves": [
+   "external oblique",
+   "rectus abdominis",
+   "internal oblique",
+   "transversus abdominis"
+  ],
+  "ventral rami of cervical nerves": [
+   "set of anterior cervical intertransversarii",
+   "longus capitis",
+   "inferior oblique part of longus colli",
+   "superior oblique part of longus colli",
+   "vertical intermediate part of longus colli",
+   "rectus capitis anterior",
+   "rectus capitis lateralis",
+   "scalenus anterior",
+   "scalenus medius",
+   "scalenus posterior"
+  ],
+  "ventral rami of lumbar nerves": [
+   "lateral lumbar intertransversarius",
+   "psoas minor",
+   "quadratus lumborum"
+  ],
+  "suboccipital nerve": [
+   "rectus capitis posterior major",
+   "rectus capitis posterior minor",
+   "obliquus capitis inferior",
+   "obliquus capitis superior"
+  ],
+  "thoracodorsal nerve": [
+   "latissimus dorsi"
+  ],
+  "subcostal nerve": [
+   "pyramidalis"
+  ]
+ },
+ "parent": {
+  "anterior interosseous nerve": "median nerve",
+  "deep fibular nerve": "common fibular nerve",
+  "superficial fibular nerve": "common fibular nerve",
+  "common fibular nerve": "sciatic nerve",
+  "tibial nerve": "sciatic nerve",
+  "medial plantar nerve": "tibial nerve",
+  "lateral plantar nerve": "tibial nerve"
+ }
+}

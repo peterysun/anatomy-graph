@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Anatomy Graph">
+<meta name="theme-color" content="#14110f">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<title>Anatomy Graph — 3D study app</title>
+<meta name="claude:search" content="A 3D anatomy study app with a rotatable human body of bones and muscles. Tap muscles to see their nerve and action, cut a nerve to see which muscles fail, and take spaced-repetition quizzes with a heatmap of weak areas. Similar to an anatomy atlas or flashcard trainer.">
+<style>
+/* ---------- layout: full-screen canvas, top tab bar, side panel (bottom sheet on phones) ---------- */
+:root{--bg:#14110f;--panel:#1f1a17ee;--line:#3a322c;--ink:#f1ebe4;--dim:#a99d92;--acc:#e8935a;--good:#5fbf86;--bad:#e25a4f;--warn:#e7c35a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#top{position:fixed;top:0;left:0;right:0;display:flex;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;background:linear-gradient(#14110fee,#14110f00);z-index:5;flex-wrap:wrap}
+#brand{font-weight:700;margin-right:8px;letter-spacing:.2px}
+.tab,.btn,select{background:#2a231f;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#1a120c;font-weight:650}
+.btn.small{padding:5px 9px;font-size:13px}
+#panel{position:fixed;top:64px;right:12px;bottom:12px;width:min(380px,44vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;overflow:auto;z-index:4;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:700px){#panel{top:auto;left:8px;right:8px;width:auto;height:46vh;bottom:8px}}
+h2{font-size:19px;margin:0 0 6px}h3{font-size:14px;margin:14px 0 6px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{display:inline-block;background:#2a231f;border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin:3px 4px 3px 0;cursor:pointer;font-size:13.5px}
+.chip:hover,.chip.on{border-color:var(--acc)}
+.fact{margin:6px 0}.fact b{color:var(--dim);font-weight:600;display:inline-block;min-width:82px}
+.note{color:var(--dim);font-size:12.5px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.right{background:#23402f;border-color:var(--good)}.opt.wrong{background:#4a2421;border-color:var(--bad)}
+input[type=search]{width:100%;background:#2a231f;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:9;background:var(--bg)}
+#bar{width:240px;height:6px;background:#2a231f;border-radius:4px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--acc)}
+#hint{position:fixed;left:12px;bottom:12px;color:var(--dim);font-size:12.5px;z-index:3;max-width:40vw}
+@media (max-width:700px){#hint{display:none}}
+.legend{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--dim)}.legend i{width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--bad),var(--warn),var(--good))}
+.big{font-size:17px}
+.b{font-size:11px;border-radius:6px;padding:1px 6px;margin-left:6px;white-space:nowrap}.b.v{background:#23402f;color:#9fe0b8}.b.g{background:#3d3520;color:#ecd38a}.b.r{background:#47231f;color:#f0a59c}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load"><div>Loading the body…</div><div id="bar"><i></i></div><div class="note" id="lmsg"></div></div>
+<div id="top">
+  <span id="brand">Anatomy Graph</span>
+  <button class="tab on" data-v="explore">Explore</button>
+  <button class="tab" data-v="cut">Cut / block</button>
+  <button class="tab" data-v="quiz">Quiz</button>
+  <button class="tab" data-v="neuro">Neuro</button>
+  <button class="tab" data-v="slices">Slices</button>
+  <button class="tab" data-v="progress">Progress</button>
+  <select id="track" title="Study track">
+    <option value="nursing">Track: Nursing / A&amp;P</option>
+    <option value="premed">Track: Pre-med</option>
+    <option value="pa">Track: PA</option>
+  </select>
+</div>
+<div id="panel"></div>
+<div id="hint">Drag to rotate · pinch or scroll to zoom · two fingers or right-drag to move · tap a muscle</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   Anatomy Graph — every quiz card and fact is anchored to a 3D structure.
+   Data: BodyParts3D 4.0 geometry (CC BY 4.0); muscle facts from Wikidata
+   (CC0), kept only where two or more independent sources agree.
+   Everything runs on the device; progress is stored locally.
+   ===================================================================== */
+const $=id=>document.getElementById(id), panel=$('panel');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- persistent state (localStorage can throw in some contexts) ---------- */
+const SKEY='anatomygraph_v1';
+let S={track:'nursing',cards:{}};               // cards: id -> {box, due, seen, right, wrong}
+try{const t=JSON.parse(localStorage.getItem(SKEY)||'null');if(t)S=Object.assign(S,t)}catch(e){}
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
+$('track').value=S.track;
+
+/* ---------- WebGL2 setup ---------- */
+const cv=$('c'), gl=cv.getContext('webgl2',{antialias:true});
+if(!gl){$('lmsg').textContent='This device does not support WebGL2.'}
+
+const VS=`#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec4 aC; layout(location=3) in uint aI;
+layout(location=4) in float aO; layout(location=5) in vec3 aF; layout(location=6) in float aT;   // baked AO, fibre dir, tissue (look.bin)
+uniform mat4 VP; uniform vec3 lo; uniform float sc;
+out vec3 w; out vec3 n; out vec4 col; flat out uint pid; out float ao; out vec3 fib; flat out int tis;
+void main(){ w=lo+aP*sc; n=aN; col=aC; pid=aI; ao=aO; fib=aF; tis=int(aT*255.+.5); gl_Position=VP*vec4(w,1.); }`;
+const FS=`#version 300 es
+precision highp float;
+in vec3 w; in vec3 n; in vec4 col; flat in uint pid; in float ao; in vec3 fib; flat in int tis;
+uniform vec3 eye; uniform int mode; uniform float ov; uniform float look; out vec4 O;
+// cheap value noise for organic variation (no textures to download)
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){
+  if(col.a<0.01) discard;                                    // hidden parts
+  if(mode==1){ O=vec4(float(pid&255u),float(pid>>8u),255.,255.)/255.; return; }   // picking pass
+  vec3 N=normalize(n); vec3 V=normalize(eye-w); if(dot(N,V)<0.) N=-N;            // two-sided
+  vec3 base=col.rgb; float occ=1.;
+  if(look>0.){
+    occ=1.-.8*ao*ao-.15*ao;                                                                // baked ambient occlusion
+    vec3 F=fib; float fl=length(F);
+    if((tis==1||tis==6)&&fl>.1){                                                  // muscle: fibre striations across the belly
+      vec3 Fd=F/fl, T=normalize(cross(Fd,N)+1e-4);
+      float u=dot(w,T), v=dot(w,Fd);
+      float st=vn(vec3(u*1.1,v*.08,0.))*.65+vn(vec3(u*3.2,v*.2,1.7))*.35;          // long thin bundles
+      base*=.8+.34*st; N=normalize(N+T*(st-.5)*.22);                              // tint + bump along fibres
+    } else if(tis==2){                                                            // bone: matte, faint porous grain
+      base*=.93+.1*vn(w*.35);
+    }
+  }
+  vec3 K=normalize(vec3(.35,-.55,.75)), Fl=normalize(vec3(-.6,-.2,.25)), H=normalize(K+V);
+  float k=max(dot(N,K),0.), f=max(dot(N,Fl),0.), up=N.z*.5+.5;
+  vec3 amb=mix(vec3(.10,.09,.10),vec3(.24,.22,.21),up);                          // sky/ground hemisphere
+  float gloss=tis==7?50.:tis==3?60.:(tis==1||tis==6)?34.:tis==5?80.:12.;
+  float sp=(tis==7?.45:tis==3?.5:(tis==1||tis==6)?.32:tis==5?.6:.06)*pow(max(dot(N,H),0.),gloss);
+  float fres=pow(1.-max(dot(N,V),0.),3.);
+  vec3 c=base*(amb*occ+vec3(1.,.95,.88)*k*mix(.55,1.,occ)*1.05+vec3(.5,.58,.72)*f*.28*occ)+vec3(sp)*mix(.3,1.,occ);
+  if(tis==1||tis==6) c+=base*vec3(.9,.35,.28)*fres*.16*occ;                         // wet tissue sheen / scatter at grazing angles
+  else c+=vec3(.9,.92,1.)*fres*.06*occ;
+  if(look<=0.){ float d=max(dot(N,normalize(V+vec3(.3,.2,.6))),0.)*.75+.22; c=col.rgb*d; }
+  vec3 t=aces(c*.95); float lu=dot(t,vec3(.299,.587,.114)); t=clamp(mix(vec3(lu),t,1.18),0.,1.);   // tone map, then restore saturation
+  O=vec4(look>0.?t:c,1.);
+  if(ov>0.) O=vec4(O.rgb*1.1+vec3(.06),ov);   // X-ray pass: the structure shows through whatever covers it
+}`;
+function sh(t,s){const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(x);return x}
+const prog=gl.createProgram();gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS));gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog);
+const U={};for(const k of['VP','lo','sc','eye','mode','ov','look'])U[k]=gl.getUniformLocation(prog,k);
+
+/* ---------- small matrix helpers (column-major) ---------- */
+function persp(fy,a,n,f){const t=1/Math.tan(fy/2);return[t/a,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]}
+function look(e,c,u){const z=norm(sub(e,c)),x=norm(cross(u,z)),y=cross(z,x);return[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]}
+function mul(a,b){const o=new Array(16).fill(0);for(let i=0;i<4;i++)for(let j=0;j<4;j++)for(let k=0;k<4;k++)o[j*4+i]+=a[k*4+i]*b[j*4+k];return o}
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+
+/* ---------- data ---------- */
+let LOOK=0,P,G,NV,NI,colBuf,colors,VAO,partOfMuscle={},muscleParts={};
+async function load(){
+  const [pj,gj]=await Promise.all([fetch('parts.json').then(r=>r.json()),fetch('graph.json').then(r=>r.json())]);P=pj;G=gj;NV=P.nv;NI=P.ni;
+  // stream the gzip geometry with a progress bar
+  const r=await fetch('geom.bin'),tot=+r.headers.get('content-length')||3.5e6,rd=r.body.getReader(),ch=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('bar').firstChild.style.width=Math.min(98,100*got/tot)+'%'}
+  // geom.bin is gzip; most servers send it untouched, so decompress here (try plain first in case the server already did)
+  let buf=await new Blob(ch).arrayBuffer();
+  const u8=new Uint8Array(buf);
+  if(u8[0]===0x1f&&u8[1]===0x8b) buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const pos=new Uint16Array(buf,0,NV*3), nor=new Int8Array(buf,NV*6,NV*3), idx=new Uint32Array(buf.slice(NV*9));
+  // per-vertex part id (1-based, 0 = none) for picking
+  const ids=new Uint16Array(NV);
+  P.parts.forEach((p,k)=>{ids.fill(k+1,p.v[0],p.v[0]+p.v[1]);if(p.m){(muscleParts[p.m]=muscleParts[p.m]||[]).push(k)}});
+  colors=new Uint8Array(NV*4);
+  VAO=gl.createVertexArray();gl.bindVertexArray(VAO);
+  const vb=(data,loc,size,type,normd,int)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);gl.enableVertexAttribArray(loc);int?gl.vertexAttribIPointer(loc,size,type,0,0):gl.vertexAttribPointer(loc,size,type,normd,0,0);return b};
+  vb(pos,0,3,gl.UNSIGNED_SHORT,true);vb(nor,1,3,gl.BYTE,true);colBuf=vb(colors,2,4,gl.UNSIGNED_BYTE,true);colBuf._dyn=true;vb(ids,3,1,gl.UNSIGNED_SHORT,false,true);
+  // baked appearance (AO, fibre direction, tissue); optional so the app still works without it
+  try{const lr=await fetch('look.bin');if(lr.ok){let lb=await lr.arrayBuffer();const l8=new Uint8Array(lb);
+    if(l8[0]===0x1f&&l8[1]===0x8b)lb=await new Response(new Blob([lb]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    vb(new Uint8Array(lb,0,NV),4,1,gl.UNSIGNED_BYTE,true);vb(new Int8Array(lb,NV,NV*3),5,3,gl.BYTE,true);vb(new Uint8Array(lb,NV*4,NV),6,1,gl.UNSIGNED_BYTE,true);LOOK=1}}catch(e){LOOK=0}
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+  gl.bindVertexArray(null);
+  buildKids();{const c3=P.parts.find(p=>p.n==='Third cervical vertebra');SKULLZ=c3?c3.c[2]+28:1e9}
+  await loadNeuroJSON();await loadArteries();buildCards();
+  $('load').remove();
+  setView('explore');
+  frameRegion('upper limb');
+  loop();
+}
+
+/* ---------- colouring: each view decides a colour per part ---------- */
+const NERVE=[236,201,96,255],NDIM=[120,104,60,255],CTX=[84,66,60,255],BONE=[226,214,194,255],MUS=[176,74,62,255],DIM=[92,62,56,255],HID=[0,0,0,0],SEL=[232,147,90,255],BAD=[226,90,79,255],GOOD=[95,191,134,255];
+let apaint=()=>null,SKULLZ=1e9,paint=()=>null, npaint=()=>null, showBones=true, showCtx=true, showNerves=true, region='upper limb', ctxSel=-1;
+function partColor(k){
+  const p=P.parts[k];if(HLB.has(k))return BAD;
+  if(p.k==='artery')return showArt?(apaint(p.ar)||ARTC):HID;
+  if(view==='neuro'&&p.c[2]>SKULLZ&&(p.k==='bone'?!/vertebra/i.test(p.n):(p.k!=='muscle'||!lesion||!lesion.R.hit.has(k))))return HID;
+  if(p.k==='bone') return showBones?BONE:HID;
+  if(p.k==='nerve') return showNerves?(npaint(p.nv)||NERVE):HID;
+  if(p.k==='ctx') return (view!=='explore'||!showCtx)?HID:(k===ctxSel?[150,120,108,255]:CTX);   // context muscles only in Explore, so they never hide a quiz target
+  return paint(p.m,p)||MUS;
+}
+function recolor(){for(let k=0;k<P.parts.length;k++){const c=partColor(k),p=P.parts[k];for(let i=p.v[0];i<p.v[0]+p.v[1];i++)colors.set(c,i*4)}gl.bindBuffer(gl.ARRAY_BUFFER,colBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,colors);dirty=true}
+const lerp=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function heat(x){return x<.5?lerp(BAD,[231,195,90,255],x*2):lerp([231,195,90,255],GOOD,(x-.5)*2)}
+
+/* ---------- camera: orbit around a target, z is up ---------- */
+let cam={t:[0,-100,1100],yaw:0,pitch:.12,dist:1900},dirty=true,VP,eye;
+function matrices(){
+  const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const cp=Math.cos(cam.pitch);eye=[cam.t[0]+cam.dist*cp*Math.sin(cam.yaw),cam.t[1]-cam.dist*cp*Math.cos(cam.yaw),cam.t[2]+cam.dist*Math.sin(cam.pitch)];
+  const Pm=persp(.62,W/H,cam.dist*.02,cam.dist*6),pr=panel.getBoundingClientRect();
+  if(W>700){Pm[8]=(pr.width+24)/W}else{Pm[9]=-(pr.height+16)/H}   // x_ndc -= shift (side panel) or y_ndc += shift (bottom sheet)
+  VP=mul(Pm,look(eye,cam.t,[0,0,1]));
+}
+function draw(mode){
+  gl.viewport(0,0,cv.width,cv.height);mode===1?gl.clearColor(0,0,0,0):gl.clearColor(.062,.058,.06,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
+  gl.useProgram(prog);gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.lo,P.lo);gl.uniform1f(U.sc,P.sc);gl.uniform3fv(U.eye,eye);gl.uniform1i(U.mode,mode);gl.uniform1f(U.look,LOOK);
+  gl.uniform1f(U.ov,0);gl.bindVertexArray(VAO);gl.drawElements(gl.TRIANGLES,NI,gl.UNSIGNED_INT,0);
+  drawNeuro(mode);
+  // X-ray overlay: redraw the focused muscles over everything, semi-transparent (skipped in the picking pass)
+  if(mode===0&&xray.length){gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(U.ov,.72);
+    const mk=xray.filter(k=>!['nerve','artery'].includes(P.parts[k].k)),nk=xray.filter(k=>['nerve','artery'].includes(P.parts[k].k));
+    for(const k of mk){const p=P.parts[k];gl.drawElements(gl.TRIANGLES,p.i[1],gl.UNSIGNED_INT,p.i[0]*4)}
+    if(nk.length){gl.clear(gl.DEPTH_BUFFER_BIT);gl.uniform1f(U.ov,.95);for(const k of nk){const p=P.parts[k];gl.drawElements(gl.TRIANGLES,p.i[1],gl.UNSIGNED_INT,p.i[0]*4)}}   // nerves on top
+    gl.disable(gl.BLEND)}
+  if(mode===0)drawPath();
+}
+let xray=[];const setXray=(ms,ns=[],as=null)=>{xray=ms.flatMap(m=>muscleParts[m]||[]).concat(P.parts.map((p,k)=>(p.k==='nerve'&&ns.includes(p.nv))||(as&&p.k==='artery'&&as.has(p.ar))?k:-1).filter(k=>k>=0));dirty=true};
+let anim=null;
+function loop(){requestAnimationFrame(loop);if(anim){const t=Math.min(1,(performance.now()-anim.s)/550),e=t<.5?2*t*t:1-(-2*t+2)**2/2;cam.t=anim.a.t.map((v,i)=>v+(anim.b.t[i]-v)*e);cam.dist=anim.a.dist+(anim.b.dist-anim.a.dist)*e;if(t>=1)anim=null;dirty=true}if(!dirty)return;dirty=false;matrices();draw(0)}
+function flyTo(c,r){anim={s:performance.now(),a:{t:cam.t.slice(),dist:cam.dist},b:{t:c.slice(),dist:Math.max(320,r*4.6)}}}
+// turn the camera to face the muscle from outside the body (front, back or side), then fly in
+let BC=null;function bodyCentre(){if(BC)return BC;const b=P.parts.filter(p=>p.k==='bone');BC=[0,0].map(i=>b.reduce((a,p)=>a+p.c[i],0)/b.length);return BC}
+function focusMuscle(m){const ks=muscleParts[m];if(!ks)return;const k=ks.find(i=>P.parts[i].side==='right')??ks[0],p=P.parts[k],c=bodyCentre();
+  const dx=(p.c[0]-c[0])*.45,dy=p.c[1]-c[1];if(Math.hypot(dx,dy)>8){const y=Math.atan2(dx,-dy);anim0Yaw(y)}flyTo(p.c,p.r)}
+function anim0Yaw(y){const y0=cam.yaw;let d=((y-y0+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;const s=performance.now();(function st(){const t=Math.min(1,(performance.now()-s)/550);cam.yaw=y0+d*(t<.5?2*t*t:1-(-2*t+2)**2/2);dirty=true;if(t<1)requestAnimationFrame(st)})()}
+function frameRegion(rg){const ks=P.parts.map((p,k)=>k).filter(k=>P.parts[k].m&&(rg==='all'||G.muscles[P.parts[k].m].region===rg)&&P.parts[k].side!=='left');if(!ks.length)return;
+  const c=[0,0,0];ks.forEach(k=>P.parts[k].c.forEach((v,i)=>c[i]+=v/ks.length));let r=0;ks.forEach(k=>r=Math.max(r,Math.hypot(...sub(P.parts[k].c,c))+P.parts[k].r*.5));flyTo(c,r*.62)}
+
+/* ---------- picking: render part ids off-screen, read the pixel under the finger ---------- */
+let pf=null;
+function pick(x,y){
+  matrices();const W=cv.width,H=cv.height;
+  if(!pf||pf.w!==W||pf.h!==H){pf={w:W,h:H,f:gl.createFramebuffer(),t:gl.createTexture(),z:gl.createRenderbuffer()};gl.bindTexture(gl.TEXTURE_2D,pf.t);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,W,H);gl.bindRenderbuffer(gl.RENDERBUFFER,pf.z);gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,W,H);gl.bindFramebuffer(gl.FRAMEBUFFER,pf.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,pf.t,0);gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,pf.z)}
+  gl.bindFramebuffer(gl.FRAMEBUFFER,pf.f);draw(1);
+  const dpr=W/cv.clientWidth,px=Math.round(x*dpr),py=Math.round(H-y*dpr),R=6,u=new Uint8Array((2*R+1)**2*4);
+  gl.readPixels(px-R,py-R,2*R+1,2*R+1,gl.RGBA,gl.UNSIGNED_BYTE,u);gl.bindFramebuffer(gl.FRAMEBUFFER,null);dirty=true;
+  let best=-1,bd=1e9;for(let i=0;i<(2*R+1)**2;i++)if(u[i*4+2]===255){const d=Math.hypot(i%(2*R+1)-R,Math.floor(i/(2*R+1))-R);if(d<bd){bd=d;best=u[i*4]+u[i*4+1]*256-1}}
+  return best;
+}
+
+/* ---------- input: mouse + touch (rotate, pinch zoom, two-finger pan, tap) ---------- */
+const ptr=new Map();let downAt=null,moved=0,pinch0=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button});if(ptr.size===1){downAt={x:e.clientX,y:e.clientY,t:performance.now()};moved=0}else downAt=null;pinch0=null});
+cv.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;moved+=Math.abs(dx)+Math.abs(dy);
+  if(ptr.size===1&&p.b!==2&&!e.shiftKey){cam.yaw-=dx*.008;cam.pitch=Math.max(-1.45,Math.min(1.45,cam.pitch+dy*.006))}
+  else if(ptr.size===1){pan(dx,dy)}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2};if(pinch0){cam.dist=Math.max(120,Math.min(5000,cam.dist*pinch0.d/d));pan(m.x-pinch0.m.x,m.y-pinch0.m.y)}pinch0={d,m}}
+  anim=null;dirty=true});
+const up=e=>{ptr.delete(e.pointerId);if(downAt&&moved<8&&performance.now()-downAt.t<500){onTap(pick(e.clientX,e.clientY))}downAt=null;pinch0=null};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);downAt=null});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{e.preventDefault();cam.dist=Math.max(120,Math.min(5000,cam.dist*Math.exp(e.deltaY*.0012)));anim=null;dirty=true},{passive:false});
+function pan(dx,dy){const k=cam.dist*.0011,cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw);cam.t[0]-=dx*k*cy;cam.t[1]-=dx*k*sy;cam.t[2]+=dy*k}
+addEventListener('resize',()=>dirty=true);
+
+/* ---------- knowledge graph helpers ---------- */
+const M=()=>G.muscles;
+let KIDS={};const buildKids=()=>{KIDS={};for(const[c,p]of Object.entries(G.parent||{}))(KIDS[p]=KIDS[p]||[]).push(c)};
+const family=n=>[n,...(KIDS[n]||[]).flatMap(family)];                       // a nerve and all its branches
+const musclesOf=n=>[...new Set(family(n).flatMap(x=>G.nerves[x]||[]))];
+const ok=(m,f)=>{const s=M()[m].status?.[f];return s==='verified'||(s==='MATCH'&&S.ai!==false)};   // quiz-eligible fact
+const badge=(m,f)=>{const s=M()[m].status?.[f];return s==='verified'?'<span class="b v">2+ sources</span>':s==='MATCH'?'<span class="b g">AI · matches Gray\'s 1918</span>':'<span class="b r">AI · needs review</span>'};
+const nervesOf=m=>M()[m].nerve;
+const siblings=m=>[...new Set(nervesOf(m).flatMap(n=>G.nerves[n]||[]))].filter(x=>x!==m);
+function pickN(arr,n,ex=[]){const a=arr.filter(x=>!ex.includes(x));for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
+const shuffle=a=>pickN(a,a.length);
+
+/* ---------- views ---------- */
+let view='explore',sel=null,cutN=null,quiz=null;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+$('track').onchange=e=>{S.track=e.target.value;save();buildCards();if(view==='quiz')nextCard();else if(view==='progress')renderProgress()};
+function setView(v){view=v;if(v!=='neuro'&&pathVAO){gl.deleteVertexArray(pathVAO.vao);pathVAO=null}document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));sel=null;cutN=null;cutA=null;HLB=new Set();apaint=()=>null;if(v!=='cut')showArt=false;
+  ({explore:renderExplore,cut:renderCut,quiz:()=>{nextCard()},neuro:()=>{renderNeuro().then(aimNeuro)},slices:renderSlices,progress:renderProgress})[v]()}
+function onTap(k){
+  if(k>=P.parts.length&&NJ){const q=NJ.parts[k-P.parts.length];if(q)panel.insertAdjacentHTML('afterbegin',`<div class="fact" style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px"><b style="min-width:0">${esc(q.n)}</b></div>`);return}
+  const p=k>=0?P.parts[k]:null;
+  if(view==='slices'){if(p&&SV&&!SL.quiz){jumpToPart(k);renderSlices()}return}
+  if(p&&p.k==='ctx'&&view==='explore'){sel=null;ctxSel=k;renderExplore();ctxSel=k;recolor();
+    panel.insertAdjacentHTML('afterbegin',`<div class="fact" style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px"><b style="min-width:0">${esc(p.n)}</b><div class="note">Shown for context only; not in the deck yet.</div></div>`);return}
+  if(p&&p.k==='nerve'){if(view==='quiz')return;setView('cut');selectNerve(p.nv);return}
+  ctxSel=-1;if(!p||!p.m){if(view==='explore'){sel=null;renderExplore()}return}
+  if(view==='explore'){sel=p.m;renderExplore();focusMuscle(p.m)}
+  else if(view==='quiz'&&quiz&&quiz.type==='tap'&&!quiz.done)answerTap(p.m);
+  else if(view==='cut'){sel=p.m;renderCut()}
+}
+const regionBar=()=>`<div class="row" style="margin:8px 0">${['upper limb','lower limb','head, neck and trunk','all'].map(r=>`<span class="chip ${region===r?'on':''}" data-rg="${r}">${cap(r)}</span>`).join('')}<span class="chip ${showBones?'on':''}" id="bones">Bones</span><span class="chip ${showNerves?'on':''}" id="nerves">Nerves</span><span class="chip ${showArt?'on':''}" id="arts">Arteries</span>${view==='explore'?`<span class="chip ${showCtx?'on':''}" id="ctx">Other muscles</span>`:''}</div>`;
+function wireRegion(after){panel.querySelectorAll('[data-rg]').forEach(c=>c.onclick=()=>{region=c.dataset.rg;frameRegion(region);after()});const b=panel.querySelector('#bones');if(b)b.onclick=()=>{showBones=!showBones;after()};const nv=panel.querySelector('#nerves');if(nv)nv.onclick=()=>{showNerves=!showNerves;after()};const ar=panel.querySelector('#arts');if(ar)ar.onclick=()=>{showArt=!showArt;after()};const x=panel.querySelector('#ctx');if(x)x.onclick=()=>{showCtx=!showCtx;after()}}
+
+/* Explore: tap a muscle to see its verified facts and its graph neighbours */
+function renderExplore(){
+  setXray(sel?[sel]:[]);npaint=()=>null;paint=m=>m===sel?SEL:(sel&&siblings(sel).includes(m)?[200,120,88,255]:null);recolor();
+  let h=`<h2>Explore</h2><input type="search" id="q" placeholder="Search muscles or nerves">`+regionBar();
+  if(!sel){h+=`<p class="note">Tap any muscle on the body. Orange = selected, light orange = muscles on the same nerve.</p><div id="list"></div>`}
+  else{const m=M()[sel];
+    h+=`<h2 class="big">${esc(cap(sel))}</h2><div class="note">${esc(cap(m.region))}</div>`;
+    h+=`<h3>Facts</h3>`+(m.nerve.length?`<div class="fact"><b>Nerve</b>${m.nerve.map(n=>`<span class="chip" data-n="${esc(n)}">${esc(n)}</span>`).join('')}${badge(sel,'nerve')}${m.branch?`<div class="note">${esc(m.branch)}</div>`:''}</div>`:'');
+    for(const f of['action','origin','insertion'])if(m.facts[f])h+=`<div class="fact"><b>${cap(f)}</b>${esc(m.facts[f])}${badge(sel,f)}</div>`;
+    if(m.sculpted)h+=`<p class="note">This muscle is missing from the 3D source, so its shape was sculpted here from its attachment points on this body's bones. Position is anatomical; the shape is simplified.</p>`;
+    if(m.source==='ai')h+=`<p class="note">AI-written facts are checked automatically against Gray's Anatomy (1918). Only matches are used in quizzes, and all are queued for review by a person.</p>`;
+    const sib=siblings(sel);if(sib.length)h+=`<h3>Same nerve</h3>`+sib.map(s=>`<span class="chip" data-m="${esc(s)}">${esc(s)}</span>`).join('');
+    const un=Object.entries(m.unverified);if(un.length)h+=`<h3>Not yet verified</h3>`+un.map(([k,v])=>`<div class="fact"><b>${cap(k)}</b> ${esc(v)} <span class="note">(one source)</span></div>`).join('');
+    h+=`<div class="row" style="margin-top:12px"><button class="btn small" id="back">All muscles</button><button class="btn small" id="toslice">See in cross-section</button></div>`}
+  panel.innerHTML=h;wireRegion(renderExplore);
+  const q=$('q');q.oninput=()=>listMuscles(q.value);if(!sel)listMuscles('');
+  panel.querySelectorAll('[data-m]').forEach(c=>c.onclick=()=>{sel=c.dataset.m;renderExplore();focusMuscle(sel)});
+  panel.querySelectorAll('[data-n]').forEach(c=>c.onclick=()=>{setView('cut');selectNerve(c.dataset.n)});
+  const b=$('back');if(b)b.onclick=()=>{sel=null;renderExplore()};const ts=$('toslice');if(ts)ts.onclick=()=>{const ks=muscleParts[sel]||[];const k=ks.find(i=>P.parts[i].side==='right')??ks[0];if(SV)jumpToPart(k);else slicePend=k;setView('slices')};
+}
+function listMuscles(s){const L=panel.querySelector('#list');if(!L){sel=null;renderExplore();return}s=s.toLowerCase();
+  const ms=Object.keys(M()).filter(m=>(region==='all'||M()[m].region===region)&&(m.includes(s)||M()[m].nerve.some(n=>n.includes(s)))).sort();
+  L.innerHTML=ms.map(m=>`<span class="chip" data-m="${esc(m)}">${esc(m)}</span>`).join('')||'<p class="note">No match.</p>';
+  L.querySelectorAll('[data-m]').forEach(c=>c.onclick=()=>{sel=c.dataset.m;renderExplore();focusMuscle(sel)})}
+
+/* Cut a nerve: muscles supplied by that nerve turn red; list the movements that are lost */
+function renderCut(){
+  const modeBar=`<div class="row" style="margin:6px 0"><span class="chip ${cutMode==='nerve'?'on':''}" data-cm="nerve">Cut a nerve</span><span class="chip ${cutMode==='artery'?'on':''}" data-cm="artery">Block an artery</span></div>`;
+  if(cutMode==='artery')return renderBlock(modeBar);
+  const fam=cutN?family(cutN):[],hit=cutN?musclesOf(cutN):[],V=cutN?variantFx(cutN):{spare:new Set(),add:new Set(),notes:[]};
+  setXray([...hit,...V.add],fam);apaint=()=>null;
+  paint=m=>{if(!cutN)return null;if(hit.includes(m))return V.spare.has(m)?PARTC:BAD;return V.add.has(m)?PARTC:DIM};npaint=n=>cutN?(fam.includes(n)?[255,224,110,255]:NDIM):null;recolor();
+  let h=`<h2>Cut / block</h2>`+modeBar+`<p class="note">Pick a nerve. Red = stops working; orange = partly working because of a variant or a second nerve.</p>`+regionBar();
+  const ns=Object.keys(G.nerves).filter(n=>region==='all'||musclesOf(n).some(m=>M()[m].region===region)).sort();
+  h+=ns.map(n=>`<span class="chip ${n===cutN?'on':''}" data-n="${esc(n)}">${esc(n)}</span>`).join('');
+  if(cutN){const ms=hit,drawn=P.parts.some(p=>p.k==='nerve'&&fam.includes(p.nv));
+    h+=`<h3>${esc(cap(cutN))} cut: ${ms.length} muscle${ms.length>1?'s':''} affected</h3>`+(fam.length>1?`<p class="note">Includes its branches: ${esc(fam.slice(1).join(', '))}.</p>`:'')+
+      (drawn?`<p class="note">${P.parts.some(p=>p.k==='nerve'&&fam.includes(p.nv)&&!p.za)?'Yellow: the nerve (traced from Z-Anatomy where available, otherwise a schematic path from bone landmarks).':'Yellow: the nerve and its branches, traced meshes from Z-Anatomy.'}</p>`:'')+
+      ms.map(m=>`<div class="fact"><b style="color:${V.spare.has(m)?'#ec9650':'var(--bad)'};min-width:0">●</b> ${esc(cap(m))}${V.spare.has(m)?' <span class="note">partly spared by a variant</span>':''}${M()[m].facts.action?` <span class="note">— loses: ${esc(M()[m].facts.action)}</span>`:''}${M()[m].nerve.filter(x=>!fam.includes(x)).length?` <span class="note">(also supplied by ${esc(M()[m].nerve.filter(x=>!fam.includes(x)).join(', '))}, so partly spared)</span>`:''}</div>`).join('')+
+      [...V.add].map(m=>`<div class="fact"><b style="color:#ec9650;min-width:0">●</b> ${esc(cap(m))} <span class="note">partly weakened, only because of a variant</span></div>`).join('')+
+      V.notes.map(v=>`<p class="note"><b>${esc(v.name)}:</b> ${esc(v.note)}</p>`).join('')}
+  h+=`<h3>Anatomical variants</h3><p class="note">Normal people differ. Turn a variant on and the same cut gives a different picture.</p>`+variantChips(v=>!['pre','post'].includes(v.id));
+  panel.innerHTML=h;wireRegion(renderCut);panel.querySelectorAll('[data-n]').forEach(c=>c.onclick=()=>selectNerve(c.dataset.n));
+  panel.querySelectorAll('[data-cm]').forEach(c=>c.onclick=()=>{cutMode=c.dataset.cm;cutN=null;cutA=null;showArt=cutMode==='artery';renderCut()});
+  panel.querySelectorAll('[data-var]').forEach(c=>c.onclick=()=>{toggleVar(c.dataset.var);renderCut()});
+}
+function renderBlock(modeBar){
+  showArt=true;const B=cutA?blockArtery(cutA):{ds:new Set(),lost:[],part:[]};
+  setXray([...B.lost,...B.part],[],B.ds);npaint=()=>NDIM;apaint=a=>cutA?(B.ds.has(a)?ARTH:ARTD):null;
+  paint=m=>{if(!cutA)return null;return B.lost.includes(m)?BAD:B.part.includes(m)?PARTC:DIM};recolor();
+  let h=`<h2>Cut / block</h2>`+modeBar+`<p class="note">Block an artery: everything downstream loses flow. Red = all of its listed supply is downstream; orange = it has another source (collateral), so it is partly spared.</p>`+regionBar();
+  h+=arteryList().map(a=>`<span class="chip ${a===cutA?'on':''}" data-ar="${esc(a)}">${esc(a)}</span>`).join('');
+  if(cutA){h+=`<h3>${esc(cap(cutA))} blocked</h3>`;const ds=[...B.ds].filter(x=>x!==cutA);if(ds.length)h+=`<p class="note">Downstream: ${esc(ds.slice(0,14).join(', '))}${ds.length>14?'…':''}</p>`;
+    h+=B.lost.map(m=>`<div class="fact"><b style="color:var(--bad);min-width:0">●</b> ${esc(cap(m))} <span class="note">${esc(AJ.supply[m].join(', '))} · ${esc(AJ.src[m]||'')}</span></div>`).join('')+
+       B.part.map(m=>`<div class="fact"><b style="color:#ec9650;min-width:0">●</b> ${esc(cap(m))} <span class="note">also fed by ${esc(AJ.supply[m].filter(x=>!B.ds.has(x)).join(', '))}</span></div>`).join('')}
+  h+=`<p class="note">Arterial supply from Wikipedia muscle infoboxes and Wikidata (${Object.keys(AJ.supply).length} muscles); branching from Wikidata plus textbook trunk links. Real collaterals are richer than any list, so "lost" here means "at risk", not "dead". Artery meshes: Z-Anatomy (CC BY-SA 4.0).</p>`;
+  panel.innerHTML=h;wireRegion(renderCut);
+  panel.querySelectorAll('[data-cm]').forEach(c=>c.onclick=()=>{cutMode=c.dataset.cm;cutN=null;cutA=null;showArt=cutMode==='artery';renderCut()});
+  panel.querySelectorAll('[data-ar]').forEach(c=>c.onclick=()=>{cutA=c.dataset.ar;renderCut();const ks=P.parts.map((p,k)=>p.k==='artery'&&p.side!=='left'&&blockArtery(cutA).ds.has(p.ar)?k:-1).filter(k=>k>=0);
+    if(ks.length){const c3=[0,0,0];ks.forEach(k=>P.parts[k].c.forEach((v,i)=>c3[i]+=v/ks.length));let r=0;ks.forEach(k=>r=Math.max(r,Math.hypot(...sub(P.parts[k].c,c3))+P.parts[k].r*.5));flyTo(c3,r*.6)}});
+}
+function selectNerve(n){if(!G.nerves[n]&&!KIDS[n]){return}cutMode='nerve';showArt=false;cutN=n;renderCut();const ms=musclesOf(n),ks=ms.flatMap(m=>muscleParts[m]||[]).concat(P.parts.map((p,k)=>p.k==='nerve'&&family(n).includes(p.nv)?k:-1).filter(k=>k>=0)).filter(k=>P.parts[k].side!=='left');if(ks.length){const c=[0,0,0];ks.forEach(k=>P.parts[k].c.forEach((v,i)=>c[i]+=v/ks.length));let r=0;ks.forEach(k=>r=Math.max(r,Math.hypot(...sub(P.parts[k].c,c))+P.parts[k].r*.6));flyTo(c,r*.7)}}
+
+/* ---------- cards: generated from the verified graph, so every answer is computed, not written ----------
+   Tracks: Nursing/A&P = identify + nerve + action; Pre-med adds origin/insertion; PA adds nerve-injury cases. */
+let CARDS=[];
+function buildCards(){
+  const t=S.track,C=[];
+  for(const[m,r]of Object.entries(M())){
+    C.push({id:'tap:'+m,type:'tap',m,q:`Tap the ${m} on the body.`});
+    if(r.nerve.length&&ok(m,'nerve'))C.push({id:'nerve:'+m,type:'nerve',m});
+    if(r.facts.action&&ok(m,'action'))C.push({id:'action:'+m,type:'fact',f:'action',m});
+    if(t!=='nursing'){for(const f of['origin','insertion'])if(r.facts[f]&&ok(m,f))C.push({id:f+':'+m,type:'fact',f,m})}
+  }
+  if(t!=='nursing'&&NJ)for(const c of locConfigs())C.push({id:'loc:'+locKey(c),type:'loc',cfg:c});
+  if(t==='pa')for(const n of Object.keys(G.nerves)){const ms=musclesOf(n).filter(m=>ok(m,'nerve'));if(ms.length)C.push({id:'lesion:'+n,type:'lesion',n,m:ms[0]})}
+  CARDS=C;
+}
+const BOX=[0,1,3,7,16,35];        // Leitner intervals in days
+const today=()=>Math.floor(Date.now()/864e5);
+function dueCards(){const d=today(),inR=c=>c.type==='loc'?(region==='all'||region==='head, neck and trunk'):(region==='all'||M()[c.m].region===region);return CARDS.filter(c=>inR(c)&&(!S.cards[c.id]||S.cards[c.id].due<=d))}
+function nextCard(){
+  const due=dueCards();
+  // new cards and due cards mixed, weakest first
+  due.sort((a,b)=>((S.cards[a.id]?.box??-1)-(S.cards[b.id]?.box??-1))||Math.random()-.5);
+  const c=due[0];paint=()=>null;npaint=()=>null;setXray([]);recolor();
+  if(!c){panel.innerHTML=`<h2>Quiz</h2>${regionBar()}<p>All caught up for this region and track. Come back tomorrow, or switch region.</p>`;wireRegion(()=>nextCard());return}
+  quiz={...c,done:false};renderQuiz(due.length);
+}
+function renderQuiz(nDue){
+  if(quiz.type==='loc')return renderLoc(nDue);
+  const c=quiz,m=M()[c.m];let h=`<h2>Quiz</h2><div class="note">${nDue} card${nDue>1?'s':''} due · ${esc(trackName())}</div>`+regionBar();
+  if(c.type==='tap'){h+=`<p class="big">${esc(c.q)}</p><p class="note">Rotate and zoom as needed, then tap.</p><button class="btn small" id="skip">Show me</button>`;frameRegion(m.region)}
+  else{
+    let prompt,right,pool;
+    // distractors come from the same body region first, so the right answer is not obvious by region alone
+    const near=x=>x.region===m.region;
+    if(c.type==='nerve'){prompt=`Which nerve supplies the <b>${esc(c.m)}</b>?`;right=m.nerve[0];
+      const loc=[...new Set(Object.values(M()).filter(near).flatMap(x=>x.nerve))].filter(n=>!m.nerve.includes(n));
+      pool=loc.length>=3?loc:Object.keys(G.nerves).filter(n=>!m.nerve.includes(n))}
+    else if(c.type==='fact'){prompt=`What is the ${c.f} of the <b>${esc(c.m)}</b>?`;right=m.facts[c.f];
+      const loc=[...new Set(Object.values(M()).filter(near).map(x=>x.facts[c.f]).filter(x=>x&&x!==right))];
+      pool=loc.length>=3?loc:[...new Set(Object.values(M()).map(x=>x.facts[c.f]).filter(x=>x&&x!==right))]}
+    else{const hit=musclesOf(c.n),fam=family(c.n);prompt=`The <b>${esc(c.n)}</b> is cut. Which muscle is weakened?`;right=pickN(hit.filter(m=>ok(m,'nerve')),1)[0];pool=Object.keys(M()).filter(x=>!hit.includes(x)&&ok(x,'nerve')&&M()[x].region===M()[right].region&&!M()[x].nerve.some(n=>fam.includes(n)))}
+    const opts=shuffle([right,...pickN(pool,3)]);quiz.right=right;
+    h+=`<p class="big">${prompt}</p>`+opts.map(o=>`<button class="btn opt" data-o="${esc(o)}">${esc(cap(o))}</button>`).join('');
+    if(c.type==='lesion'){paint=x=>x===right?null:null}
+  }
+  h+=`<div id="fb"></div>`;panel.innerHTML=h;wireRegion(()=>nextCard());
+  panel.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>answerMC(b));
+  const sk=$('skip');if(sk)sk.onclick=()=>answerTap(null);
+  if(c.type!=='tap'){if(c.type!=='lesion'){paint=x=>x===c.m?SEL:null;setXray([c.m]);recolor()}focusMuscle(c.m)}   // anchor the question to the structure
+}
+const trackName=()=>({nursing:'Nursing / A&P',premed:'Pre-med',pa:'PA'})[S.track];
+function grade(ok){const r=S.cards[quiz.id]||{box:0,seen:0,right:0,wrong:0};r.seen++;ok?r.right++:r.wrong++;r.box=ok?Math.min(5,r.box+1):0;r.due=today()+(ok?BOX[r.box]:0);S.cards[quiz.id]=r;save();quiz.done=true}
+function nextBtn(){const fb=$('fb');fb.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px"><button class="btn" id="nx">Next card</button></div>`);$('nx').onclick=()=>nextCard()}
+function answerMC(b){if(quiz.done)return;const ok=b.dataset.o===quiz.right;grade(ok);
+  panel.querySelectorAll('[data-o]').forEach(x=>{if(x.dataset.o===quiz.right)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  paint=m=>m===quiz.m?(ok?GOOD:SEL):null;if(quiz.type==='lesion'){const hit=musclesOf(quiz.n),fam=family(quiz.n);paint=m=>hit.includes(m)?BAD:DIM;npaint=n=>fam.includes(n)?[255,224,110,255]:NDIM;setXray(hit,fam)}recolor();
+  let why='';if(!ok&&quiz.type==='nerve'){const w=b.dataset.o,ms=G.nerves[w]||[];why=`<p class="note">The ${esc(w)} supplies ${esc(ms.slice(0,3).join(', '))}${ms.length>3?'…':''} instead.</p>`}
+  if(quiz.type==='lesion')why=`<p class="note">All ${musclesOf(quiz.n).length} muscles supplied by the ${esc(quiz.n)} are shown in red.</p>`;
+  $('fb').innerHTML=(ok?`<p style="color:var(--good)">Correct.</p>`:`<p style="color:var(--bad)">Not quite.</p>`)+why;nextBtn()}
+function answerTap(m){if(quiz.done)return;const ok=m===quiz.m;grade(ok);
+  // error classification from the graph: a wrong tap on a muscle that shares the nerve is a different mistake from a random one
+  let why='';if(m&&!ok){const shared=nervesOf(m).filter(n=>nervesOf(quiz.m).includes(n));why=shared.length?`You tapped the ${esc(m)}, which shares the ${esc(shared[0])}: close, a neighbour in the graph.`:`You tapped the ${esc(m)}.`}
+  paint=x=>x===quiz.m?GOOD:(x===m?BAD:null);setXray([quiz.m]);recolor();focusMuscle(quiz.m);
+  $('fb').innerHTML=(ok?`<p style="color:var(--good)">Correct.</p>`:`<p style="color:var(--bad)">${m?'Not quite.':'Here it is.'}</p><p class="note">${why}</p>`);nextBtn()}
+
+/* Progress: the heatmap colours each muscle by how well you know it */
+function mastery(m){const cs=CARDS.filter(c=>c.m===m).map(c=>S.cards[c.id]).filter(Boolean);if(!cs.length)return null;return cs.reduce((a,r)=>a+r.box/5,0)/cs.length}
+function renderProgress(){
+  setXray([]);npaint=()=>null;paint=m=>{const x=mastery(m);return x===null?DIM:heat(x)};recolor();
+  const seen=Object.keys(M()).filter(m=>mastery(m)!==null),weak=seen.filter(m=>mastery(m)<.4).sort((a,b)=>mastery(a)-mastery(b));
+  const tot=Object.values(S.cards).reduce((a,r)=>a+r.seen,0),right=Object.values(S.cards).reduce((a,r)=>a+r.right,0);
+  let h=`<h2>Progress</h2><div class="legend">weak <i></i> strong · grey = not studied</div>`+regionBar()+
+    `<p>${seen.length} of ${Object.keys(M()).length} muscles studied · ${tot} answers · ${tot?Math.round(100*right/tot):0}% correct</p>`;
+  if(weak.length)h+=`<h3>Weakest</h3>`+weak.slice(0,12).map(m=>`<span class="chip" data-m="${esc(m)}">${esc(m)}</span>`).join('')+`<div class="row" style="margin-top:10px"><button class="btn" id="drill">Drill weakest</button></div>`;
+  h+=`<h3>Take it with you</h3><div class="row"><button class="btn small" id="anki">Export ${CARDS.length} cards to Anki</button><button class="btn small" id="snap">Save current 3D view as image</button></div><p class="note">The Anki file imports with File → Import (tab-separated, HTML, tags by track, region and card type).</p><h3>Card sources</h3><div class="row"><span class="chip ${S.ai!==false?'on':''}" id="aitog">Include AI-written cards that match Gray's 1918</span></div>
+    <h3>About</h3><p class="note">Every fact is labelled by how it was checked. <b>2+ sources</b>: Wikidata (CC0), Wikipedia and Gray's Anatomy 1918 agree. <b>AI · matches Gray's 1918</b>: written by AI and matched automatically against Gray's text; queued for review by a person. <b>AI · needs review</b>: no automatic match, never used in quizzes. Most nerves and the face, abdominal-wall and back muscles are Z-Anatomy meshes (Lluís Vinent Juanico, Gauthier Kervyn; CC BY-SA 4.0), fitted to this skeleton; a few small nerves are schematic paths and 13 small muscles are sculpted from bone landmarks. 3D anatomy: BodyParts3D, © The Database Center for Life Science, licensed under CC Attribution 4.0 International. Arteries: Z-Anatomy meshes; supply from Wikipedia infoboxes and Wikidata. Cross-sections: Segmented Inner Organs of the Visible Human Male (VOXEL-MAN), CC BY 4.0, from the NLM Visible Human Project. Variant frequencies cite published meta-analyses. For study only, not for clinical use. Your progress is stored only on this device.</p><button class="btn small" id="reset">Reset progress</button>`;
+  panel.innerHTML=h;wireRegion(renderProgress);
+  panel.querySelectorAll('[data-m]').forEach(c=>c.onclick=()=>{setView('explore');sel=c.dataset.m;renderExplore();focusMuscle(sel)});
+  const d=$('drill');if(d)d.onclick=()=>{for(const m of weak)for(const c of CARDS)if(c.m===m&&S.cards[c.id])S.cards[c.id].due=today();save();setView('quiz')};
+  // two-step reset (confirm() is blocked in some embedded viewers)
+  $('anki').onclick=ankiExport;$('snap').onclick=snapshotView;$('aitog').onclick=()=>{S.ai=S.ai===false;save();buildCards();renderProgress()};
+  const rs=$('reset');rs.onclick=()=>{if(rs.dataset.arm){S.cards={};save();renderProgress()}else{rs.dataset.arm=1;rs.textContent='Tap again to erase all progress'}};
+}
+
+/* ===================== NEURO MODE =====================
+   Brain from the 3D source + a sculpted spinal cord, loaded only when Neuro opens.
+   Lesion simulator: follows the corticospinal (and corticobulbar) pathway from motor cortex to muscle and
+   reports which muscles are weak on which side, as upper motor neuron (UMN) or lower motor neuron (LMN). */
+let NJ=null,NEU=null,NV2=null,lesion=null,pathVAO=null,showCortex=true;
+const UMNC=[170,110,230,255],LMNC=[226,90,79,255],PARTC=[236,150,80,255];
+const NCOL={cortex:[214,182,176,255],nucleus:[150,180,220,255],tract:[240,236,226,255],stem:[200,170,150,255],cbl:[196,150,140,255],csf:[110,170,230,255],cord:[236,226,200,255],wm:[0,0,0,0],dura:[0,0,0,0]};
+const LEVS=()=>NJ.L.levels,lidx=l=>LEVS().indexOf(l),contra=s=>s==='right'?'left':'right';
+const UPPER_FACE=new Set(['frontal belly of occipitofrontalis','occipital belly of occipitofrontalis','corrugator supercilii','orbicularis oculi','auricular muscles']);
+// segmental back muscles: the dorsal rami serve each level, so use the muscle's own region of the spine
+const segRange=m=>/capitis|suboccipital|obliquus capitis|rectus capitis posterior/.test(m)?['C1','C2','C3','C4']:/cervic/.test(m)?['C3','C4','C5','C6','C7','C8']:/thoraci|costarum|spinalis$/.test(m)?['T1','T2','T3','T4','T5','T6','T7','T8','T9','T10','T11','T12']:/lumb/.test(m)?['L1','L2','L3','L4','L5']:['T6','T7','T8','T9','T10','T11','T12','L1','L2','L3','L4','L5'];
+const mRoots=m=>[...new Set(M()[m].nerve.flatMap(n=>n==='dorsal rami of spinal nerves'?segRange(m):nerveRoots(n)))].sort((a,b)=>lidx(a)-lidx(b));
+const mCN=m=>M()[m].nerve.map(n=>NJ.L.cn[n]).filter(Boolean);
+const hasCN=(m,x)=>mCN(m).some(c=>c[0]===x);
+async function loadNeuroJSON(){if(!NJ){try{NJ=await fetch('neuro.json').then(r=>r.json())}catch(e){}}return NJ}
+async function loadNeuro(){
+  if(NEU)return NEU;await loadNeuroJSON();
+  const r=await fetch('neuro.bin');let buf=await r.arrayBuffer();const u8=new Uint8Array(buf);
+  if(u8[0]===0x1f&&u8[1]===0x8b)buf=await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const nv=NJ.nv,pos=new Uint16Array(buf,0,nv*3),nor=new Int8Array(buf,nv*6,nv*3),idx=new Uint32Array(buf.slice(nv*9));
+  const ids=new Uint16Array(nv),base=P.parts.length+1;NJ.parts.forEach((p,k)=>ids.fill(base+k,p.v[0],p.v[0]+p.v[1]));
+  const col=new Uint8Array(nv*4),vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  const vb=(d,l,s,t,n,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(l);i?gl.vertexAttribIPointer(l,s,t,0,0):gl.vertexAttribPointer(l,s,t,n,0,0);return b};
+  vb(pos,0,3,gl.UNSIGNED_SHORT,true);vb(nor,1,3,gl.BYTE,true);const cb=vb(col,2,4,gl.UNSIGNED_BYTE,true);vb(ids,3,1,gl.UNSIGNED_SHORT,false,true);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);gl.bindVertexArray(null);
+  NEU={vao,cb,col,ni:idx.length};neuroColor();return NEU}
+function neuroColor(hl=[]){if(!NEU)return;NJ.parts.forEach(p=>{let c=NCOL[p.k]||NCOL.nucleus;if(p.k==='cortex'&&!showCortex)c=[0,0,0,0];if(hl.some(h=>p.n.toLowerCase().includes(h)))c=LMNC.slice(0,3).concat(255);for(let i=p.v[0];i<p.v[0]+p.v[1];i++)NEU.col.set(c,i*4)});
+  gl.bindBuffer(gl.ARRAY_BUFFER,NEU.cb);gl.bufferSubData(gl.ARRAY_BUFFER,0,NEU.col);dirty=true}
+function drawNeuro(mode){if(view!=='neuro'||!NEU)return;gl.uniform1f(U.ov,0);gl.bindVertexArray(NEU.vao);gl.drawElements(gl.TRIANGLES,NEU.ni,gl.UNSIGNED_INT,0)}
+function drawPath(){if(view!=='neuro'||!pathVAO)return;gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  if(NEU){gl.uniform1f(U.ov,.5);gl.bindVertexArray(NEU.vao);for(const p of NJ.parts)if(p.k==='cord')gl.drawElements(gl.TRIANGLES,p.i[1],gl.UNSIGNED_INT,p.i[0]*4);gl.clear(gl.DEPTH_BUFFER_BIT)}   // cord through bone
+  gl.uniform1f(U.ov,.96);gl.bindVertexArray(pathVAO.vao);gl.drawElements(gl.TRIANGLES,pathVAO.n,gl.UNSIGNED_INT,0);gl.disable(gl.BLEND)}
+
+/* ---- pathway tubes built on the fly ---- */
+function crSpline(pts,step=3){const Q=[pts[0].map((v,i)=>2*v-pts[1][i]),...pts,pts[pts.length-1].map((v,i)=>2*v-pts[pts.length-2][i])],out=[];
+  for(let i=1;i<Q.length-2;i++){const[p0,p1,p2,p3]=[Q[i-1],Q[i],Q[i+1],Q[i+2]],n=Math.max(2,Math.ceil(Math.hypot(...sub(p2,p1))/step));
+    for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t;out.push([0,1,2].map(j=>.5*(2*p1[j]+(-p0[j]+p2[j])*t+(2*p0[j]-5*p1[j]+4*p2[j]-p3[j])*t2+(-p0[j]+3*p1[j]-3*p2[j]+p3[j])*t3)))}}
+  out.push(Q[Q.length-2]);return out}
+function buildPath(paths,markers){
+  const V=[],N=[],C=[],F=[];const push=(p,n,c)=>{V.push(p);N.push(n);C.push(c)};
+  for(const{pts,col,r}of paths){const s=crSpline(pts);if(s.length<2)continue;const o=V.length,sides=8;
+    let n0=norm(cross(sub(s[1],s[0]),[0,0,1]));if(!isFinite(n0[0])||Math.hypot(...n0)<.1)n0=[1,0,0];
+    for(let i=0;i<s.length;i++){const T=norm(sub(s[Math.min(i+1,s.length-1)],s[Math.max(i-1,0)]));let nn=sub(n0,T.map(v=>v*dot(n0,T)));nn=norm(nn);n0=nn;const b=cross(T,nn);
+      for(let k=0;k<sides;k++){const a=2*Math.PI*k/sides,d=[0,1,2].map(j=>Math.cos(a)*nn[j]+Math.sin(a)*b[j]);push(s[i].map((v,j)=>v+r*d[j]),d,col)}}
+    for(let i=0;i<s.length-1;i++)for(let k=0;k<sides;k++){const a=o+i*sides+k,b2=o+i*sides+(k+1)%sides;F.push(a,a+sides,b2,b2,a+sides,b2+sides)}}
+  for(const m of markers){const o=V.length,R=m.r||6;for(let i=0;i<=8;i++)for(let j=0;j<12;j++){const u=Math.PI*i/8,v=2*Math.PI*j/12,d=[Math.sin(u)*Math.cos(v),Math.sin(u)*Math.sin(v),Math.cos(u)];push(m.p.map((x,q)=>x+R*d[q]),d,m.col||LMNC)}
+    for(let i=0;i<8;i++)for(let j=0;j<12;j++){const a=o+i*12+j,b=o+i*12+(j+1)%12;F.push(a,a+12,b,b,a+12,b+12)}}
+  if(pathVAO){gl.deleteVertexArray(pathVAO.vao)}if(!V.length){pathVAO=null;dirty=true;return}
+  const pos=new Uint16Array(V.length*3),nor=new Int8Array(V.length*3),col=new Uint8Array(V.length*4);
+  V.forEach((p,i)=>{for(let j=0;j<3;j++){pos[i*3+j]=Math.max(0,Math.min(65535,Math.round((p[j]-P.lo[j])/P.sc*65535)));nor[i*3+j]=Math.round(N[i][j]*127)}col.set(C[i],i*4)});
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);const vb=(d,l,s,t,n,int)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);gl.enableVertexAttribArray(l);int?gl.vertexAttribIPointer(l,s,t,0,0):gl.vertexAttribPointer(l,s,t,n,0,0)};
+  vb(pos,0,3,gl.UNSIGNED_SHORT,true);vb(nor,1,3,gl.BYTE,true);vb(col,2,4,gl.UNSIGNED_BYTE,true);vb(new Uint16Array(V.length),3,1,gl.UNSIGNED_SHORT,false,true);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(F),gl.STATIC_DRAW);gl.bindVertexArray(null);
+  pathVAO={vao,n:F.length};dirty=true}
+
+/* ---- the lesion engine ---- */
+const BRAIN=['cortex','capsule','midbrain','pons','medulla'];
+function lesionLabel(c){const S_=cap(c.side||'');return({cortex:`${S_} motor cortex (${c.area} area)`,capsule:`${S_} internal capsule`,midbrain:`${S_} midbrain (cerebral peduncle)`,pons:`${S_} pons (base)`,
+  medulla:`${S_} medulla (medial)`,hemi:`${S_} half of the spinal cord at ${c.level}`,complete:`Complete spinal cord lesion at ${c.level}`,root:`${S_} ${c.level} nerve root`,disc:`${c.dtype==='central'?'Central':S_+' '+c.dtype} ${c.level} disc herniation`})[c.type]}
+function muscleStatus(c,m,bs){        // bs = body side of the part ('' = midline structure, treated as either side)
+  const r=M()[m],roots=mRoots(m),side=c.side,cs=contra(side||'right'),on=x=>bs===''||bs===x;
+  if(BRAIN.includes(c.type)){
+    // corticospinal: contralateral UMN below the lesion (cortex: only the body part of that area)
+    if(on(cs)&&roots.length&&!mCN(m).length){if(c.type!=='cortex'||(c.area==='arm'&&r.region==='upper limb')||(c.area==='leg'&&r.region==='lower limb'))return'umn'}
+    // corticobulbar: contralateral lower face and tongue, above the nuclei
+    const above=(c.type==='cortex'&&c.area==='face')||c.type==='capsule'||c.type==='midbrain';
+    if(on(cs)&&above&&hasCN(m,'VII')&&!UPPER_FACE.has(m))return'umn';
+    if(on(cs)&&(above||c.type==='pons')&&hasCN(m,'XII'))return'umn';
+    // cranial nerve nuclei or fascicles at the level of the lesion: ipsilateral LMN
+    if(on(side)&&c.type==='midbrain'&&hasCN(m,'III'))return'lmn';
+    if(on(side)&&c.type==='pons'&&(hasCN(m,'VI')||hasCN(m,'VII')))return'lmn';
+    if(on(side)&&c.type==='medulla'&&hasCN(m,'XII'))return'lmn';
+    return null}
+  if(c.type==='root'){if(!on(side)||!roots.includes(c.level))return null;return roots.length===1?'lmn':'part'}
+  if(c.type==='hemi'||c.type==='complete'){if(c.type==='hemi'&&!on(side))return null;if(!roots.length)return null;
+    if(roots.includes(c.level))return roots.length===1?'lmn':'part';if(lidx(roots[0])>lidx(c.level))return'umn';return null}
+  return null}
+function simulate(c){
+  const hit=new Map();let n={umn:0,lmn:0,part:0};
+  P.parts.forEach((p,k)=>{if(p.k!=='muscle'||!p.m)return;const st=muscleStatus(c,p.m,p.side);if(st){hit.set(k,st);n[st]++}});
+  return{hit,n,findings:describe(c,hit)}}
+function describe(c,hit){
+  const by={};for(const[k,st]of hit){const p=P.parts[k],m=M()[p.m],sd=p.side;if(!sd)continue;const reg=hasCN(p.m,'VII')?(UPPER_FACE.has(p.m)?'upper face':'lower face'):hasCN(p.m,'XII')?'tongue':hasCN(p.m,'III')?'eye (III)':hasCN(p.m,'VI')?'eye (VI)':m.region==='upper limb'?'arm':m.region==='lower limb'?'leg':'trunk';
+    const key=st==='umn'?'umn':'lmn';((by[key]=by[key]||{})[sd]=by[key][sd]||new Set()).add(reg)}
+  const out=[];const fmt=(sd,set)=>{const r=[...set];const parts=[];if(r.includes('arm'))parts.push(`${sd} arm`);if(r.includes('leg'))parts.push(`${sd} leg`);if(r.includes('trunk')&&!r.includes('arm')&&!r.includes('leg'))parts.push(`${sd} trunk muscles`);
+    if(r.includes('lower face')&&!r.includes('upper face'))parts.push(`${sd} lower face (forehead spared)`);if(r.includes('lower face')&&r.includes('upper face'))parts.push(`whole ${sd} face, including the forehead`);
+    if(r.includes('tongue'))parts.push(`tongue (${sd} half)`);if(r.includes('eye (III)'))parts.push(`${sd} eye down and out with ptosis (oculomotor)`);if(r.includes('eye (VI)'))parts.push(`${sd} eye cannot look outward (abducens)`);return parts};
+  if(by.umn)for(const[sd,set]of Object.entries(by.umn)){const p=fmt(sd,set);if(p.length)out.push({kind:'umn',text:'UMN weakness of the '+p.join(', ')})}
+  if(by.lmn)for(const[sd,set]of Object.entries(by.lmn)){const p=fmt(sd,set);if(p.length)out.push({kind:'lmn',text:'LMN weakness of the '+p.join(', ')})}
+  if(c.type==='root'||((c.type==='hemi'||c.type==='complete')&&[...hit.values()].some(s=>s!=='umn'))){const ms=[...hit].filter(([k,s])=>s!=='umn').map(([k])=>P.parts[k].m).sort((a,b)=>mRoots(a).length-mRoots(b).length);   /* most specific to this level first */const top=[...new Set(ms)].slice(0,5);if(top.length)out.push({kind:'lmn',text:`At ${c.level}: ${top.join(', ')}${ms.length>5?'…':''}`})}
+  if(c.type==='hemi')out.push({kind:'sens',text:`Brown-Séquard pattern: below the lesion, loss of vibration and position sense on the ${c.side} and of pain and temperature on the ${contra(c.side)}`});
+  if(c.type==='complete')out.push({kind:'sens',text:`All sensation lost below ${c.level} on both sides; bladder and bowel affected`});
+  if(c.type==='pons')out.push({kind:'sens',text:'Crossed signs: cranial nerve palsy on the side of the lesion, body weakness on the opposite side'});
+  if(c.type==='medulla')out.push({kind:'sens',text:'Tongue deviates toward the lesion; body weakness on the opposite side (face spared)'});
+  return out}
+function lesionPath(c){
+  const L=NJ.L,s=c.side||'right',cs=contra(s),pts=[],mk=[];const T=(lv,sd)=>L.tract[`${lv}_${sd}`],R=(lv,sd)=>L.root[`${lv}_${sd}`],H=(lv,sd)=>L.seg[`${lv}_${sd}`];
+  const brain=(hemi,area,toLv,body)=>[L[`${area}_${hemi}`],L[`capsule_${hemi}`],L[`midbrain_${hemi}`],L[`pons_${hemi}`],L[`medulla_${hemi}`],L.decussation,T('C1',body),T(toLv,body),H(toLv,body),R(toLv,body)];
+  if(BRAIN.includes(c.type)){const area=c.type==='cortex'?c.area:'arm',lv=area==='leg'?'L4':'C6';
+    if(area==='face'){pts.push({pts:[L[`face_${s}`],L[`capsule_${s}`],L[`midbrain_${s}`],L[`pons_${s}`],L[`pons_${cs}`]],col:UMNC,r:1.6})}
+    else pts.push({pts:brain(s,area,lv,cs),col:UMNC,r:1.6});
+    mk.push({p:c.type==='cortex'?L[`${c.area}_${s}`]:L[`${c.type}_${s}`],r:5})}
+  else if(c.type==='root'){pts.push({pts:[H(c.level,s),R(c.level,s)],col:LMNC,r:2});mk.push({p:R(c.level,s).map((v,i)=>v*.6+H(c.level,s)[i]*.4),r:4})}
+  else{const sides=c.type==='complete'?['left','right']:[s];for(const sd of sides){pts.push({pts:brain(contra(sd),'leg','L4',sd),col:UMNC,r:1.5})}mk.push({p:T(c.level,s).map((v,i)=>i===0?(c.type==='complete'?v-(v-NJ.L.cord_mid[0]):v):v),r:c.type==='complete'?8:5})}
+  return{pts,mk}}
+
+/* ---- the Neuro panel ---- */
+let NC={type:'capsule',side:'left',area:'arm',level:'T10',disc:'L4/L5',dtype:'posterolateral'};
+async function renderNeuro(){
+  panel.innerHTML='<h2>Neuro</h2><p class="note">Loading the brain and spinal cord…</p>';
+  try{await loadNeuro()}catch(e){panel.innerHTML='<h2>Neuro</h2><p>The brain could not be loaded.</p>';return}
+  const types=[['cortex','Motor cortex'],['capsule','Internal capsule'],['midbrain','Midbrain'],['pons','Pons'],['medulla','Medulla'],['hemi','Half cord'],['complete','Complete cord'],['root','Nerve root'],['disc','Herniated disc']];
+  const needLv=['hemi','complete','root'].includes(NC.type),lvls=NC.type==='root'?LEVS().filter(l=>Object.values(NJ.L.roots).some(r=>r.includes(l))):LEVS().filter(l=>!/^S/.test(l));
+  if(needLv&&!lvls.includes(NC.level))NC.level=NC.type==='root'?'C5':'T10';
+  let h=`<h2>Neuro</h2><p class="note">Place a lesion and follow the motor pathway from cortex to muscle. Purple = upper motor neuron weakness (spastic, brisk reflexes); red = lower motor neuron (flaccid, wasting); orange = partly weak.</p>
+   <h3>Lesion site</h3>`+types.map(([k,l])=>`<span class="chip ${NC.type===k?'on':''}" data-lt="${k}">${l}</span>`).join('')+
+   (NC.type!=='complete'?`<h3>Side</h3>`+['left','right'].map(s=>`<span class="chip ${NC.side===s?'on':''}" data-ls="${s}">${cap(s)}</span>`).join(''):'')+
+   (NC.type==='cortex'?`<h3>Area of motor cortex</h3>`+['leg','arm','face'].map(a=>`<span class="chip ${NC.area===a?'on':''}" data-la="${a}">${cap(a)}</span>`).join(''):'')+
+   (needLv?`<h3>Level</h3><select id="lv">${lvls.map(l=>`<option ${l===NC.level?'selected':''}>${l}</option>`).join('')}</select>`:'')+
+   (NC.type==='disc'?`<h3>Disc</h3><select id="dl">${DISCS.map(d=>`<option ${d===NC.disc?'selected':''}>${d}</option>`).join('')}</select><h3>Herniation</h3>`+DTYPES.filter(([k])=>!(k==='foraminal'&&NC.disc[0]==='C')).map(([k,l])=>`<span class="chip ${NC.dtype===k?'on':''}" data-dt="${k}">${l}</span>`).join('')+
+     `<div class="row" style="margin-top:8px"><span class="chip ${discNormal?'on':''}" id="dnorm">Compare: show normal</span></div>`:'')+
+   ((NC.type==='root'&&/^C|^T1$/.test(NC.level))||(NC.type==='disc'&&NC.disc[0]==='C')?`<h3>Plexus variants</h3>`+variantChips(v=>['pre','post'].includes(v.id)):'')+
+   `<div class="row" style="margin-top:10px"><span class="chip ${showCortex?'on':''}" id="ctxg">Cortex</span><span class="chip ${showBones?'on':''}" id="bones">Bones</span></div>`;
+  if(NC.type==='disc'&&NC.disc[0]==='C'&&NC.dtype==='foraminal')NC.dtype='posterolateral';
+  const c=NC.type==='disc'?{type:'disc',level:NC.disc,dtype:NC.dtype,side:NC.dtype==='central'?undefined:NC.side}:{...NC};if(c.type==='complete')delete c.side;
+  const R=c.type==='disc'?(discNormal?{hit:new Map(),n:{umn:0,lmn:0,part:0},findings:[{kind:'sens',text:'Normal disc: nothing compressed. Toggle back to see the herniation.'}],cfgs:[]}:simulateDisc(c)):simulate(c);lesion={c,R};
+  HLB=new Set();if(c.type==='disc'&&!discNormal){const dk=discPart(c.level);if(dk>=0)HLB.add(dk)}
+  h+=`<h3>${esc(lesionLabel(c))}</h3>`+R.findings.map(f=>`<div class="fact"><b style="min-width:0;color:${f.kind==='umn'?'#c79cf0':f.kind==='lmn'?'var(--bad)':'var(--dim)'}">●</b> ${esc(f.text)}</div>`).join('')+
+     `<p class="note">${R.n.umn} UMN, ${R.n.lmn} LMN, ${R.n.part} partly weak muscle parts. Root levels are textbook ranges for each nerve; real people vary. The spinal cord is sculpted here (the 3D source has none); the brain is from BodyParts3D.</p>`;
+  panel.innerHTML=h;
+  panel.querySelectorAll('[data-lt]').forEach(b=>b.onclick=()=>{const t=b.dataset.lt;if(t!==NC.type){if(t==='root')NC.level='C5';else if(t==='hemi'||t==='complete')NC.level='T10'}NC.type=t;renderNeuro();aimNeuro()});
+  panel.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{NC.side=b.dataset.ls;renderNeuro()});
+  panel.querySelectorAll('[data-la]').forEach(b=>b.onclick=()=>{NC.area=b.dataset.la;renderNeuro()});
+  const lv=$('lv');if(lv)lv.onchange=()=>{NC.level=lv.value;renderNeuro();aimNeuro()};
+  const dl=$('dl');if(dl)dl.onchange=()=>{NC.disc=dl.value;renderNeuro();aimNeuro()};
+  panel.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{NC.dtype=b.dataset.dt;renderNeuro()});
+  const dn=$('dnorm');if(dn)dn.onclick=()=>{discNormal=!discNormal;renderNeuro()};
+  panel.querySelectorAll('[data-var]').forEach(b=>b.onclick=()=>{toggleVar(b.dataset.var);renderNeuro()});
+  $('ctxg').onclick=()=>{showCortex=!showCortex;renderNeuro()};$('bones').onclick=()=>{showBones=!showBones;renderNeuro()};
+  paint=(m,p)=>{const k=P.parts.indexOf(p),st=R.hit.get(k);return st==='umn'?UMNC:st==='lmn'?LMNC:st==='part'?PARTC:DIM};npaint=()=>NDIM;setXray([]);recolor();
+  const hl={cortex:'precentral gyrus',capsule:'internal capsule',midbrain:'peduncle of midbrain',pons:'pons',medulla:'medulla'}[c.type];
+  neuroColor(hl?[(c.type==='cortex'||c.type==='capsule'?c.side+' ':'')+hl]:[]);
+  const lp=c.type==='disc'?R.cfgs.map(lesionPath).reduce((a,b)=>({pts:a.pts.concat(b.pts),mk:a.mk.concat(b.mk)}),{pts:[],mk:[]}):lesionPath(c);buildPath(lp.pts,lp.mk);
+}
+function aimNeuro(){if(!NJ)return;const L=NJ.L;const lvA=NC.type==='disc'?discRoots(NC.disc,NC.dtype)[0]:NC.level;const t=['hemi','complete','root','disc'].includes(NC.type)?(L.tract[`${lvA}_${NC.side||'left'}`]||L.decussation):L.pons_left;
+  const r=['hemi','complete','root','disc'].includes(NC.type)?420:520;anim={s:performance.now(),a:{t:cam.t.slice(),dist:cam.dist},b:{t:t.slice(),dist:r}};anim0Yaw(['hemi','complete','root','disc'].includes(NC.type)?Math.PI*.75:Math.PI*.35)}
+
+/* ---- localization quiz cards ---- */
+function locConfigs(){const C=[];for(const s of['left','right']){for(const t of['capsule','midbrain','pons','medulla'])C.push({type:t,side:s});for(const a of['leg','arm','face'])C.push({type:'cortex',side:s,area:a});
+  for(const l of['C5','C7','C8','L4','L5','S1'])C.push({type:'root',side:s,level:l});for(const l of['C6','T10'])C.push({type:'hemi',side:s,level:l})}for(const l of['C5','T6','L1'])C.push({type:'complete',level:l});return C}
+const locKey=c=>[c.type,c.side||'',c.area||'',c.level||''].join('-');
+
+function renderLoc(nDue){
+  const grp=x=>BRAIN.includes(x.type)?'brain':x.type==='root'?'root':'cord';
+  const c=quiz.cfg,R=simulate(c),right=lesionLabel(c),pool=[...new Set(locConfigs().filter(x=>grp(x)===grp(c)||Math.random()<.15).filter(x=>locKey(x)!==locKey(c)&&describe(x,simulate(x).hit).map(f=>f.text).join()!==R.findings.map(f=>f.text).join()).map(lesionLabel))];
+  const opts=shuffle([right,...pickN(pool.filter(x=>x.split(' ').slice(-2).join(' ')!==right.split(' ').slice(-2).join(' ')||Math.random()<.5),3)]);quiz.right=right;
+  const fs=R.findings.filter(f=>f.kind!=='sens'||c.type==='hemi'||c.type==='complete');
+  panel.innerHTML=`<h2>Quiz</h2><div class="note">${nDue} card${nDue>1?'s':''} due · ${esc(trackName())}</div>${regionBar()}<p class="big">A patient has:</p>${fs.map(f=>`<div class="fact">• ${esc(f.text.replace(/^(UMN|LMN) weakness of the /,(m,a)=>a==='UMN'?'Spastic weakness of the ':'Flaccid weakness of the '))}</div>`).join('')}<p class="big">Where is the lesion?</p>`+
+    opts.map(o=>`<button class="btn opt" data-o="${esc(o)}">${esc(o)}</button>`).join('')+`<div id="fb"></div>`;
+  frameRegion(BRAIN.includes(c.type)||c.level?.startsWith('C')?'upper limb':'lower limb');paint=()=>null;recolor();
+  wireRegion(()=>nextCard());panel.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(quiz.done)return;const ok=b.dataset.o===right;grade(ok);
+    panel.querySelectorAll('[data-o]').forEach(x=>{if(x.dataset.o===right)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+    paint=(m,p)=>{const st=R.hit.get(P.parts.indexOf(p));return st==='umn'?UMNC:st==='lmn'?LMNC:st==='part'?PARTC:DIM};recolor();
+    $('fb').innerHTML=(ok?'<p style="color:var(--good)">Correct.</p>':'<p style="color:var(--bad)">Not quite.</p>')+`<p class="note">Open Neuro to see this lesion's pathway.</p>`;nextBtn()})}
+/* offline support */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ===================== ADDED FEATURES =====================
+   1. Block an artery   2. Anatomical variants   3. Herniated disc   4. Anki export
+   Everything is computed from the same graph the quiz uses, so a variant or a blocked artery
+   changes the 3D colouring and the explanation together. */
+
+/* ---------- 1. arteries: supply graph (Wikipedia infobox + Wikidata), tree (Wikidata P3261) ---------- */
+let AJ=null,cutMode='nerve',cutA=null,showArt=false;
+const ARTC=[188,52,58,255],ARTD=[96,52,52,255],ARTH=[255,92,92,255];
+async function loadArteries(){if(!AJ){try{AJ=await fetch('arteries.json').then(r=>r.json())}catch(e){AJ={supply:{},parent:{},src:{}}}}return AJ}
+const AKIDS=()=>{const k={};for(const[a,p]of Object.entries(AJ.parent))(k[p]=k[p]||[]).push(a);return k};
+function downstream(a){const K=AKIDS(),out=new Set(),st=[a];while(st.length){const x=st.pop();if(out.has(x))continue;out.add(x);(K[x]||[]).forEach(y=>st.push(y))}return out}
+function blockArtery(a){const ds=downstream(a),lost=[],part=[];
+  for(const[m,arts]of Object.entries(AJ.supply)){if(!M()[m])continue;const n=arts.filter(x=>ds.has(x)).length;if(!n)continue;(n===arts.length?lost:part).push(m)}
+  return{ds,lost:lost.sort(),part:part.sort()}}
+const arteryList=()=>{const used=new Set();for(const s of Object.values(AJ.supply))for(const a of s){let x=a;while(x&&!used.has(x)){used.add(x);x=AJ.parent[x]}}
+  return[...used].filter(a=>{const b=blockArtery(a);return b.lost.length+b.part.length>0&&(region==='all'||[...b.lost,...b.part].some(m=>M()[m].region===region))}).sort()};
+
+/* ---------- 2. variants: each one has a sourced frequency and a concrete effect on a lesion ---------- */
+const HAND_ULNAR=['set of dorsal interossei of hand','oblique head of adductor pollicis','transverse head of adductor pollicis','abductor digiti minimi of hand','flexor digiti minimi brevis of hand','opponens digiti minimi of hand','set of palmar interossei of hand','flexor pollicis brevis'];
+const THENAR=['abductor pollicis brevis','opponens pollicis','superficial head of flexor pollicis brevis'];
+const VARS=[
+ {id:'mga',name:'Martin-Gruber anastomosis',what:'Median-nerve fibres cross to the ulnar nerve in the forearm and supply ulnar hand muscles.',freq:'≈19.5% of arms',src:'Meta-analysis of 10,562 limbs, Muscle & Nerve 2016',
+  fx:{'ulnar nerve':{spare:HAND_ULNAR},'median nerve':{add:HAND_ULNAR},'anterior interosseous nerve':{add:HAND_ULNAR}},
+  note:'A high ulnar injury may leave the first dorsal interosseous and adductor pollicis partly working; a median injury above the forearm can weaken them.'},
+ {id:'rca',name:'Riche-Cannieu anastomosis',what:'Ulnar-nerve fibres reach the thenar muscles in the palm.',freq:'≈55.5% pooled; some dissection series find it in every hand',src:'Muscle & Nerve 2016 meta-analysis; Rev Bras Ortop 2019 (80 hands)',
+  fx:{'median nerve':{spare:THENAR},'ulnar nerve':{add:THENAR}},note:'Explains a "complete" median nerve cut that still leaves some thumb opposition.'},
+ {id:'adpn',name:'Accessory deep fibular nerve',what:'A branch of the superficial fibular nerve supplies part of extensor digitorum brevis.',freq:'≈18.8% pooled',src:'Cadaveric study and meta-analysis, Clin Neurol Neurosurg 2016',
+  fx:{'deep fibular nerve':{spare:['extensor digitorum brevis']},'superficial fibular nerve':{add:['extensor digitorum brevis']}},note:'A deep fibular nerve lesion can spare extensor digitorum brevis.'},
+ {id:'sciB',name:'Sciatic split around piriformis (type B)',what:'The common fibular division passes through piriformis; the tibial division passes below.',freq:'≈9.8% of limbs (typical pattern 85.2%)',src:'Meta-analysis of 7,068 limbs, J Orthop Res 2016',
+  fx:{},note:'Piriformis compression can then affect only the common fibular division: foot drop without tibial signs.'},
+ {id:'pre',name:'Prefixed brachial plexus (C4–C8)',what:'The plexus takes C4 and gives up T1, so every arm nerve root shifts up one level.',freq:'≈17.5–48% across studies',src:'Literature range cited in a 2025 Thieme review',fx:{},note:'Changes which root lesion causes which weakness (see Neuro → Nerve root).',excl:'post'},
+ {id:'post',name:'Postfixed brachial plexus (C6–T2)',what:'The plexus shifts down one level.',freq:'≈2–7.5%',src:'Literature range cited in a 2025 Thieme review',fx:{},note:'Changes which root lesion causes which weakness (see Neuro → Nerve root).',excl:'pre'}];
+const VON=id=>!!(S.vars&&S.vars[id]);
+function toggleVar(id){S.vars=S.vars||{};const v=VARS.find(x=>x.id===id);S.vars[id]=!S.vars[id];if(S.vars[id]&&v.excl)S.vars[v.excl]=false;save()}
+function variantFx(n){const fam=family(n),spare=new Set(),add=new Set(),notes=[];
+  for(const v of VARS){if(!VON(v.id))continue;let used=false;
+    for(const x of fam){const f=v.fx[x];if(!f)continue;(f.spare||[]).forEach(m=>{if(M()[m])spare.add(m)});(f.add||[]).forEach(m=>{if(M()[m])add.add(m)});used=true}
+    if(v.id==='sciB'&&fam.some(x=>/sciatic|common fibular/.test(x)))used=true;if(used)notes.push(v)}
+  return{spare,add,notes}}
+const BP_NERVES=new Set(['axillary nerve','musculocutaneous nerve','radial nerve','median nerve','ulnar nerve','anterior interosseous nerve','suprascapular nerve','subscapular nerve','thoracodorsal nerve','long thoracic nerve','dorsal scapular nerve','lateral pectoral nerve','medial pectoral nerve','nerve to subclavius']);
+function nerveRoots(n){const r=NJ.L.roots[n]||[];if(!BP_NERVES.has(n))return r;const sh=VON('pre')?-1:VON('post')?1:0;if(!sh)return r;
+  return r.map(l=>LEVS()[Math.max(0,Math.min(LEVS().length-1,lidx(l)+sh))])}
+const variantChips=filter=>VARS.filter(filter).map(v=>`<div class="fact" style="display:block"><span class="chip ${VON(v.id)?'on':''}" data-var="${v.id}">${esc(v.name)}</span> <span class="note">${esc(v.freq)}</span><div class="note">${esc(v.what)} <i>${esc(v.src)}</i></div></div>`).join('');
+
+/* ---------- 3. herniated disc: maps onto the root / cord engine ---------- */
+const DISCS=['C4/C5','C5/C6','C6/C7','C7/T1','L3/L4','L4/L5','L5/S1'];
+const ROOTSIGN={C5:['biceps reflex reduced','numb over the lateral shoulder'],C6:['brachioradialis (and biceps) reflex reduced','numb lateral forearm, thumb and index finger'],
+  C7:['triceps reflex reduced','numb middle finger'],C8:['no routine reflex','numb little finger and medial forearm'],L3:['patellar reflex may be reduced','numb anterior thigh to the knee'],
+  L4:['patellar (knee) reflex reduced','numb medial leg to the medial ankle'],L5:['no reliable routine reflex','numb dorsum of the foot and big toe'],S1:['Achilles (ankle) reflex reduced','numb lateral foot and sole']};
+const DTYPES=[['posterolateral','Posterolateral (most common)'],['foraminal','Foraminal / far lateral'],['central','Central']];
+function discRoots(d,t){const[a,b]=d.split('/');const cerv=a[0]==='C';
+  // cervical roots exit ABOVE their vertebra, so the disc below C5 meets C6; lumbar roots exit BELOW,
+  // so a posterolateral L4/L5 disc meets the traversing L5 root and a far-lateral one the exiting L4 root.
+  if(cerv)return[b==='T1'?'C8':'C'+b.slice(1)];return[t==='foraminal'?a:b]}
+function discConfigs(c){const r=discRoots(c.level,c.dtype);const cerv=c.level[0]==='C';
+  if(c.dtype==='central'){if(cerv)return[{type:'complete',level:r[0]}];
+    const out=[];const i=lidx(r[0]);for(const s of['left','right'])for(let j=i;j<=lidx('S4');j++)out.push({type:'root',side:s,level:LEVS()[j]});return out}
+  return[{type:'root',side:c.side,level:r[0]}]}
+function simulateDisc(c){const cfgs=discConfigs(c),hit=new Map(),n={umn:0,lmn:0,part:0},rank={part:1,umn:2,lmn:3};
+  for(const x of cfgs){const R=simulate(x);for(const[k,s]of R.hit){const o=hit.get(k);if(!o||rank[s]>rank[o])hit.set(k,s)}}
+  for(const s of hit.values())n[s]++;
+  const r=discRoots(c.level,c.dtype)[0],f=[];const cerv=c.level[0]==='C';
+  if(c.dtype==='central'){f.push({kind:'umn',text:cerv?`Cord compression (myelopathy) at ${r}: LMN signs at the level, UMN signs below on both sides (spastic legs, brisk reflexes, Babinski)`:`Cauda equina: roots ${r} and below on BOTH sides`});
+    if(!cerv)f.push({kind:'sens',text:'Saddle anaesthesia, urinary retention and bilateral leg weakness: a surgical emergency'})}
+  else{f.push({kind:'lmn',text:`${cap(c.side)} ${r} radiculopathy: LMN weakness of the ${r} muscles`});const sg=ROOTSIGN[r];if(sg)f.push({kind:'sens',text:`${cap(sg[0])}; ${sg[1]}`});
+    f.push({kind:'sens',text:cerv?`Cervical roots exit above their vertebra, so the ${c.level} disc compresses ${r}.`:c.dtype==='foraminal'?`A far-lateral disc compresses the exiting root (${r}).`:`A posterolateral disc compresses the traversing root (${r}), not the one exiting at this level.`})}
+  return{hit,n,findings:f,cfgs}}
+function discPart(d){const[a]=d.split('/');const ord=['first','second','third','fourth','fifth','sixth','seventh'];const reg={C:'cervical',T:'thoracic',L:'lumbar'}[a[0]];
+  const nm=`intervertebral disk of ${ord[+a.slice(1)-1]} ${reg} vertebra`;return P.parts.findIndex(p=>p.n.toLowerCase()===nm)}
+let HLB=new Set(),discNormal=false;
+
+/* ---------- 4. Anki export: every card the quiz can ask, as a tab-separated file Anki imports ---------- */
+function ankiRows(){const rows=[],q=s=>String(s).replace(/[\t\n]/g,' ');
+  for(const c of CARDS){const m=c.m?M()[c.m]:null,tag=[S.track,(m?m.region:'neuro').replace(/[ ,]+/g,'_'),c.type].join(' ');
+    if(c.type==='nerve')rows.push([`Which nerve supplies the <b>${c.m}</b>?`,m.nerve.join(', ')+(m.branch?`<br><small>${m.branch}</small>`:''),tag]);
+    else if(c.type==='fact')rows.push([`What is the ${c.f} of the <b>${c.m}</b>?`,m.facts[c.f],tag]);
+    else if(c.type==='lesion')rows.push([`The <b>${c.n}</b> is cut. Which muscles are weakened?`,musclesOf(c.n).join(', '),tag]);
+    else if(c.type==='loc'&&NJ){const R=simulate(c.cfg);rows.push([`Where is the lesion?<br>${R.findings.map(f=>f.text).join('<br>')}`,lesionLabel(c.cfg),tag])}
+    else if(c.type==='tap')rows.push([`Where is the <b>${c.m}</b>? (region, neighbours, nerve)`,`${m.region}; nerve: ${m.nerve.join(', ')||'—'}`+(m.facts.action?`; action: ${m.facts.action}`:''),tag])}
+  return rows.map(r=>r.map(q).join('\t'))}
+// saving a file: inside the Claude viewer go through its downloads capability; anywhere else (GitHub Pages, home-screen app) a plain link
+let DLNS;const dlNS=()=>DLNS??=(window.claude&&window.claude.use?Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]).catch(()=>null):Promise.resolve(null));
+async function saveFile(filename,data){const ns=await dlNS();
+  if(ns){try{await ns.save({filename,data});return}catch(e){if(e&&e.code==='declined')return;if(e&&e.code==='host_unavailable'){alert('This app cannot save files here. Open it in a browser or on a computer.');return}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/plain'}));a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+function ankiExport(){const body=['#separator:tab','#html:true','#tags column:3',...ankiRows()].join('\n');saveFile(`anatomy-graph-${S.track}.txt`,body)}
+function snapshotView(){draw(0);cv.toBlob(b=>{if(b)saveFile('anatomy-graph-view.png',b)},'image/png')}
+
+/* ===================== SLICES: real cross-sections synced with the 3D body =====================
+   Visible Human Male, Segmented Inner Organs (VOXEL-MAN, CC BY 4.0): CT + cryosection photo + 180 labels, 2 mm voxels,
+   neck to upper thigh. Loaded only when the tab opens. Volumes are (Z,Y,X): Z head->feet, Y posterior->anterior, X patient right->left. */
+let SJ=null,SV=null,SL={plane:'axial',mod:'ct',win:'soft',lab:false,z:180,y:80,x:143,pick:0,quiz:null};
+const WIN={soft:[52,122],bone:[95,255],lung:[0,110]};
+async function gunzipFetch(u){const b=await(await fetch(u)).arrayBuffer(),u8=new Uint8Array(b);
+  return(u8[0]===0x1f&&u8[1]===0x8b)?new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()):u8}
+async function loadSlices(note){if(SV)return SV;SJ=await fetch('slices.json').then(r=>r.json());const[X,Y,Z]=SJ.size;
+  note('CT and labels…');const[ct,lab]=await Promise.all([gunzipFetch('ct.bin'),gunzipFetch('lab.bin')]);
+  const ph=new Uint8Array(X*Y*Z*3),{n,per,nx}=SJ.photo,cvs=document.createElement('canvas'),cx=cvs.getContext('2d',{willReadFrequently:true});
+  for(let i=0;i<n;i++){note(`Cryosection photos ${i+1}/${n}…`);const im=new Image();im.src=`photo_${String(i).padStart(2,'0')}.webp`;await im.decode();
+    cvs.width=im.width;cvs.height=im.height;cx.drawImage(im,0,0);const d=cx.getImageData(0,0,im.width,im.height).data;
+    for(let j=0;j<per;j++){const z=i*per+j;if(z>=Z)break;const r=Math.floor(j/nx),c=j%nx;
+      for(let y=0;y<Y;y++){let s=((r*Y+y)*im.width+c*X)*4,o=((z*Y+y)*X)*3;for(let x=0;x<X;x++,s+=4,o+=3){ph[o]=d[s];ph[o+1]=d[s+1];ph[o+2]=d[s+2]}}}}
+  // centroid of every label, for "jump to structure"
+  const cen={},acc=new Float64Array(256*4);for(let z=0;z<Z;z++)for(let y=0;y<Y;y++)for(let x=0;x<X;x++){const l=lab[(z*Y+y)*X+x];if(l){const a=l*4;acc[a]+=z;acc[a+1]+=y;acc[a+2]+=x;acc[a+3]++}}
+  for(let l=1;l<256;l++){const a=l*4;if(acc[a+3])cen[l]=[acc[a]/acc[a+3],acc[a+1]/acc[a+3],acc[a+2]/acc[a+3],acc[a+3]]}
+  SV={ct,lab,ph,X,Y,Z,cen};return SV}
+const vidx=(z,y,x)=>(z*SV.Y+y)*SV.X+x;
+// atlas mm <-> voxel through the fitted affine ([z y x 1] (mm units of voxel*2) @ A = atlas mm)
+function mmToVox(mm){const A=SJ.affine,M3=[A[0],A[1],A[2]],t=A[3],b=[mm[0]-t[0],mm[1]-t[1],mm[2]-t[2]];
+  // solve v @ M3 = b  (3x3, Cramer)
+  const m=M3,det=m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+  const T=[[m[0][0],m[1][0],m[2][0]],[m[0][1],m[1][1],m[2][1]],[m[0][2],m[1][2],m[2][2]]];  // v @ M3 = b  <=>  M3^T v^T = b^T
+  const sol=k=>{const R=T.map((row,i)=>row.map((v,j)=>j===k?b[i]:v));return(R[0][0]*(R[1][1]*R[2][2]-R[1][2]*R[2][1])-R[0][1]*(R[1][0]*R[2][2]-R[1][2]*R[2][0])+R[0][2]*(R[1][0]*R[2][1]-R[1][1]*R[2][0]))/det};
+  const f=SJ.mm;return[sol(0)/f,sol(1)/f,sol(2)/f]}
+const clampV=v=>[Math.max(0,Math.min(SV.Z-1,Math.round(v[0]))),Math.max(0,Math.min(SV.Y-1,Math.round(v[1]))),Math.max(0,Math.min(SV.X-1,Math.round(v[2])))];
+function labelOfPart(k){const p=P.parts[k];if(!p)return 0;for(const[l,v]of Object.entries(SJ.link)){if(v.m&&p.m===v.m&&(!v.side||v.side===p.side))return+l;if(v.bone&&p.n.toLowerCase()===v.bone)return+l;if(v.ar&&p.ar===v.ar)return+l}return 0}
+function jumpToPart(k){const l=labelOfPart(k);let v;if(l&&SV.cen[l])v=SV.cen[l];else v=mmToVox(P.parts[k].c);[SL.z,SL.y,SL.x]=clampV(v);SL.pick=l||SV.lab[vidx(SL.z,SL.y,SL.x)]}
+// a hashed colour per label for the overlay
+const labCol=l=>[(l*97)%200+55,(l*57)%200+55,(l*151)%200+55];
+function sliceImage(){const{X,Y,Z,ct,lab,ph}=SV,pl=SL.plane,W=pl==='sagittal'?Y:X,H=pl==='axial'?Y:Z,img=new ImageData(W,H),d=img.data,[w0,w1]=WIN[SL.win];
+  const hl=SL.quiz?SL.quiz.l:SL.pick;
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++){let z,y,x;
+    if(pl==='axial'){z=SL.z;y=Y-1-r;x=c}else if(pl==='coronal'){z=r;y=SL.y;x=c}else{z=r;y=Y-1-c;x=SL.x}  // anterior up (axial) / left (sagittal)
+    const i=vidx(z,y,x),o=(r*W+c)*4,l=lab[i];
+    if(SL.mod==='ct'){const v=Math.max(0,Math.min(255,(ct[i]-w0)*255/(w1-w0)));d[o]=d[o+1]=d[o+2]=v}else{d[o]=ph[i*3];d[o+1]=ph[i*3+1];d[o+2]=ph[i*3+2]}
+    if(SL.lab&&l&&!SL.quiz){const k=labCol(l);d[o]=d[o]*.55+k[0]*.45;d[o+1]=d[o+1]*.55+k[1]*.45;d[o+2]=d[o+2]*.55+k[2]*.45}
+    if(hl&&l===hl){const edge=(()=>{const nb=pl==='axial'?[[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]:pl==='coronal'?[[1,0,0],[-1,0,0],[0,0,1],[0,0,-1]]:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0]];
+        return nb.some(([a,b,e])=>{const zz=z+a,yy=y+b,xx=x+e;return zz<0||yy<0||xx<0||zz>=Z||yy>=Y||xx>=X||lab[vidx(zz,yy,xx)]!==l})})();
+      if(edge){d[o]=255;d[o+1]=220;d[o+2]=60}else if(!SL.quiz){d[o]=Math.min(255,d[o]*.7+90);d[o+1]=d[o+1]*.8+40}}
+    d[o+3]=255}
+  return img}
+function drawSlice(){const cv2=$('slc');if(!cv2||!SV)return;const img=sliceImage();cv2.width=img.width;cv2.height=img.height;const cx=cv2.getContext('2d');cx.putImageData(img,0,0);
+  if(!SL.quiz){cx.strokeStyle='rgba(120,200,255,.55)';cx.lineWidth=1;const pl=SL.plane;let px,py;
+    if(pl==='axial'){px=SL.x;py=SV.Y-1-SL.y}else if(pl==='coronal'){px=SL.x;py=SL.z}else{px=SV.Y-1-SL.y;py=SL.z}
+    cx.beginPath();cx.moveTo(px+.5,0);cx.lineTo(px+.5,img.height);cx.moveTo(0,py+.5);cx.lineTo(img.width,py+.5);cx.stroke()}
+  const s=$('sls');if(s){s.max=SL.plane==='axial'?SV.Z-1:SL.plane==='coronal'?SV.Y-1:SV.X-1;s.value=SL.plane==='axial'?SL.z:SL.plane==='coronal'?SL.y:SL.x}
+  const lv=$('slv');if(lv)lv.textContent=SL.plane==='axial'?`${SL.z*SJ.mm} mm below the top of the block`:SL.plane==='coronal'?`${(SV.Y-1-SL.y)*SJ.mm} mm from the front`:`${SL.x*SJ.mm} mm from the right side`}
+function nearestVertebra(z){let best=null,bd=1e9;for(const[l,n]of Object.entries(SJ.names)){if(!/^(cervical|thoracic|lumbar) vertebra|^sacrum/.test(n)||!SV.cen[l])continue;const d=Math.abs(SV.cen[l][0]-z);if(d<bd){bd=d;best=n}}return best}
+function paintSlicePick(){HLB=new Set();apaint=()=>null;paint=()=>null;setXray([]);const v=SL.pick&&SJ.link[SL.pick];
+  if(v){if(v.m){paint=m=>m===v.m?SEL:null;setXray([v.m])}else if(v.bone){const k=P.parts.findIndex(p=>p.n.toLowerCase()===v.bone);if(k>=0)HLB.add(k)}else if(v.ar){showArt=true;apaint=a=>a===v.ar?ARTH:ARTD}}recolor()}
+async function renderSlices(){
+  if(!SV){panel.innerHTML='<h2>Slices</h2><p class="note" id="sln">Loading real cross-sections (about 11 MB, once)…</p>';
+    try{await loadSlices(t=>{const n=$('sln');if(n)n.textContent='Loading '+t})}catch(e){panel.innerHTML='<h2>Slices</h2><p>The cross-sections could not be loaded.</p>';return}
+    if(slicePend!=null){jumpToPart(slicePend);slicePend=null}}
+  const q=SL.quiz;
+  let h=`<h2>Slices</h2><p class="note">A real body (Visible Human Male), neck to upper thigh. Tap the slice to name a structure; tap the 3D body to jump there.</p>`+
+    `<div class="row">${['axial','coronal','sagittal'].map(p=>`<span class="chip ${SL.plane===p?'on':''}" data-pl="${p}">${cap(p)}</span>`).join('')}</div>`+
+    `<div class="row" style="margin-top:6px"><span class="chip ${SL.mod==='ct'?'on':''}" data-mo="ct">CT</span><span class="chip ${SL.mod==='photo'?'on':''}" data-mo="photo">Cryosection photo</span>`+
+    (SL.mod==='ct'?['soft','bone','lung'].map(w=>`<span class="chip ${SL.win===w?'on':''}" data-wi="${w}">${{soft:'Soft tissue',bone:'Bone',lung:'Lung'}[w]}</span>`).join(''):'')+
+    (q?'':`<span class="chip ${SL.lab?'on':''}" id="sll">Labels</span>`)+`</div>`+
+    `<canvas id="slc" style="position:static;display:block;inset:auto;height:auto;width:100%;image-rendering:auto;border-radius:10px;margin-top:8px;background:#000;cursor:crosshair"></canvas>`+
+    `<input type="range" id="sls" min="0" style="width:100%"><div class="note" id="slv"></div>`;
+  if(q){h+=`<h3>Mystery slice ${q.n?`· ${q.right}/${q.n}`:''}</h3><p class="big">Name the structure outlined in yellow.</p>`+q.opts.map(o=>`<button class="btn opt" data-sq="${o}">${esc(cap(SJ.names[o]))}</button>`).join('')+`<div id="sfb"></div>`+
+     `<div class="row" style="margin-top:8px"><button class="btn small" id="sqx">Stop quiz</button></div>`}
+  else{const nm=SL.pick?SJ.names[SL.pick]:'';h+=`<div id="sli">${nm?`<div class="fact"><b style="min-width:0">${esc(cap(nm))}</b>${SJ.link[SL.pick]?' <span class="note">highlighted on the 3D body</span>':' <span class="note">not in the 3D model yet</span>'}</div>`:''}<div class="note">Level: near ${esc(nearestVertebra(SL.z)||'—')}</div></div>`+
+    `<div class="row" style="margin-top:8px"><button class="btn" id="sqs">Mystery slice quiz</button></div>`}
+  h+=`<p class="note">${esc(SJ.credit)} The 3D model is a different person, so a jump from 3D lands on the matching structure or, if it is not labelled here, the nearest point (fitted on 50 shared bones, about 2 cm accuracy).</p>`;
+  panel.innerHTML=h;drawSlice();if(!q)paintSlicePick();
+  panel.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{SL.plane=b.dataset.pl;renderSlices()});
+  panel.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{SL.mod=b.dataset.mo;renderSlices()});
+  panel.querySelectorAll('[data-wi]').forEach(b=>b.onclick=()=>{SL.win=b.dataset.wi;renderSlices()});
+  const ll=$('sll');if(ll)ll.onclick=()=>{SL.lab=!SL.lab;renderSlices()};
+  $('sls').oninput=e=>{const v=+e.target.value;if(SL.plane==='axial')SL.z=v;else if(SL.plane==='coronal')SL.y=v;else SL.x=v;drawSlice();const i=$('sli');if(i)i.querySelector('.note:last-child').textContent='Level: near '+(nearestVertebra(SL.z)||'—')};
+  $('slc').onclick=e=>{if(SL.quiz)return;const c=e.target,r=c.getBoundingClientRect(),px=Math.floor((e.clientX-r.left)/r.width*c.width),py=Math.floor((e.clientY-r.top)/r.height*c.height);
+    if(SL.plane==='axial'){SL.x=px;SL.y=SV.Y-1-py}else if(SL.plane==='coronal'){SL.x=px;SL.z=py}else{SL.y=SV.Y-1-px;SL.z=py}
+    SL.pick=SV.lab[vidx(SL.z,SL.y,SL.x)];renderSlices();const v=SL.pick&&SJ.link[SL.pick];if(v){const k=P.parts.findIndex(p=>(v.m&&p.m===v.m&&(!v.side||p.side===v.side))||(v.bone&&p.n.toLowerCase()===v.bone)||(v.ar&&p.ar===v.ar));if(k>=0)flyTo(P.parts[k].c,P.parts[k].r*.9)}};
+  const qs=$('sqs');if(qs)qs.onclick=()=>{SL.quiz={n:0,right:0};nextMystery();renderSlices()};
+  const qx=$('sqx');if(qx)qx.onclick=()=>{SL.quiz=null;renderSlices()};
+  panel.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>answerMystery(b))}
+function nextMystery(){const q=SL.quiz,pool=SJ.pool.filter(l=>SV.cen[l]);const l=pool[Math.floor(Math.random()*pool.length)];
+  // a random axial slice through the structure (not always the middle, so the shape varies)
+  const zs=[];for(let z=0;z<SV.Z;z+=2){let n=0;for(let i=z*SV.X*SV.Y,e=i+SV.X*SV.Y;i<e;i+=3)if(SV.lab[i]===l)n++;if(n>12)zs.push(z)}
+  SL.plane='axial';SL.z=zs.length?zs[Math.floor(Math.random()*zs.length)]:Math.round(SV.cen[l][0]);
+  const here=new Set();for(let i=SL.z*SV.X*SV.Y,e=i+SV.X*SV.Y;i<e;i+=2){const v=SV.lab[i];if(v&&SJ.pool.includes(v))here.add(v)}here.delete(l);
+  const others=shuffle([...here]).slice(0,3);while(others.length<3){const o=pool[Math.floor(Math.random()*pool.length)];if(o!==l&&!others.includes(o))others.push(o)}
+  Object.assign(q,{l,opts:shuffle([l,...others]),done:false});paint=()=>null;HLB=new Set();setXray([]);recolor()}
+function answerMystery(b){const q=SL.quiz;if(q.done)return;q.done=true;const ok=+b.dataset.sq===q.l;q.n++;if(ok)q.right++;
+  S.mys=S.mys||{n:0,right:0};S.mys.n++;if(ok)S.mys.right++;save();
+  panel.querySelectorAll('[data-sq]').forEach(x=>{if(+x.dataset.sq===q.l)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
+  SL.pick=q.l;paintSlicePick();const v=SJ.link[q.l];
+  $('sfb').innerHTML=(ok?`<p style="color:var(--good)">Correct.</p>`:`<p style="color:var(--bad)">It is the ${esc(SJ.names[q.l])}.</p>`)+`<p class="note">Slice level: near ${esc(nearestVertebra(SL.z)||'—')}.${v?' Shown on the 3D body.':''}</p><div class="row"><button class="btn" id="sqn">Next slice</button></div>`;
+  $('sqn').onclick=()=>{nextMystery();renderSlices()}}
+let slicePend=null;
+
+load().catch(e=>{console.error(e);$('lmsg').textContent='The body could not be loaded. Reload to try again.'});
+</script>
+</body>
+</html>

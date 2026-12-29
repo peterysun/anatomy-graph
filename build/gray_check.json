@@ -1,0 +1,1720 @@
+{
+ "abdominal part of pectoralis major": {
+  "gray_name": "pectoralis major",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the pectoralis major is supplied by the medial and lateral anterior thoracic nerves; through these nerves the muscle receives filaments from all the spinal nerves entering into the formation of the brachial plexus; the pectorahs minor receives its fibers from the eighth cervical and first ",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "abductor pollicis brevis": {
+  "gray_name": "abductor pollicis brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the abductor bre\\ts, opponens, and lateral head of the flexor pollicis brevis are supplied b}' the sixth and seventh cervical nerves through the median nerve; the medial head of the flexor brevis, and the adductor, by the eighth cervical through the ulnar nerve. actions. \u2014 the abductor pou",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "abductor pollicis longus": {
+  "gray_name": "abductor pollicis longus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the brachioradialis is supplied by the fifth and sixth, the extensores carpi radialis longus and brevis by the sixth and seventh, and the anconeus by the seventh and eighth cervical nerves, through the radial nerve; \"the remaining muscles are innervated through the deep radial nerve, the s",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "anconeus": {
+  "gray_name": "anconaeus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the triceps brachii is supplied by the seventh and eighth cervical nerves through the radial nerve. actions. \u2014 the triceps brachii is the great extensor muscle of the forearm, and is the direct antagonist of the biceps brachii and brachialis. when the arm is extended, the long head of the ",
+  "origin": "PARTIAL",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "extensor carpi radialis brevis": {
+  "gray_name": "extensor carpi radialis brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the brachioradialis is supplied by the fifth and sixth, the extensores carpi radialis longus and brevis by the sixth and seventh, and the anconeus by the seventh and eighth cervical nerves, through the radial nerve; \"the remaining muscles are innervated through the deep radial nerve, the s",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "extensor carpi radialis longus": {
+  "gray_name": "extensor carpi radialis longus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the brachioradialis is supplied by the fifth and sixth, the extensores carpi radialis longus and brevis by the sixth and seventh, and the anconeus by the seventh and eighth cervical nerves, through the radial nerve; \"the remaining muscles are innervated through the deep radial nerve, the s",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "extensor carpi ulnaris": {
+  "gray_name": "extensor carpi ulnaris",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the brachioradialis is supplied by the fifth and sixth, the extensores carpi radialis longus and brevis by the sixth and seventh, and the anconeus by the seventh and eighth cervical nerves, through the radial nerve; \"the remaining muscles are innervated through the deep radial nerve, the s",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "extensor digiti minimi": {
+  "gray_name": "extensor digiti quinti proprius",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the abductor bre\\ts, opponens, and lateral head of the flexor pollicis brevis are supplied b}' the sixth and seventh cervical nerves through the median nerve; the medial head of the flexor brevis, and the adductor, by the eighth cervical through the ulnar nerve. actions. \u2014 the abductor pou",
+  "origin": "NO MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "extensor digitorum": {
+  "gray_name": "extensor digitorum communis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the brachioradialis is supplied by the fifth and sixth, the extensores carpi radialis longus and brevis by the sixth and seventh, and the anconeus by the seventh and eighth cervical nerves, through the radial nerve; \"the remaining muscles are innervated through the deep radial nerve, the s",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "extensor indicis": {
+  "gray_name": "extensor indicis proprius",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the brachioradialis is supplied by the fifth and sixth, the extensores carpi radialis longus and brevis by the sixth and seventh, and the anconeus by the seventh and eighth cervical nerves, through the radial nerve; \"the remaining muscles are innervated through the deep radial nerve, the s",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "extensor pollicis brevis": {
+  "gray_name": "extensor pollicis brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the brachioradialis is supplied by the fifth and sixth, the extensores carpi radialis longus and brevis by the sixth and seventh, and the anconeus by the seventh and eighth cervical nerves, through the radial nerve; \"the remaining muscles are innervated through the deep radial nerve, the s",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "extensor pollicis longus": {
+  "gray_name": "extensor pollicis longus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the brachioradialis is supplied by the fifth and sixth, the extensores carpi radialis longus and brevis by the sixth and seventh, and the anconeus by the seventh and eighth cervical nerves, through the radial nerve; \"the remaining muscles are innervated through the deep radial nerve, the s",
+  "origin": "MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "flexor carpi radialis": {
+  "gray_name": "flexor carpi radialis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of the superficial layer are supplied by the median nerve, excepting the flexor carpi ulnaris, which is supplied by the ulnar. the pronator teres, the flexor carpi radialis, and the palmaris longus derive their supply primarily from the sixth cervical nerve; the flexor digi",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "flexor digiti minimi brevis of hand": {
+  "gray_name": "flexor digiti quinti brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of this group are supplied by the eighth cer\\dcal nerve through the ulnar nerve. actions. \u2014 the abductor and flexor digiti quinti brevis abduct the little finger from the ring finger and assist in flexing the proximal phalanx. the opponens digiti quinti draws forward the fi",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "humeral head of pronator teres": {
+  "gray_name": "pronator teres",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of the superficial layer are supplied by the median nerve, excepting the flexor carpi ulnaris, which is supplied by the ulnar. the pronator teres, the flexor carpi radialis, and the palmaris longus derive their supply primarily from the sixth cervical nerve; the flexor digi",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "ulnar head of pronator teres": {
+  "gray_name": "pronator teres",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of the superficial layer are supplied by the median nerve, excepting the flexor carpi ulnaris, which is supplied by the ulnar. the pronator teres, the flexor carpi radialis, and the palmaris longus derive their supply primarily from the sixth cervical nerve; the flexor digi",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "lateral head of triceps brachii": {
+  "gray_name": "triceps brachii",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the supraspinatus and infraspinatus are supplied by the fifth and sixth cervical nerves through the suprascapular nerve; the teres minor, by the fifth cervical, through the axillary; and the teres major, by the fifth and sixth cervical, through the lowest subscapular. actions. \u2014 the supras",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "long head of triceps brachii": {
+  "gray_name": "triceps brachii",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the supraspinatus and infraspinatus are supplied by the fifth and sixth cervical nerves through the suprascapular nerve; the teres minor, by the fifth cervical, through the axillary; and the teres major, by the fifth and sixth cervical, through the lowest subscapular. actions. \u2014 the supras",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "medial head of triceps brachii": {
+  "gray_name": "triceps brachii",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the supraspinatus and infraspinatus are supplied by the fifth and sixth cervical nerves through the suprascapular nerve; the teres minor, by the fifth cervical, through the axillary; and the teres major, by the fifth and sixth cervical, through the lowest subscapular. actions. \u2014 the supras",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "oblique head of adductor pollicis": {
+  "gray_name": "adductor pollicis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the abductor bre\\ts, opponens, and lateral head of the flexor pollicis brevis are supplied b}' the sixth and seventh cervical nerves through the median nerve; the medial head of the flexor brevis, and the adductor, by the eighth cervical through the ulnar nerve. actions. \u2014 the abductor pou",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "transverse head of adductor pollicis": {
+  "gray_name": "adductor pollicis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the abductor bre\\ts, opponens, and lateral head of the flexor pollicis brevis are supplied b}' the sixth and seventh cervical nerves through the median nerve; the medial head of the flexor brevis, and the adductor, by the eighth cervical through the ulnar nerve. actions. \u2014 the abductor pou",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "palmaris longus": {
+  "gray_name": "palmaris longus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of the superficial layer are supplied by the median nerve, excepting the flexor carpi ulnaris, which is supplied by the ulnar. the pronator teres, the flexor carpi radialis, and the palmaris longus derive their supply primarily from the sixth cervical nerve; the flexor digi",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "pronator quadratus": {
+  "gray_name": "pronator quadratus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of the superficial layer are supplied by the median nerve, excepting the flexor carpi ulnaris, which is supplied by the ulnar. the pronator teres, the flexor carpi radialis, and the palmaris longus derive their supply primarily from the sixth cervical nerve; the flexor digi",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "set of lumbricals of hand": {
+  "gray_name": "lumbricales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the two lateral lumbricales are supplied by the sixth and seventh cervical nerves, through the third and fourth digital branches of the median nerve; the two medial lumbricales and au the interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerv",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "subclavius": {
+  "gray_name": "subclavius",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the pectoralis major is supplied by the medial and lateral anterior thoracic nerves; through these nerves the muscle receives filaments from all the spinal nerves entering into the formation of the brachial plexus; the pectorahs minor receives its fibers from the eighth cervical and first ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "superficial head of flexor pollicis brevis": {
+  "gray_name": "flexor pollicis brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the abductor bre\\ts, opponens, and lateral head of the flexor pollicis brevis are supplied b}' the sixth and seventh cervical nerves through the median nerve; the medial head of the flexor brevis, and the adductor, by the eighth cervical through the ulnar nerve. actions. \u2014 the abductor pou",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "adductor longus": {
+  "gray_name": "adductor longus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this region are supplied by the second, third, and fourth lumbar nerves, through the femoral nerve. actions. \u2014 the sartorius flexes the leg upon the thigh, and, continuing to act, flexes the thigh upon the pelvis; it next abducts and rotates the thigh outward. when the knee ",
+  "origin": "PARTIAL",
+  "insertion": "PARTIAL",
+  "action": "MATCH"
+ },
+ "adductor minimus": {
+  "gray_name": "adductor magnus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this region are supplied by the second, third, and fourth lumbar nerves, through the femoral nerve. actions. \u2014 the sartorius flexes the leg upon the thigh, and, continuing to act, flexes the thigh upon the pelvis; it next abducts and rotates the thigh outward. when the knee ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "extensor hallucis brevis": {
+  "gray_name": "extensor digitorum brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 it is supplied by the deep peroneal nerve. actions. \u2014 the extensor digitorum brevis extends the phalanges of the four toes into which it is inserted, but in the great toe acts only on the first phalanx. the obhquity of its direction counteracts the oblique movement given to the toes by the",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "first lumbrical of foot": {
+  "gray_name": "lumbricales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the two lateral lumbricales are supplied by the sixth and seventh cervical nerves, through the third and fourth digital branches of the median nerve; the two medial lumbricales and au the interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerv",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "second lumbrical of foot": {
+  "gray_name": "lumbricales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the two lateral lumbricales are supplied by the sixth and seventh cervical nerves, through the third and fourth digital branches of the median nerve; the two medial lumbricales and au the interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerv",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "third lumbrical of foot": {
+  "gray_name": "lumbricales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the two lateral lumbricales are supplied by the sixth and seventh cervical nerves, through the third and fourth digital branches of the median nerve; the two medial lumbricales and au the interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerv",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "fourth lumbrical of foot": {
+  "gray_name": "lumbricales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the two lateral lumbricales are supplied by the sixth and seventh cervical nerves, through the third and fourth digital branches of the median nerve; the two medial lumbricales and au the interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerv",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "first plantar interosseous of foot": {
+  "gray_name": "interossei plantares",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the flexor digitorum brevis, the flexor hallucis brevis, the abductor hallucis, and the first lumbricalis are supplied by the medial plantar nerve; all the other muscles in the sole of the foot by the lateral plantar. the first interosseous dorsahs frequently receives an extra filament fro",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "second plantar interosseous of foot": {
+  "gray_name": "interossei plantares",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the flexor digitorum brevis, the flexor hallucis brevis, the abductor hallucis, and the first lumbricalis are supplied by the medial plantar nerve; all the other muscles in the sole of the foot by the lateral plantar. the first interosseous dorsahs frequently receives an extra filament fro",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "third plantar interosseous of foot": {
+  "gray_name": "interossei plantares",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the flexor digitorum brevis, the flexor hallucis brevis, the abductor hallucis, and the first lumbricalis are supplied by the medial plantar nerve; all the other muscles in the sole of the foot by the lateral plantar. the first interosseous dorsahs frequently receives an extra filament fro",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "flexor accessorius": {
+  "gray_name": "quadratus plantae",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the flexor digitorum brevis, the flexor hallucis brevis, the abductor hallucis, and the first lumbricalis are supplied by the medial plantar nerve; all the other muscles in the sole of the foot by the lateral plantar. the first interosseous dorsahs frequently receives an extra filament fro",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "gemellus inferior": {
+  "gray_name": "gemellus inferior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the glutaeus maximus is supplied by the fifth lumbar and first and second sacra nerves through the inferior ghiteal nerve; the glutei medius and minimus and the tensor fascise lata? by the fourth and fifth lumbar and first sacral nerves through the superior gluteal; the piriformis is suppl",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "gemellus superior": {
+  "gray_name": "gemellus superior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the glutaeus maximus is supplied by the fifth lumbar and first and second sacra nerves through the inferior ghiteal nerve; the glutei medius and minimus and the tensor fascise lata? by the fourth and fifth lumbar and first sacral nerves through the superior gluteal; the piriformis is suppl",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "gluteus medius": {
+  "gray_name": "glutaeus medius",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the glutaeus maximus is supplied by the fifth lumbar and first and second sacra nerves through the inferior ghiteal nerve; the glutei medius and minimus and the tensor fascise lata? by the fourth and fifth lumbar and first sacral nerves through the superior gluteal; the piriformis is suppl",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "gracilis": {
+  "gray_name": "gracilis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this region are supplied by the second, third, and fourth lumbar nerves, through the femoral nerve. actions. \u2014 the sartorius flexes the leg upon the thigh, and, continuing to act, flexes the thigh upon the pelvis; it next abducts and rotates the thigh outward. when the knee ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "oblique head of adductor hallucis": {
+  "gray_name": "adductor hallucis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the flexor digitorum brevis, the flexor hallucis brevis, the abductor hallucis, and the first lumbricalis are supplied by the medial plantar nerve; all the other muscles in the sole of the foot by the lateral plantar. the first interosseous dorsahs frequently receives an extra filament fro",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "transverse head of adductor hallucis": {
+  "gray_name": "adductor hallucis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the flexor digitorum brevis, the flexor hallucis brevis, the abductor hallucis, and the first lumbricalis are supplied by the medial plantar nerve; all the other muscles in the sole of the foot by the lateral plantar. the first interosseous dorsahs frequently receives an extra filament fro",
+  "origin": "NO KEY TERMS",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "obturator externus": {
+  "gray_name": "obturator externus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the glutaeus maximus is supplied by the fifth lumbar and first and second sacra nerves through the inferior ghiteal nerve; the glutei medius and minimus and the tensor fascise lata? by the fourth and fifth lumbar and first sacral nerves through the superior gluteal; the piriformis is suppl",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "obturator internus": {
+  "gray_name": "obturator internus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the glutaeus maximus is supplied by the fifth lumbar and first and second sacra nerves through the inferior ghiteal nerve; the glutei medius and minimus and the tensor fascise lata? by the fourth and fifth lumbar and first sacral nerves through the superior gluteal; the piriformis is suppl",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "opponens digiti minimi of foot": {
+  "gray_name": "flexor digiti quinti brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of this group are supplied by the eighth cer\\dcal nerve through the ulnar nerve. actions. \u2014 the abductor and flexor digiti quinti brevis abduct the little finger from the ring finger and assist in flexing the proximal phalanx. the opponens digiti quinti draws forward the fi",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO KEY TERMS"
+ },
+ "piriformis": {
+  "gray_name": "piriformis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the glutaeus maximus is supplied by the fifth lumbar and first and second sacra nerves through the inferior ghiteal nerve; the glutei medius and minimus and the tensor fascise lata? by the fourth and fifth lumbar and first sacral nerves through the superior gluteal; the piriformis is suppl",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "quadratus femoris": {
+  "gray_name": "quadratus femoris",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the glutaeus maximus is supplied by the fifth lumbar and first and second sacra nerves through the inferior ghiteal nerve; the glutei medius and minimus and the tensor fascise lata? by the fourth and fifth lumbar and first sacral nerves through the superior gluteal; the piriformis is suppl",
+  "origin": "MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "rectus femoris": {
+  "gray_name": "rectus femoris",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this region are supplied by the second, third, and fourth lumbar nerves, through the femoral nerve. actions. \u2014 the sartorius flexes the leg upon the thigh, and, continuing to act, flexes the thigh upon the pelvis; it next abducts and rotates the thigh outward. when the knee ",
+  "origin": "PARTIAL",
+  "insertion": "PARTIAL",
+  "action": "MATCH"
+ },
+ "semimembranosus": {
+  "gray_name": "semimembranosus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this region are supplied by the fourth and fifth lumbar and the first, second, and third sacral nerves; the nerve to the short head of the biceps femoris is derived from the common peroneal, the other muscles are supplied through the tibial nerve. actions. \u2014 the hamstring mu",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "tensor fasciae latae": {
+  "gray_name": "tensor fasciae latae",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the glutaeus maximus is supplied by the fifth lumbar and first and second sacra nerves through the inferior ghiteal nerve; the glutei medius and minimus and the tensor fascise lata? by the fourth and fifth lumbar and first sacral nerves through the superior gluteal; the piriformis is suppl",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "vastus intermedius": {
+  "gray_name": "vastus intermedius",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this region are supplied by the second, third, and fourth lumbar nerves, through the femoral nerve. actions. \u2014 the sartorius flexes the leg upon the thigh, and, continuing to act, flexes the thigh upon the pelvis; it next abducts and rotates the thigh outward. when the knee ",
+  "origin": "NO KEY TERMS",
+  "insertion": "PARTIAL",
+  "action": "MATCH"
+ },
+ "aryepiglotticus": {
+  "gray_name": "aryepiglotticus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "cervical rotator": {
+  "gray_name": "rotatores",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the splenii are supplied by the lateral branches of the posterior divisions of the middle and lower cervical nerves. actions. \u2014 the splenii of the two sides, acting together, draw the head directly backward. assisting the trapezius and semispinalis capitis; acting separately, they draw the",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "thoracic rotator": {
+  "gray_name": "rotatores",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the splenii are supplied by the lateral branches of the posterior divisions of the middle and lower cervical nerves. actions. \u2014 the splenii of the two sides, acting together, draw the head directly backward. assisting the trapezius and semispinalis capitis; acting separately, they draw the",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "lumbar rotator": {
+  "gray_name": "rotatores",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the splenii are supplied by the lateral branches of the posterior divisions of the middle and lower cervical nerves. actions. \u2014 the splenii of the two sides, acting together, draw the head directly backward. assisting the trapezius and semispinalis capitis; acting separately, they draw the",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "coccygeus": {
+  "gray_name": "coccygeus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "pubococcygeus": {
+  "gray_name": "levator ani",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO KEY TERMS"
+ },
+ "puborectalis": {
+  "gray_name": "levator ani",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "iliococcygeus": {
+  "gray_name": "levator ani",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO KEY TERMS"
+ },
+ "external anal sphincter": {
+  "gray_name": "sphincter ani externus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO MATCH"
+ },
+ "digastric": {
+  "gray_name": "digastricus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the mylohyoideus and anterior belly of the digastricus are supplied by the mjdohyoid branch of the inferior alveolar; the stylohyoideus and posterior belly of the digastricus, by the facial; the geniohyoideus, by the hj^poglossal. actions. \u2014 these muscles perform two very important actions",
+  "origin": "PARTIAL",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "mylohyoid": {
+  "gray_name": "mylohyoideus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the mylohyoideus and anterior belly of the digastricus are supplied by the mjdohyoid branch of the inferior alveolar; the stylohyoideus and posterior belly of the digastricus, by the facial; the geniohyoideus, by the hj^poglossal. actions. \u2014 these muscles perform two very important actions",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "geniohyoid": {
+  "gray_name": "geniohyoideus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the mylohyoideus and anterior belly of the digastricus are supplied by the mjdohyoid branch of the inferior alveolar; the stylohyoideus and posterior belly of the digastricus, by the facial; the geniohyoideus, by the hj^poglossal. actions. \u2014 these muscles perform two very important actions",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "genioglossus": {
+  "gray_name": "genioglossus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the mylohyoideus and anterior belly of the digastricus are supplied by the mjdohyoid branch of the inferior alveolar; the stylohyoideus and posterior belly of the digastricus, by the facial; the geniohyoideus, by the hj^poglossal. actions. \u2014 these muscles perform two very important actions",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "hyoglossus": {
+  "gray_name": "hyoglossus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 ^the muscles of the tongue described above are supplied by the hypoglossal nerve. actions. \u2014 the movements of the tongue, altliough numerous and complicated, may be understood by carefully considering the direction of the fibers of its muscles. the genioglossi, by means of their posterior ",
+  "origin": "MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "sternothyroid": {
+  "gray_name": "sternothyreoideus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the infrahyoid muscles are supplied by branches from the first three cervical nerves. from the first two nerves the branch joins the hypoglossal trunk, runs with it some distance, and sends olt a branch to the thyreohyoideus; it then leaves the hypoglossal to form the descendens hypoglossi",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "platysma": {
+  "gray_name": "platysma",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions.\u2014 the mentahs raises and protrudes the lower hp, and at the same time wrinkles the skin of the chin, expressing doubt or disdain. the quadratus labii inferioris draws the lower lip directly downward and a little lateralward, as",
+  "origin": "NO KEY TERMS",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "inferior pharyngeal constrictor": {
+  "gray_name": "constrictor pharyngis inferior",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "PARTIAL",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "middle pharyngeal constrictor": {
+  "gray_name": "constrictor pharyngis medius",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the constrictores and salpingopharyngeus are supplied by branches from the pharjtigeal plexus, the constrictor inferior by additional branches from the external laryngeal and reetttfeftt-tterves, and the stylopharyngeus by the glossopharyngeal nerve. actions. \u2014 when d^iutition is about to ",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "palatopharyngeus": {
+  "gray_name": "pharyngopalatinus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the arteries suj)plying the tonsil are the dorsalis lingua; from the lingual, the ascending palatine and tonsillar from the external maxillary, the ascending pharyngeal from the external carotid, the descending palatine branch of the internal maxillary, and a twig from the small meningeal.",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "salpingopharyngeus": {
+  "gray_name": "salpingopharyngeus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the constrictores and salpingopharyngeus are supplied by branches from the pharjtigeal plexus, the constrictor inferior by additional branches from the external laryngeal and reetttfeftt-tterves, and the stylopharyngeus by the glossopharyngeal nerve. actions. \u2014 when d^iutition is about to ",
+  "origin": "NO KEY TERMS",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "uvular muscle": {
+  "gray_name": "musculus uvulae",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the tensor veli palatini is supplied by a branch from the otic ganglion; the remaining muscles of this group are in all probability supplied by the accessory nerve through the pharyngeal plexus.' actions.\u2014 during the first stage of deglutition, the bolus of food is driven back into the fau",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "tensor veli palatini": {
+  "gray_name": "tensor veli palatini",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the tensor veli palatini is supplied by a branch from the otic ganglion; the remaining muscles of this group are in all probability supplied by the accessory nerve through the pharyngeal plexus.' actions.\u2014 during the first stage of deglutition, the bolus of food is driven back into the fau",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "inferior oblique": {
+  "gray_name": "obliquus inferior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this group are supplied by the intercostal nerves. the diaphragm (fig. 391) is a dome-shaped musculofibrous septum which separates the thoracic from the abdominal cavity, its convex upper surface forming the floor of the former, and its concave under surface the roof of the ",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "inferior rectus": {
+  "gray_name": "rectus inferior",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the levator palpebrae superioris, obliquus inferior, and the recti superior, inferior, and medialis are supplied by the oculomotor nerve; the obhquus superior, by the trochlear nerve; the rectus laterahs, by the abducent nerve. actions. \u2014 the levator palpebr\u00a3s raises the upper eyeud, and i",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "lateral rectus": {
+  "gray_name": "rectus lateralis",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the cornea is a non- vascular structure; the capillary vessels ending in loops at its circumference are derived from the anterior ciharv arteries. lymphatic vessels have not yet been demonstrated in it, but are represented by the channels in which the bundles of nerves run; these channels ",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "medial rectus": {
+  "gray_name": "rectus medialis",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the levator palpebrae superioris, obliquus inferior, and the recti superior, inferior, and medialis are supplied by the oculomotor nerve; the obhquus superior, by the trochlear nerve; the rectus laterahs, by the abducent nerve. actions. \u2014 the levator palpebr\u00a3s raises the upper eyeud, and i",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "superior rectus": {
+  "gray_name": "rectus superior",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the levator palpebrae superioris, obliquus inferior, and the recti superior, inferior, and medialis are supplied by the oculomotor nerve; the obhquus superior, by the trochlear nerve; the rectus laterahs, by the abducent nerve. actions. \u2014 the levator palpebr\u00a3s raises the upper eyeud, and i",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "superior oblique": {
+  "gray_name": "obliquus superior",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the levator palpebrae superioris, obliquus inferior, and the recti superior, inferior, and medialis are supplied by the oculomotor nerve; the obhquus superior, by the trochlear nerve; the rectus laterahs, by the abducent nerve. actions. \u2014 the levator palpebr\u00a3s raises the upper eyeud, and i",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "external intercostal muscle": {
+  "gray_name": "intercostales externi",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this group are supplied by the intercostal nerves. the diaphragm (fig. 391) is a dome-shaped musculofibrous septum which separates the thoracic from the abdominal cavity, its convex upper surface forming the floor of the former, and its concave under surface the roof of the ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "internal intercostal muscle": {
+  "gray_name": "intercostales interni",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this group are supplied by the intercostal nerves. the diaphragm (fig. 391) is a dome-shaped musculofibrous septum which separates the thoracic from the abdominal cavity, its convex upper surface forming the floor of the former, and its concave under surface the roof of the ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "innermost intercostal muscle": {
+  "gray_name": "intercostales interni",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this group are supplied by the intercostal nerves. the diaphragm (fig. 391) is a dome-shaped musculofibrous septum which separates the thoracic from the abdominal cavity, its convex upper surface forming the floor of the former, and its concave under surface the roof of the ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO KEY TERMS"
+ },
+ "external oblique": {
+  "gray_name": "obliquus externus abdominis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "MATCH",
+  "insertion": "PARTIAL",
+  "action": "MATCH"
+ },
+ "serratus posterior inferior": {
+  "gray_name": "serratus posterior inferior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the splenii are supplied by the lateral branches of the posterior divisions of the middle and lower cervical nerves. actions. \u2014 the splenii of the two sides, acting together, draw the head directly backward. assisting the trapezius and semispinalis capitis; acting separately, they draw the",
+  "origin": "MATCH",
+  "insertion": "NO MATCH",
+  "action": "NO MATCH"
+ },
+ "set of levatores costarum breves": {
+  "gray_name": "levatores costarum",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this group are supplied by the intercostal nerves. the diaphragm (fig. 391) is a dome-shaped musculofibrous septum which separates the thoracic from the abdominal cavity, its convex upper surface forming the floor of the former, and its concave under surface the roof of the ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "set of levatores costarum longi": {
+  "gray_name": "levatores costarum",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this group are supplied by the intercostal nerves. the diaphragm (fig. 391) is a dome-shaped musculofibrous septum which separates the thoracic from the abdominal cavity, its convex upper surface forming the floor of the former, and its concave under surface the roof of the ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "iliocostalis cervicis": {
+  "gray_name": "iliocostalis cervicis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "iliocostalis lumborum": {
+  "gray_name": "iliocostalis lumborum",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "iliocostalis thoracis": {
+  "gray_name": "iliocostalis dorsi",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "longissimus capitis": {
+  "gray_name": "longissimus capitis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "PARTIAL",
+  "action": "MATCH"
+ },
+ "longissimus cervicis": {
+  "gray_name": "longissimus cervicis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "longissimus thoracis": {
+  "gray_name": "longissimus dorsi",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "spinalis": {
+  "gray_name": "spinalis dorsi",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "spinalis thoracis": {
+  "gray_name": "spinalis dorsi",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "semispinalis capitis": {
+  "gray_name": "semispinalis capitis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves.\u2014 the sternocleidomastoideus is supplied by the accessory nerve and branches from the anterior divisions of the second and third cervical nerves. actions.\u2014 when only one sternocleidomastoideus acts, it draws the head toward the shoulder of the same side, assisted by the splenius and the obhqu",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "semispinalis cervicis": {
+  "gray_name": "semispinalis cervicis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "semispinalis thoracis": {
+  "gray_name": "semispinalis dorsi",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "splenius capitis": {
+  "gray_name": "splenius capitis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the splenii are supplied by the lateral branches of the posterior divisions of the middle and lower cervical nerves. actions. \u2014 the splenii of the two sides, acting together, draw the head directly backward. assisting the trapezius and semispinalis capitis; acting separately, they draw the",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "splenius cervicis": {
+  "gray_name": "splenius cervicis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the splenii are supplied by the lateral branches of the posterior divisions of the middle and lower cervical nerves. actions. \u2014 the splenii of the two sides, acting together, draw the head directly backward. assisting the trapezius and semispinalis capitis; acting separately, they draw the",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "interspinalis thoracis": {
+  "gray_name": "interspinales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "set of interspinales cervicis": {
+  "gray_name": "interspinales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "set of interspinales lumborum": {
+  "gray_name": "interspinales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "set of anterior cervical intertransversarii": {
+  "gray_name": "intertransversarii",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "set of posterior cervical intertransversarii": {
+  "gray_name": "intertransversarii",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "lateral lumbar intertransversarius": {
+  "gray_name": "intertransversarii",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "medial lumbar intertransversarius": {
+  "gray_name": "intertransversarii",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "longus capitis": {
+  "gray_name": "longus capitis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the scaleni are supplied by branches from the second to the seventh cervical nerves. actions. \u2014 when the scaleni act from above, they elevate the first and second ribs, and are, therefore, inspiratory muscles. acting from below, they bend the vertebral column to one or other side; if the m",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "inferior oblique part of longus colli": {
+  "gray_name": "longus colli",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves.\u2014 the sternocleidomastoideus is supplied by the accessory nerve and branches from the anterior divisions of the second and third cervical nerves. actions.\u2014 when only one sternocleidomastoideus acts, it draws the head toward the shoulder of the same side, assisted by the splenius and the obhqu",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "superior oblique part of longus colli": {
+  "gray_name": "longus colli",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves.\u2014 the sternocleidomastoideus is supplied by the accessory nerve and branches from the anterior divisions of the second and third cervical nerves. actions.\u2014 when only one sternocleidomastoideus acts, it draws the head toward the shoulder of the same side, assisted by the splenius and the obhqu",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "vertical intermediate part of longus colli": {
+  "gray_name": "longus colli",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves.\u2014 the sternocleidomastoideus is supplied by the accessory nerve and branches from the anterior divisions of the second and third cervical nerves. actions.\u2014 when only one sternocleidomastoideus acts, it draws the head toward the shoulder of the same side, assisted by the splenius and the obhqu",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "rectus capitis anterior": {
+  "gray_name": "rectus capitis anterior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the scaleni are supplied by branches from the second to the seventh cervical nerves. actions. \u2014 when the scaleni act from above, they elevate the first and second ribs, and are, therefore, inspiratory muscles. acting from below, they bend the vertebral column to one or other side; if the m",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "rectus capitis lateralis": {
+  "gray_name": "rectus capitis lateralis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the scaleni are supplied by branches from the second to the seventh cervical nerves. actions. \u2014 when the scaleni act from above, they elevate the first and second ribs, and are, therefore, inspiratory muscles. acting from below, they bend the vertebral column to one or other side; if the m",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "rectus capitis posterior major": {
+  "gray_name": "rectus capitis posterior major",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "rectus capitis posterior minor": {
+  "gray_name": "rectus capitis posterior minor",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "obliquus capitis inferior": {
+  "gray_name": "obliquus capitis inferior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "obliquus capitis superior": {
+  "gray_name": "obliquus capitis superior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the deep muscles of the back and the suboccipital muscles are supplied by the posterior primary divisions of the spinal nerves. actions. \u2014 the sacrospinalis and its upward continuations and the spinales serve to maintain the vertebral column in the erect posture; they also serve to bend th",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "scalenus anterior": {
+  "gray_name": "scalenus anterior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the scaleni are supplied by branches from the second to the seventh cervical nerves. actions. \u2014 when the scaleni act from above, they elevate the first and second ribs, and are, therefore, inspiratory muscles. acting from below, they bend the vertebral column to one or other side; if the m",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "scalenus medius": {
+  "gray_name": "scalenus medius",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves.\u2014 the sternocleidomastoideus is supplied by the accessory nerve and branches from the anterior divisions of the second and third cervical nerves. actions.\u2014 when only one sternocleidomastoideus acts, it draws the head toward the shoulder of the same side, assisted by the splenius and the obhqu",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "scalenus posterior": {
+  "gray_name": "scalenus posterior",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the scaleni are supplied by branches from the second to the seventh cervical nerves. actions. \u2014 when the scaleni act from above, they elevate the first and second ribs, and are, therefore, inspiratory muscles. acting from below, they bend the vertebral column to one or other side; if the m",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "latissimus dorsi": {
+  "gray_name": "latissimus dorsi",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "PARTIAL",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "palmaris brevis": {
+  "gray_name": "palmaris brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the abductor bre\\ts, opponens, and lateral head of the flexor pollicis brevis are supplied b}' the sixth and seventh cervical nerves through the median nerve; the medial head of the flexor brevis, and the adductor, by the eighth cervical through the ulnar nerve. actions. \u2014 the abductor pou",
+  "origin": "NO KEY TERMS",
+  "insertion": "MATCH",
+  "action": "NO KEY TERMS"
+ },
+ "psoas minor": {
+  "gray_name": "psoas minor",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the psoas major is supplied by branches of the second and third lumbar nerve; the psoas minor by a branch of the first lumbar nerve; and the iliacus by branches of the second and third lumbar nerves through the femoral nerve. actions. \u2014 the psoas major, acting from above, flexes the thigh ",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "articularis genus": {
+  "gray_name": "articularis genus",
+  "found": false,
+  "chapter": "other chapter",
+  "nerve": "NOT FOUND",
+  "action": "NOT FOUND",
+  "origin": "NOT FOUND",
+  "insertion": "NOT FOUND"
+ },
+ "extensor digitorum brevis": {
+  "gray_name": "extensor digitorum brevis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 it is supplied by the deep peroneal nerve. actions. \u2014 the extensor digitorum brevis extends the phalanges of the four toes into which it is inserted, but in the great toe acts only on the first phalanx. the obhquity of its direction counteracts the oblique movement given to the toes by the",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "set of dorsal interossei of foot": {
+  "gray_name": "interossei dorsales",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the two lateral lumbricales are supplied by the sixth and seventh cervical nerves, through the third and fourth digital branches of the median nerve; the two medial lumbricales and au the interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerv",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "rectus abdominis": {
+  "gray_name": "rectus abdominis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 -the abdominal muscles are supplied by the lower intercostal nerves. the obliquus internus and transversus also receive filaments from the anterior branch of the iliohypogastric and sometimes from the iuoinguinal. the cremaster is supplied by the external spermatic branch of the genitofemo",
+  "origin": "PARTIAL",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "pyramidalis": {
+  "gray_name": "pyramidalis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 -the abdominal muscles are supplied by the lower intercostal nerves. the obliquus internus and transversus also receive filaments from the anterior branch of the iliohypogastric and sometimes from the iuoinguinal. the cremaster is supplied by the external spermatic branch of the genitofemo",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "internal oblique": {
+  "gray_name": "obliquus internus abdominis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "NO MATCH",
+  "insertion": "PARTIAL",
+  "action": "MATCH"
+ },
+ "transversus abdominis": {
+  "gray_name": "transversus abdominis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of this group are supplied by the intercostal nerves. the diaphragm (fig. 391) is a dome-shaped musculofibrous septum which separates the thoracic from the abdominal cavity, its convex upper surface forming the floor of the former, and its concave under surface the roof of the ",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "NO MATCH"
+ },
+ "quadratus lumborum": {
+  "gray_name": "quadratus lumborum",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 -the abdominal muscles are supplied by the lower intercostal nerves. the obliquus internus and transversus also receive filaments from the anterior branch of the iliohypogastric and sometimes from the iuoinguinal. the cremaster is supplied by the external spermatic branch of the genitofemo",
+  "origin": "NO MATCH",
+  "insertion": "PARTIAL",
+  "action": "MATCH"
+ },
+ "multifidus": {
+  "gray_name": "multifidus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the splenii are supplied by the lateral branches of the posterior divisions of the middle and lower cervical nerves. actions. \u2014 the splenii of the two sides, acting together, draw the head directly backward. assisting the trapezius and semispinalis capitis; acting separately, they draw the",
+  "origin": "PARTIAL",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "bulbospongiosus": {
+  "gray_name": "bulbocavernosus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "ischiocavernosus": {
+  "gray_name": "ischiocavernosus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "superficial transverse perineal": {
+  "gray_name": "transversus perinaei superficialis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "PARTIAL",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "deep transverse perineal": {
+  "gray_name": "transversus perinaei profundus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the trapezius is supplied by the accessory nerve, and by branches from the third and fourth cervical nerves; the latissimus dorsi by the sixth, seventh, and eighth cervical nerves through the thoracodorsal (long subscapular) nerve. the rhomboideus major (fig. 409) arises by tendinous fiber",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "external urethral sphincter": {
+  "gray_name": "sphincter urethrae membranaceae",
+  "found": false,
+  "chapter": "other chapter",
+  "nerve": "NOT FOUND",
+  "action": "NOT FOUND",
+  "origin": "NOT FOUND",
+  "insertion": "NOT FOUND"
+ },
+ "masseter": {
+  "gray_name": "masseter",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles in this group are all supplied by the facial nerve. actions. \u2014 the orbicularis oris in its ordinary action effects the direct closure of the hps; by its deep fibers, assisted by the oblique ones, it closely applies the lips to the alveolar arch. the superficial part, consisting",
+  "origin": "NO KEY TERMS",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "temporalis": {
+  "gray_name": "temporalis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles in this group are all supplied by the facial nerve. actions. \u2014 the orbicularis oris in its ordinary action effects the direct closure of the hps; by its deep fibers, assisted by the oblique ones, it closely applies the lips to the alveolar arch. the superficial part, consisting",
+  "origin": "MATCH",
+  "insertion": "PARTIAL",
+  "action": "MATCH"
+ },
+ "lateral pterygoid": {
+  "gray_name": "pterygoideus externus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of mastication are supplied by the mandibular nerve. actions. \u2014 the temporalis, masseter, and pterygoideus internus raise the mandible against the maxillae with great force. the pterygoideus externus assists in opening the mouth, but its main action is to draw forward the condy",
+  "origin": "PARTIAL",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "medial pterygoid": {
+  "gray_name": "pterygoideus internus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of mastication are supplied by the mandibular nerve. actions. \u2014 the temporalis, masseter, and pterygoideus internus raise the mandible against the maxillae with great force. the pterygoideus externus assists in opening the mouth, but its main action is to draw forward the condy",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "frontal belly of occipitofrontalis": {
+  "gray_name": "frontalis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the frontalis is supplied by the temporal branches of the facial nerve, and the occipitalis by the posterior auricular branch of the same nerve. actions. \u2014 the frontales raise the eyebrows and the skin over the root of the nose, and at the same time draw the scalp forward, throwing the int",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "occipital belly of occipitofrontalis": {
+  "gray_name": "occipitalis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the frontalis is supplied by the temporal branches of the facial nerve, and the occipitalis by the posterior auricular branch of the same nerve. actions. \u2014 the frontales raise the eyebrows and the skin over the root of the nose, and at the same time draw the scalp forward, throwing the int",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "orbicularis oculi": {
+  "gray_name": "orbicularis oculi",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the frontalis is supplied by the temporal branches of the facial nerve, and the occipitalis by the posterior auricular branch of the same nerve. actions. \u2014 the frontales raise the eyebrows and the skin over the root of the nose, and at the same time draw the scalp forward, throwing the int",
+  "origin": "NO MATCH",
+  "insertion": "NO MATCH",
+  "action": "MATCH"
+ },
+ "corrugator supercilii": {
+  "gray_name": "corrugator",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the frontalis is supplied by the temporal branches of the facial nerve, and the occipitalis by the posterior auricular branch of the same nerve. actions. \u2014 the frontales raise the eyebrows and the skin over the root of the nose, and at the same time draw the scalp forward, throwing the int",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "procerus": {
+  "gray_name": "procerus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of this group are supplied bj- the facial nerve. actions. \u2014 the procerus draws do\\\\ti the medial angle of the eyebrows and produces transverse wrinkles over the bridge of the nose. the two dilatatores enlarge the aperture of the nares. their action in ordinary breathing is ",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "nasalis": {
+  "gray_name": "nasalis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions. \u2014 the quadratus labii superioris is the proper elevator of the upper lip, carrying it at the same time a little forward. its angular head acts as a dilator of the naris; the infraorbital and zygomatic heads assist in forming t",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO MATCH"
+ },
+ "orbicularis oris": {
+  "gray_name": "orbicularis oris",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions. \u2014 the quadratus labii superioris is the proper elevator of the upper lip, carrying it at the same time a little forward. its angular head acts as a dilator of the naris; the infraorbital and zygomatic heads assist in forming t",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "NO MATCH"
+ },
+ "buccinator": {
+  "gray_name": "buccinator",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles in this group are all supplied by the facial nerve. actions. \u2014 the orbicularis oris in its ordinary action effects the direct closure of the hps; by its deep fibers, assisted by the oblique ones, it closely applies the lips to the alveolar arch. the superficial part, consisting",
+  "origin": "NO MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "zygomaticus major": {
+  "gray_name": "zygomaticus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions. \u2014 the quadratus labii superioris is the proper elevator of the upper lip, carrying it at the same time a little forward. its angular head acts as a dilator of the naris; the infraorbital and zygomatic heads assist in forming t",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "zygomaticus minor": {
+  "gray_name": "zygomatic head",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions. \u2014 the quadratus labii superioris is the proper elevator of the upper lip, carrying it at the same time a little forward. its angular head acts as a dilator of the naris; the infraorbital and zygomatic heads assist in forming t",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "levator labii superioris": {
+  "gray_name": "infraorbital head",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of this group are supplied bj- the facial nerve. actions. \u2014 the procerus draws do\\\\ti the medial angle of the eyebrows and produces transverse wrinkles over the bridge of the nose. the two dilatatores enlarge the aperture of the nares. their action in ordinary breathing is ",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "levator labii superioris alaeque nasi": {
+  "gray_name": "angular head",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 all the muscles of this group are supplied bj- the facial nerve. actions. \u2014 the procerus draws do\\\\ti the medial angle of the eyebrows and produces transverse wrinkles over the bridge of the nose. the two dilatatores enlarge the aperture of the nares. their action in ordinary breathing is ",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "levator anguli oris": {
+  "gray_name": "caninus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions. \u2014 the quadratus labii superioris is the proper elevator of the upper lip, carrying it at the same time a little forward. its angular head acts as a dilator of the naris; the infraorbital and zygomatic heads assist in forming t",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "risorius": {
+  "gray_name": "risorius",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles in this group are all supplied by the facial nerve. actions. \u2014 the orbicularis oris in its ordinary action effects the direct closure of the hps; by its deep fibers, assisted by the oblique ones, it closely applies the lips to the alveolar arch. the superficial part, consisting",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "depressor anguli oris": {
+  "gray_name": "triangularis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions. \u2014 the quadratus labii superioris is the proper elevator of the upper lip, carrying it at the same time a little forward. its angular head acts as a dilator of the naris; the infraorbital and zygomatic heads assist in forming t",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "depressor labii inferioris": {
+  "gray_name": "quadratus labii inferioris",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions. \u2014 the quadratus labii superioris is the proper elevator of the upper lip, carrying it at the same time a little forward. its angular head acts as a dilator of the naris; the infraorbital and zygomatic heads assist in forming t",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "mentalis": {
+  "gray_name": "mentalis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 this group of muscles is supplied by the facial nerve. actions. \u2014 the quadratus labii superioris is the proper elevator of the upper lip, carrying it at the same time a little forward. its angular head acts as a dilator of the naris; the infraorbital and zygomatic heads assist in forming t",
+  "origin": "NO MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "auricular muscles": {
+  "gray_name": "auricularis",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the muscles of mastication are supplied by the mandibular nerve. actions. \u2014 the temporalis, masseter, and pterygoideus internus raise the mandible against the maxillae with great force. the pterygoideus externus assists in opening the mouth, but its main action is to draw forward the condy",
+  "origin": "PARTIAL",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "styloglossus": {
+  "gray_name": "styloglossus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 ^the muscles of the tongue described above are supplied by the hypoglossal nerve. actions. \u2014 the movements of the tongue, altliough numerous and complicated, may be understood by carefully considering the direction of the fibers of its muscles. the genioglossi, by means of their posterior ",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "palatoglossus": {
+  "gray_name": "glossopalatinus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the arteries suj)plying the tonsil are the dorsalis lingua; from the lingual, the ascending palatine and tonsillar from the external maxillary, the ascending pharyngeal from the external carotid, the descending palatine branch of the internal maxillary, and a twig from the small meningeal.",
+  "origin": "MATCH",
+  "insertion": "NO MATCH",
+  "action": "NO MATCH"
+ },
+ "stapedius": {
+  "gray_name": "stapedius",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the arteries are six in number. two of them are larger than the others, viz., the tympanic branch of the internal maxillary, which supplies the tympanic membrane; the internal ear or labyrinth 1047 and the stylomastoid branch of the posterior auricular, which supplies the back part of the ",
+  "origin": "NO KEY TERMS",
+  "insertion": "NO KEY TERMS",
+  "action": "NO KEY TERMS"
+ },
+ "tensor tympani": {
+  "gray_name": "tensor tympani",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the arteries of the tympanic membrane are derived from the deep auricular branch of the internal maxillary, which ramifies beneath the cutaneous stratum; and from the stylomastoid branch of the posterior auricular, and tympanic branch of the internal maxillary, which are distributed on the",
+  "origin": "MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "straight part of cricothyroid": {
+  "gray_name": "cricothyreoideus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "oblique part of cricothyroid": {
+  "gray_name": "cricothyreoideus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "NO MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "posterior crico-arytenoid": {
+  "gray_name": "cricoarytaenoideus posterior",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "lateral crico-arytenoid": {
+  "gray_name": "cricoarytaenoideus lateralis",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "NO MATCH"
+ },
+ "transverse arytenoid": {
+  "gray_name": "arytaenoideus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "oblique arytenoid": {
+  "gray_name": "arytaenoideus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "thyro-arytenoid": {
+  "gray_name": "thyreoarytaenoideus",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ },
+ "vocalis": {
+  "gray_name": "vocalis",
+  "found": true,
+  "chapter": "other chapter",
+  "nerve": "MATCH",
+  "gray_nerve_text": "nerves. \u2014 the chief arteries of the larynx are the laryngeal branches derived from the superior and inferior thjtoid. the veins accompany the arteries; those accompanying the superior laryngeal artery join the superior thjtoid vein which opens into the internal jugular vein; while those accompanying",
+  "origin": "NO MATCH",
+  "insertion": "NO KEY TERMS",
+  "action": "MATCH"
+ },
+ "thyrohyoid": {
+  "gray_name": "thyreohyoideus",
+  "found": true,
+  "chapter": "myology",
+  "nerve": "NO MATCH",
+  "gray_nerve_text": "nerves. \u2014 the mylohyoideus and anterior belly of the digastricus are supplied by the mjdohyoid branch of the inferior alveolar; the stylohyoideus and posterior belly of the digastricus, by the facial; the geniohyoideus, by the hj^poglossal. actions. \u2014 these muscles perform two very important actions",
+  "origin": "MATCH",
+  "insertion": "MATCH",
+  "action": "MATCH"
+ }
+}
