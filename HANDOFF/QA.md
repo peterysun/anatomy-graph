@@ -31,3 +31,19 @@ Read the screen as a strict anatomy or neurology examiner would. For each findin
 3. Is a common exception or a frequent variant missing?
 
 Fix it, or add a one-line caveat in the UI. Record what you checked in CHANGELOG.
+
+## Extended checks
+The suite exercises deck fixtures, all built-in track exports, backup and restore, source eligibility, 20 structured teaching examples, draft case reproducibility, linked label centroids, three practice modes at two viewport sizes, pen events, keyboard help and an offline reload. Use CHROME to point at a local Chrome executable. Run HANDOFF/tests/perf.py with an optional path to another app root for a comparable localhost smoke test. Performance on a software rasterizer is not a hardware benchmark.
+
+### Rebuild source records
+Use a fresh cache folder outside the app root for each refresh. Use the NLM 1918 transcription linked in README. The scripts fetch public labels only and do not read browser storage.
+
+```sh
+python3 build/sources.py /tmp/anatomy-public
+curl -fLsS https://archive.org/download/101532328.nlm.nih.gov/101532328_djvu.txt -o /tmp/anatomy-public/gray.txt
+python3 build/gray_check.py /tmp/anatomy-public/gray.txt /tmp/anatomy-public/gray.json
+python3 build/audit.py /tmp/anatomy-public
+python3 HANDOFF/tests/run_all.py
+```
+
+Audit changes affect evidence.bin, graph.json and HANDOFF/review/conflicts.csv. Review changed source mappings, preserve any human review notes separately, and bump the service worker cache version before publishing. Case checklist generation is opt-in via WRITE_CASES=1. It replaces the draft CSV, so archive completed reviews first.

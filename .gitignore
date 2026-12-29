@@ -4,3 +4,5 @@ __pycache__/
 HANDOFF/tests/shots/
 __pycache__/
 *.pyc
+native/node_modules/
+native/www/

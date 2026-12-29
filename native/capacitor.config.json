@@ -1,0 +1,7 @@
+{
+  "appId":"io.github.peterysun.anatomygraph",
+  "appName":"Anatomy Graph",
+  "webDir":"www",
+  "backgroundColor":"#14110f",
+  "ios":{"contentInset":"automatic"}
+}

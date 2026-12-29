@@ -2,6 +2,8 @@
 
 Each item lists **why** it matters, the **simplest version that works**, and the **acceptance criteria** (all must pass).
 
+**Status, 28 Dec 2026.** Done: P0-0 (WebLLM and .apkg left out), P0-2, P1-3, P2-2, P2-1 except real-device testing. Built, waiting on human review: P0-1, P0-3. Built 29 Dec, waiting on human review: P1-1 skin maps, P1-2 joint movement. P3 needs Xcode.
+
 ---
 
 ## P0-0 · Bring your own notes and cards → the body teaches them  ★ top priority

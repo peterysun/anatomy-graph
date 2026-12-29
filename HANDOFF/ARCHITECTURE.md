@@ -1,25 +1,32 @@
 # Architecture
 
-A static PWA. `index.html` holds all UI, rendering and logic (about 790 lines, WebGL2, no libraries). Data files sit beside it. `build/` holds the Python scripts that produced the data (see "Build scripts" for what can be re-run).
+A static PWA. `index.html` holds the WebGL2 renderer and core simulator. Additional local scripts implement deck, localization, case review, slice controls and tablet features. Data files sit beside it. `build/` holds the Python scripts that produced the data (see "Build scripts" for what can be re-run).
 
 ## Run it
 ```
-cd app && python3 -m http.server 8765    # then open http://localhost:8765
+python3 -m http.server 8765    # then open http://localhost:8765
 ```
-GitHub Pages: push the `app/` contents to a repo root, then enable Pages on `main` / root. `.nojekyll` is already there.
+GitHub Pages: push the static site files to a repo root, then enable Pages on `main` / root. `.nojekyll` is already there.
 
 ## Files
 | file | size | loaded | what |
 |---|---|---|---|
-| index.html | 88 KB | start | everything: UI, WebGL renderer, graph logic, quiz, Neuro, Slices |
+| sense.js, skin.bin, body_maps.json | 1.9 MB | first use | skin zones, numb patches, skin map |
+| move.js, rig.bin | 0.1 MB | first use | joint poses and movement verdicts |
+| photos.js | small | start | handwriting: bands, cleanup, check screen |
+| exam.js | small | start | Examine the patient: result table, test value, debrief |
+| practical.js | small | start | Lab practical: station views, pins, answer marking |
+| ui.css, mona.woff2 | 0.1 MB | start | all styling, both lighting modes, one typeface |
+| shell.js | small | start | places, search, layers, direction ring, settings, practice home |
+| index.html | about 100 KB | start | core app: UI, WebGL renderer, graph logic, quiz, Neuro, Slices |
 | geom.bin | 10.9 MB gz | start | all body geometry (format below) |
 | parts.json | 226 KB | start | one record per part (1,158 parts) |
-| graph.json | 147 KB | start | knowledge graph: 251 muscles, 49 nerves, nerve parents |
+| graph.json | 218 KB | start | knowledge graph: 251 muscles, 49 nerves, nerve parents |
 | look.bin | 0.55 MB gz | start | baked per-vertex AO, fibre direction, tissue id |
 | arteries.json | 37 KB | start | muscle → arterial supply (151 muscles), artery → parent |
-| neuro.json / neuro.bin | 24 KB / 0.85 MB | Neuro tab | brain parts, sculpted cord, landmarks, root and cranial-nerve maps |
-| slices.json, ct.bin, lab.bin, photo_00..05.webp | 11 MB total | Slices tab | Visible Human cross-sections |
-| sw.js | 1 KB | — | offline cache (cache name `anatomygraph-v5`; slices cached on first use) |
+| neuro.json / neuro.bin | 24 KB / 0.85 MB | JSON at startup, binary on Neuro tab | brain parts, sculpted cord, landmarks, root and cranial-nerve maps |
+| slices.json, ct.bin, lab.bin, photo_00..05.webp | 11 MB total | metadata cached at install, images on Slices tab | Visible Human cross-sections |
+| sw.js | 1 KB | — | offline cache (cache name `scope-specific, see sw.js`; slices cached on first use) |
 
 ### geom.bin (gzip, little-endian)
 `u16 pos[nv*3]` (quantized: `mm = lo + pos/65535*sc`) · `i8 nor[nv*3]` (/127) · `u32 idx[ni]`. `nv`, `ni`, `lo`, `sc` are in parts.json.
@@ -64,6 +71,36 @@ They record exactly how each data file was made. Several read inputs that are **
 - 12 nerves are schematic tubes (small rami, phrenic, ansa cervicalis, subcostal, etc.).
 - The spinal cord is sculpted. Root levels are textbook ranges.
 - Arterial supply covers 151 of 251 muscles. Collaterals are only those listed.
-- 223 facts are AI-written and "needs review" (never quizzed). 465 are AI facts that match Gray's 1918 but have no human review yet.
+- 449 status entries are excluded from direct fact quizzes. 352 are AI keyword matches against Gray’s 1918 and need review.
 - Slices come from a different body than the 3D model (about 2 cm mapping error when a structure has no label).
 - Sensory deficits are text only. There are no dermatome maps yet.
+
+### Personal deck
+deck.js runs before the main script and uses the existing globals after startup. Deck.open builds an in-memory alias index from G, AJ, NJ and SJ. Deck.parse turns pasted or file text into personal cards. Deck.show dispatches to the original views. A separate localStorage key anatomygraph_deck_v1 and JSON backups contain {version:1,cards:[{front,back,schedule?}]}. Schedules use the graph Leitner intervals. Imports merge exact front/back pairs, retaining existing schedules. Links, comparisons and coverage are derived on each load. No AI or external importer. Neuro and slice binaries stay lazy. The first visit to each heavy view requires connectivity.
+
+### Field evidence
+muscles[m].audit[field] carries prior, sources[], agree and optionally gray, a key into gzip JSON evidence.bin. src maps record names to revision or entity links. Two named term matches can retain verified status. MATCH requires both a previous match and a reproduced 1918 match with passage. Other statuses are needs review. build/audit.py is the final graph writer. Reapply after regenerating the legacy graph. Never ship raw output from build_graph.py directly. The legacy graph scripts still depend on non-distributed upstream inputs. QA checks every eligible field and the exported answer set.
+
+### Reasoning and slices
+Localize.configs enumerates brain, cord, root, disc and peripheral candidates. Localize.predict returns signs and the part hit map. Localize.rank accepts sign keys, with ! for an explicit negative, and returns the top five. Variant settings invalidate the prediction cache. Cases.generate uses standard anatomy, removes duplicate findings, and orders distractors by overlap in modeled signs. Cases.open is a draft viewer only. The clinical cases and all individual answers need human review before introduction to graded decks.
+SliceTools.install attaches input and practice controls after renderSlices. SliceTools.project projects slice corners through SJ.affine and the same VP matrix as the WebGL model. It is an approximate registration overlay with no picking contribution.
+
+### Input, rendering and offline storage
+tablet.js derives a coarse triangle index buffer from quantized positions within each part. The renderer uses it only during wide-view drags. Close views, selection passes and resting frames retain the original index buffer. Pen strokes are temporary SVG overlays, cleared on navigation. sw.js v13 scopes the cache to this installation, reuses initial HTTP cache entries where available, and stores optional heavy assets after first use. build/stage.py copies the runtime files into a separate directory that can be served as static files.
+vascular.js derives an alternative parent map for a single scenario. The first arch opening is a model node, distinct from a distal trunk obstruction. The graph has vessel-level outputs for the arch and posterior cerebral artery, and changes in listed muscle supply where linked. Switching views clears the comparison. Standard geometry does not change.
+
+## Added after the first handoff
+- `deck.js` My deck. `tokens()` keeps text offsets; `scan(text)` returns every structure or sign with its place; `link(card)` adds links, intent and an agree/conflict/unchecked verdict. `ALIAS` = abbreviations, `SIGNS` = named signs and syndromes with their source page. Cards: `{front, back, schedule, course, loc, origin: rules|ai, quote}` in localStorage `anatomygraph_deck_v1`.
+- `notes.js` Class notes. `read(file)` → `split()` → `propose()` (rules) or `draftWith(model)` (AI) → review → `Deck.addLecture()`. `check()` is the grounding gate. `walk(ids)` plays cards on the body.
+- `vendor/` pdf.js 6.5.438 (Apache-2.0), loaded only for PDFs.
+- `localize.js`, `cases.js`, `slice-tools.js`, `tablet.js`, `vascular.js`: see CHANGELOG.
+- `neuro.json` `L.mroots`: root levels per muscle. `mRoots(m)` prefers it over the nerve's range.
+
+## Living body (December 2026)
+- **Flow tree** (`build/life.py`): Dijkstra over the artery meshes from the aortic root; loose pieces are hooked only to their named parent. Vertices get preorder numbers, so "downstream of here" is a range test in the vertex shader. Tissue vertices carry the number of the nearest vertex among the arteries that supply that tissue by name.
+- **Shape field** (`build/shape.py`, `shape.js`): a 54 x 30 x 116 grid of offsets sampled as a 3D texture by every mesh. `Shape.at()` is the same function on the CPU. Joint pivots go through it.
+- **Injury solver** (`ask.js`): a story becomes lost / kept movements and numb skin; each of the nerve sites and ten roots is simulated with `Move.state` and scored. Held-out stories live in `HANDOFF/tests/ask_*.json`.
+- **Needle** (`needle.js`): ray cast with per-part sphere culling. The lumbar site searches for the gap between spinous processes.
+- **Scan** (`scan.js`): everything is reordered to x to the patient's left, y to the back, z up. Checked by saving one phantom four ways and comparing hashes.
+- Source files for rebuilding (not in the repo): BodyParts3D atlas export, `ccf-releases` v2.0 `3d-vh-f-united.glb` and v1.4 `3d-vh-m-lung.glb`, MakeHuman `data/`.
+- Known limits: female muscles are refitted, not scanned; subclavian artery and anterior scalene relations are suppressed because the model's thin vessels disagree with anatomy there; collateral blood flow is not modelled.

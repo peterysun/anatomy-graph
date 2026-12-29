@@ -1,0 +1,273 @@
+ID,Status,Question,A,B,C,D,Key,Model source,Check side,Check level,Check ambiguity,Reviewer,Notes
+capsule-left--,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the right arm, right leg, right lower face (forehead spared), tongue (right half)
+Which simulated lesion best fits?",Left internal capsule,Left midbrain (cerebral peduncle),Left medulla (medial),Left pons (base),Left internal capsule,Anatomy Graph · simulate / describe / ROOTSIGN · capsule-left--,,,,,
+midbrain-left--,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the right arm, right leg, right lower face (forehead spared), tongue (right half)
+LMN weakness of the left eye down and out with ptosis (oculomotor)
+Which simulated lesion best fits?",Left internal capsule,Left medulla (medial),Left pons (base),Left midbrain (cerebral peduncle),Left midbrain (cerebral peduncle),Anatomy Graph · simulate / describe / ROOTSIGN · midbrain-left--,,,,,
+pons-left--,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the right arm, right leg, tongue (right half)
+LMN weakness of the whole left face, including the forehead, left eye cannot look outward (abducens)
+Crossed signs: cranial nerve palsy on the side of the lesion, body weakness on the opposite side
+Which simulated lesion best fits?",Left medulla (medial),Left internal capsule,Left pons (base),Left midbrain (cerebral peduncle),Left pons (base),Anatomy Graph · simulate / describe / ROOTSIGN · pons-left--,,,,,
+medulla-left--,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the right arm, right leg
+LMN weakness of the tongue (left half)
+Tongue deviates toward the lesion; body weakness on the opposite side (face spared)
+Which simulated lesion best fits?",Right half of the spinal cord at C5,Left medulla (medial),Left internal capsule,Left midbrain (cerebral peduncle),Left medulla (medial),Anatomy Graph · simulate / describe / ROOTSIGN · medulla-left--,,,,,
+cortex-left-leg-,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the right leg
+Which simulated lesion best fits?",Right half of the spinal cord at L3,Left motor cortex (leg area),Right half of the spinal cord at L1,Right half of the spinal cord at T10,Left motor cortex (leg area),Anatomy Graph · simulate / describe / ROOTSIGN · cortex-left-leg-,,,,,
+cortex-left-arm-,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the right arm
+Which simulated lesion best fits?",Left motor cortex (arm area),Right C8 nerve root,Right half of the spinal cord at C5,Left medulla (medial),Left motor cortex (arm area),Anatomy Graph · simulate / describe / ROOTSIGN · cortex-left-arm-,,,,,
+cortex-left-face-,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the right lower face (forehead spared), tongue (right half)
+Which simulated lesion best fits?",Left internal capsule,Left midbrain (cerebral peduncle),Right pons (base),Left motor cortex (face area),Left motor cortex (face area),Anatomy Graph · simulate / describe / ROOTSIGN · cortex-left-face-,,,,,
+capsule-right--,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the left arm, left leg, left lower face (forehead spared), tongue (left half)
+Which simulated lesion best fits?",Right midbrain (cerebral peduncle),Right medulla (medial),Right internal capsule,Right pons (base),Right internal capsule,Anatomy Graph · simulate / describe / ROOTSIGN · capsule-right--,,,,,
+midbrain-right--,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the left arm, left leg, left lower face (forehead spared), tongue (left half)
+LMN weakness of the right eye down and out with ptosis (oculomotor)
+Which simulated lesion best fits?",Right internal capsule,Right medulla (medial),Right midbrain (cerebral peduncle),Right pons (base),Right midbrain (cerebral peduncle),Anatomy Graph · simulate / describe / ROOTSIGN · midbrain-right--,,,,,
+pons-right--,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the left arm, left leg, tongue (left half)
+LMN weakness of the whole right face, including the forehead, right eye cannot look outward (abducens)
+Crossed signs: cranial nerve palsy on the side of the lesion, body weakness on the opposite side
+Which simulated lesion best fits?",Right medulla (medial),Right pons (base),Right internal capsule,Right midbrain (cerebral peduncle),Right pons (base),Anatomy Graph · simulate / describe / ROOTSIGN · pons-right--,,,,,
+medulla-right--,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the left arm, left leg
+LMN weakness of the tongue (right half)
+Tongue deviates toward the lesion; body weakness on the opposite side (face spared)
+Which simulated lesion best fits?",Right medulla (medial),Left half of the spinal cord at C5,Right internal capsule,Right midbrain (cerebral peduncle),Right medulla (medial),Anatomy Graph · simulate / describe / ROOTSIGN · medulla-right--,,,,,
+cortex-right-leg-,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the left leg
+Which simulated lesion best fits?",Left half of the spinal cord at L3,Left half of the spinal cord at L1,Left half of the spinal cord at T10,Right motor cortex (leg area),Right motor cortex (leg area),Anatomy Graph · simulate / describe / ROOTSIGN · cortex-right-leg-,,,,,
+cortex-right-arm-,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the left arm
+Which simulated lesion best fits?",Left C8 nerve root,Left half of the spinal cord at C5,Right medulla (medial),Right motor cortex (arm area),Right motor cortex (arm area),Anatomy Graph · simulate / describe / ROOTSIGN · cortex-right-arm-,,,,,
+cortex-right-face-,needs review,"A patient is examined for new focal weakness. The exam shows the following findings.
+UMN weakness of the left lower face (forehead spared), tongue (left half)
+Which simulated lesion best fits?",Right internal capsule,Right midbrain (cerebral peduncle),Right motor cortex (face area),Left pons (base),Right motor cortex (face area),Anatomy Graph · simulate / describe / ROOTSIGN · cortex-right-face-,,,,,
+complete---C5,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right arm, right leg
+UMN weakness of the left arm, left leg
+LMN weakness of the right arm
+LMN weakness of the left arm
+Muscles involved include clavicular part of pectoralis major, subclavius, acromial part of deltoid, clavicular part of deltoid, long head of biceps brachii…
+All sensation lost below C5 on both sides; bladder and bowel affected
+Which simulated lesion best fits?",Complete spinal cord lesion at C7,Complete spinal cord lesion at C5,Complete spinal cord lesion at T4,Complete spinal cord lesion at T6,Complete spinal cord lesion at C5,Anatomy Graph · simulate / describe / ROOTSIGN · complete---C5,,,,,
+hemi-left--C5,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the left arm, left leg
+LMN weakness of the left arm
+Muscles involved include clavicular part of pectoralis major, subclavius, acromial part of deltoid, clavicular part of deltoid, long head of biceps brachii…
+below the lesion, loss of vibration and position sense on the left and of pain and temperature on the right
+Which simulated lesion best fits?",Left half of the spinal cord at C5,Right medulla (medial),Left half of the spinal cord at C7,Right internal capsule,Left half of the spinal cord at C5,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-left--C5,,,,,
+hemi-right--C5,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right arm, right leg
+LMN weakness of the right arm
+Muscles involved include clavicular part of pectoralis major, subclavius, acromial part of deltoid, clavicular part of deltoid, long head of biceps brachii…
+below the lesion, loss of vibration and position sense on the right and of pain and temperature on the left
+Which simulated lesion best fits?",Right half of the spinal cord at C5,Left medulla (medial),Right half of the spinal cord at C7,Left internal capsule,Right half of the spinal cord at C5,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-right--C5,,,,,
+root-left--C5,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the left arm
+Muscles involved include clavicular part of pectoralis major, subclavius, acromial part of deltoid, clavicular part of deltoid, long head of biceps brachii…
+Left · biceps reflex reduced
+Left · numb over the lateral shoulder
+Which simulated lesion best fits?",Left C6 nerve root,Right motor cortex (arm area),Left half of the spinal cord at C5,Left C5 nerve root,Left C5 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-left--C5,,,,,
+root-right--C5,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the right arm
+Muscles involved include clavicular part of pectoralis major, subclavius, acromial part of deltoid, clavicular part of deltoid, long head of biceps brachii…
+Right · biceps reflex reduced
+Right · numb over the lateral shoulder
+Which simulated lesion best fits?",Right C6 nerve root,Left motor cortex (arm area),Right C5 nerve root,Right C7 nerve root,Right C5 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-right--C5,,,,,
+root-left--C6,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the left arm
+Muscles involved include supinator, clavicular part of pectoralis major, subclavius, acromial part of deltoid, clavicular part of deltoid…
+Left · brachioradialis (and biceps) reflex reduced
+Left · numb lateral forearm, thumb and index finger
+Which simulated lesion best fits?",Left C5 nerve root,Left C6 nerve root,Left C7 nerve root,Right motor cortex (arm area),Left C6 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-left--C6,,,,,
+root-right--C6,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the right arm
+Muscles involved include supinator, clavicular part of pectoralis major, subclavius, acromial part of deltoid, clavicular part of deltoid…
+Right · brachioradialis (and biceps) reflex reduced
+Right · numb lateral forearm, thumb and index finger
+Which simulated lesion best fits?",Right C5 nerve root,Right C6 nerve root,Right C7 nerve root,Left motor cortex (arm area),Right C6 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-right--C6,,,,,
+complete---C7,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right arm, right leg
+UMN weakness of the left arm, left leg
+LMN weakness of the right arm
+LMN weakness of the left arm
+Muscles involved include extensor carpi ulnaris, humeral head of pronator teres, abductor pollicis longus, extensor carpi radialis brevis, extensor carpi radialis longus…
+All sensation lost below C7 on both sides; bladder and bowel affected
+Which simulated lesion best fits?",Complete spinal cord lesion at C7,Complete spinal cord lesion at C5,Complete spinal cord lesion at T4,Complete spinal cord lesion at T6,Complete spinal cord lesion at C7,Anatomy Graph · simulate / describe / ROOTSIGN · complete---C7,,,,,
+hemi-left--C7,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the left arm, left leg
+LMN weakness of the left arm
+Muscles involved include extensor carpi ulnaris, humeral head of pronator teres, abductor pollicis longus, extensor carpi radialis brevis, extensor carpi radialis longus…
+below the lesion, loss of vibration and position sense on the left and of pain and temperature on the right
+Which simulated lesion best fits?",Left half of the spinal cord at C5,Right medulla (medial),Right internal capsule,Left half of the spinal cord at C7,Left half of the spinal cord at C7,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-left--C7,,,,,
+hemi-right--C7,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right arm, right leg
+LMN weakness of the right arm
+Muscles involved include extensor carpi ulnaris, humeral head of pronator teres, abductor pollicis longus, extensor carpi radialis brevis, extensor carpi radialis longus…
+below the lesion, loss of vibration and position sense on the right and of pain and temperature on the left
+Which simulated lesion best fits?",Right half of the spinal cord at C5,Left medulla (medial),Right half of the spinal cord at C7,Left internal capsule,Right half of the spinal cord at C7,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-right--C7,,,,,
+root-left--C7,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the left arm
+Muscles involved include extensor carpi ulnaris, humeral head of pronator teres, abductor pollicis longus, extensor carpi radialis brevis, extensor carpi radialis longus…
+Left · triceps reflex reduced
+Left · numb middle finger
+Which simulated lesion best fits?",Left C8 nerve root,Right motor cortex (arm area),Left C7 nerve root,Left C6 nerve root,Left C7 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-left--C7,,,,,
+root-right--C7,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the right arm
+Muscles involved include extensor carpi ulnaris, humeral head of pronator teres, abductor pollicis longus, extensor carpi radialis brevis, extensor carpi radialis longus…
+Right · triceps reflex reduced
+Right · numb middle finger
+Which simulated lesion best fits?",Right C8 nerve root,Right C7 nerve root,Right C6 nerve root,Left motor cortex (arm area),Right C7 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-right--C7,,,,,
+root-left--C8,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the left arm
+Muscles involved include pectoralis minor, abductor digiti minimi of hand, flexor pollicis brevis, flexor digiti minimi brevis of hand, extensor carpi ulnaris…
+Left · numb little finger and medial forearm
+Which simulated lesion best fits?",Left C8 nerve root,Left C7 nerve root,Right motor cortex (arm area),Left half of the spinal cord at C7,Left C8 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-left--C8,,,,,
+root-right--C8,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the right arm
+Muscles involved include pectoralis minor, abductor digiti minimi of hand, flexor pollicis brevis, flexor digiti minimi brevis of hand, extensor carpi ulnaris…
+Right · numb little finger and medial forearm
+Which simulated lesion best fits?",Right C7 nerve root,Left motor cortex (arm area),Right half of the spinal cord at C7,Right C8 nerve root,Right C8 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-right--C8,,,,,
+complete---T4,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+UMN weakness of the left leg
+LMN weakness of the right trunk muscles
+LMN weakness of the left trunk muscles
+Muscles involved include transversus thoracis, serratus posterior superior, external intercostal muscle, innermost intercostal muscle, internal intercostal muscle…
+All sensation lost below T4 on both sides; bladder and bowel affected
+Which simulated lesion best fits?",Complete spinal cord lesion at T6,Complete spinal cord lesion at T10,Complete spinal cord lesion at L1,Complete spinal cord lesion at T4,Complete spinal cord lesion at T4,Anatomy Graph · simulate / describe / ROOTSIGN · complete---T4,,,,,
+hemi-left--T4,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the left leg
+LMN weakness of the left trunk muscles
+Muscles involved include transversus thoracis, serratus posterior superior, external intercostal muscle, innermost intercostal muscle, internal intercostal muscle…
+below the lesion, loss of vibration and position sense on the left and of pain and temperature on the right
+Which simulated lesion best fits?",Left half of the spinal cord at T10,Left half of the spinal cord at L1,Left half of the spinal cord at T4,Left half of the spinal cord at L3,Left half of the spinal cord at T4,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-left--T4,,,,,
+hemi-right--T4,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+LMN weakness of the right trunk muscles
+Muscles involved include transversus thoracis, serratus posterior superior, external intercostal muscle, innermost intercostal muscle, internal intercostal muscle…
+below the lesion, loss of vibration and position sense on the right and of pain and temperature on the left
+Which simulated lesion best fits?",Right half of the spinal cord at T10,Right half of the spinal cord at T4,Right half of the spinal cord at L1,Right half of the spinal cord at L3,Right half of the spinal cord at T4,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-right--T4,,,,,
+complete---T6,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+UMN weakness of the left leg
+LMN weakness of the right trunk muscles
+LMN weakness of the left trunk muscles
+Muscles involved include transversus thoracis, serratus posterior superior, external intercostal muscle, innermost intercostal muscle, internal intercostal muscle…
+All sensation lost below T6 on both sides; bladder and bowel affected
+Which simulated lesion best fits?",Complete spinal cord lesion at T6,Complete spinal cord lesion at T4,Complete spinal cord lesion at T10,Complete spinal cord lesion at L1,Complete spinal cord lesion at T6,Anatomy Graph · simulate / describe / ROOTSIGN · complete---T6,,,,,
+complete---T10,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+UMN weakness of the left leg
+LMN weakness of the right trunk muscles
+LMN weakness of the left trunk muscles
+Muscles involved include serratus posterior inferior, external oblique, rectus abdominis, internal oblique, transversus abdominis…
+All sensation lost below T10 on both sides; bladder and bowel affected
+Which simulated lesion best fits?",Complete spinal cord lesion at T10,Complete spinal cord lesion at T4,Complete spinal cord lesion at T6,Complete spinal cord lesion at L1,Complete spinal cord lesion at T10,Anatomy Graph · simulate / describe / ROOTSIGN · complete---T10,,,,,
+hemi-left--T10,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the left leg
+LMN weakness of the left trunk muscles
+Muscles involved include serratus posterior inferior, external oblique, rectus abdominis, internal oblique, transversus abdominis…
+below the lesion, loss of vibration and position sense on the left and of pain and temperature on the right
+Which simulated lesion best fits?",Left half of the spinal cord at T4,Left half of the spinal cord at L1,Left half of the spinal cord at L3,Left half of the spinal cord at T10,Left half of the spinal cord at T10,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-left--T10,,,,,
+hemi-right--T10,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+LMN weakness of the right trunk muscles
+Muscles involved include serratus posterior inferior, external oblique, rectus abdominis, internal oblique, transversus abdominis…
+below the lesion, loss of vibration and position sense on the right and of pain and temperature on the left
+Which simulated lesion best fits?",Right half of the spinal cord at T4,Right half of the spinal cord at L1,Right half of the spinal cord at T10,Right half of the spinal cord at L3,Right half of the spinal cord at T10,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-right--T10,,,,,
+complete---L1,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+UMN weakness of the left leg
+LMN weakness of the right leg
+LMN weakness of the left leg
+Muscles involved include psoas minor, psoas major, lateral lumbar intertransversarius, lumbar rotator, iliocostalis lumborum…
+All sensation lost below L1 on both sides; bladder and bowel affected
+Which simulated lesion best fits?",Complete spinal cord lesion at L3,Complete spinal cord lesion at L1,Complete spinal cord lesion at T10,Complete spinal cord lesion at T4,Complete spinal cord lesion at L1,Anatomy Graph · simulate / describe / ROOTSIGN · complete---L1,,,,,
+hemi-left--L1,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the left leg
+LMN weakness of the left leg
+Muscles involved include psoas minor, psoas major, lateral lumbar intertransversarius, lumbar rotator, iliocostalis lumborum…
+below the lesion, loss of vibration and position sense on the left and of pain and temperature on the right
+Which simulated lesion best fits?",Left half of the spinal cord at L3,Left half of the spinal cord at L1,Left half of the spinal cord at T10,Left half of the spinal cord at T4,Left half of the spinal cord at L1,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-left--L1,,,,,
+hemi-right--L1,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+LMN weakness of the right leg
+Muscles involved include psoas minor, psoas major, lateral lumbar intertransversarius, lumbar rotator, iliocostalis lumborum…
+below the lesion, loss of vibration and position sense on the right and of pain and temperature on the left
+Which simulated lesion best fits?",Right half of the spinal cord at L1,Right half of the spinal cord at L3,Right half of the spinal cord at T10,Right half of the spinal cord at T4,Right half of the spinal cord at L1,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-right--L1,,,,,
+complete---L3,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+UMN weakness of the left leg
+LMN weakness of the right leg
+LMN weakness of the left leg
+Muscles involved include gracilis, iliacus, obturator externus, pectineus, sartorius…
+All sensation lost below L3 on both sides; bladder and bowel affected
+Which simulated lesion best fits?",Complete spinal cord lesion at L1,Complete spinal cord lesion at T10,Complete spinal cord lesion at T4,Complete spinal cord lesion at L3,Complete spinal cord lesion at L3,Anatomy Graph · simulate / describe / ROOTSIGN · complete---L3,,,,,
+hemi-left--L3,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the left leg
+LMN weakness of the left leg
+Muscles involved include gracilis, iliacus, obturator externus, pectineus, sartorius…
+below the lesion, loss of vibration and position sense on the left and of pain and temperature on the right
+Which simulated lesion best fits?",Left half of the spinal cord at L1,Left half of the spinal cord at T10,Left half of the spinal cord at L3,Left half of the spinal cord at T4,Left half of the spinal cord at L3,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-left--L3,,,,,
+hemi-right--L3,needs review,"A patient is being assessed after a spinal injury. The exam shows the following findings.
+UMN weakness of the right leg
+LMN weakness of the right leg
+Muscles involved include gracilis, iliacus, obturator externus, pectineus, sartorius…
+below the lesion, loss of vibration and position sense on the right and of pain and temperature on the left
+Which simulated lesion best fits?",Right half of the spinal cord at L1,Right half of the spinal cord at T10,Right half of the spinal cord at L3,Right half of the spinal cord at T4,Right half of the spinal cord at L3,Anatomy Graph · simulate / describe / ROOTSIGN · hemi-right--L3,,,,,
+root-left--L3,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the left leg
+Muscles involved include gracilis, iliacus, obturator externus, pectineus, sartorius…
+Left · patellar reflex may be reduced
+Left · numb anterior thigh to the knee
+Which simulated lesion best fits?",Left L4 nerve root,Left L3 nerve root,Left half of the spinal cord at L3,Left half of the spinal cord at L1,Left L3 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-left--L3,,,,,
+root-right--L3,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the right leg
+Muscles involved include gracilis, iliacus, obturator externus, pectineus, sartorius…
+Right · patellar reflex may be reduced
+Right · numb anterior thigh to the knee
+Which simulated lesion best fits?",Right L3 nerve root,Right L4 nerve root,Right half of the spinal cord at L3,Right half of the spinal cord at L1,Right L3 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-right--L3,,,,,
+root-left--L4,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the left leg
+Muscles involved include obturator externus, tibialis anterior, tibialis posterior, adductor brevis, adductor longus…
+Left · patellar (knee) reflex reduced
+Left · numb medial leg to the medial ankle
+Which simulated lesion best fits?",Left L3 nerve root,Left half of the spinal cord at L3,Left half of the spinal cord at L1,Left L4 nerve root,Left L4 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-left--L4,,,,,
+root-right--L4,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the right leg
+Muscles involved include obturator externus, tibialis anterior, tibialis posterior, adductor brevis, adductor longus…
+Right · patellar (knee) reflex reduced
+Right · numb medial leg to the medial ankle
+Which simulated lesion best fits?",Right L3 nerve root,Right half of the spinal cord at L3,Right half of the spinal cord at L1,Right L4 nerve root,Right L4 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-right--L4,,,,,
+root-left--L5,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the left leg
+Muscles involved include extensor digitorum longus, extensor hallucis brevis, extensor hallucis longus, fibularis brevis, fibularis longus…
+Left · numb dorsum of the foot and big toe
+Which simulated lesion best fits?",Left S1 nerve root,Left half of the spinal cord at L3,Left L5 nerve root,Right motor cortex (leg area),Left L5 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-left--L5,,,,,
+root-right--L5,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the right leg
+Muscles involved include extensor digitorum longus, extensor hallucis brevis, extensor hallucis longus, fibularis brevis, fibularis longus…
+Right · numb dorsum of the foot and big toe
+Which simulated lesion best fits?",Right S1 nerve root,Right L5 nerve root,Right half of the spinal cord at L3,Left motor cortex (leg area),Right L5 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-right--L5,,,,,
+root-left--S1,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the left leg
+Muscles involved include lateral head of gastrocnemius, medial head of gastrocnemius, extensor digitorum longus, extensor hallucis brevis, extensor hallucis longus…
+Left · Achilles (ankle) reflex reduced
+Left · numb lateral foot and sole
+Which simulated lesion best fits?",Left S1 nerve root,Right motor cortex (leg area),Left half of the spinal cord at L3,Left half of the spinal cord at L1,Left S1 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-left--S1,,,,,
+root-right--S1,needs review,"A patient reports radiating limb symptoms. The exam shows the following findings.
+LMN weakness of the right leg
+Muscles involved include lateral head of gastrocnemius, medial head of gastrocnemius, extensor digitorum longus, extensor hallucis brevis, extensor hallucis longus…
+Right · Achilles (ankle) reflex reduced
+Right · numb lateral foot and sole
+Which simulated lesion best fits?",Right S1 nerve root,Left motor cortex (leg area),Right half of the spinal cord at L3,Right half of the spinal cord at L1,Right S1 nerve root,Anatomy Graph · simulate / describe / ROOTSIGN · root-right--S1,,,,,

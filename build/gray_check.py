@@ -3,11 +3,12 @@
 # paragraph, then test whether our nerve / bones / movement words appear there.
 # Verdicts are deliberately conservative: anything not clearly matched goes to human review.
 import re, json, sys
-sys.path.insert(0, '/home/claude/studyapp/build')
+from pathlib import Path
+if len(sys.argv)!=3: raise SystemExit('Usage: gray_check.py OCR.txt output.json')
 from ai_facts import F, F2, GRAY_SYN
 ALL = {**F, **F2}
 
-raw = open('/home/claude/graphaudit/grays_n.txt', encoding='utf-8', errors='ignore').read()
+raw = open(sys.argv[1], encoding='utf-8', errors='ignore').read()
 T = re.sub(r'\s+', ' ', raw.lower().replace('æ', 'ae').replace('ǣ', 'ae'))
 T = T.replace('suppued', 'supplied').replace('supphed', 'supplied').replace('supplled', 'supplied').replace('suppHed'.lower(), 'supplied')
 a = T.find('nerves. — the frontalis') - 20000   # start of Myology body text (after the contents pages)
@@ -100,8 +101,9 @@ for m, (region, nerves, branch, action, origin, insertion) in ALL.items():
     mv = [w for w in MOVES if w in action.lower()]
     got = [w for w in mv if has(ap + desc, w)]
     rec['action'] = 'MATCH' if mv and got else ('NO KEY TERMS' if not mv else 'NO MATCH')
+    rec['passages']={'nerve':np_,'origin':desc,'insertion':desc,'action':ap+' '+desc}
     out[m] = rec
-json.dump(out, open('/home/claude/studyapp/build/gray_check.json', 'w'), indent=1)
+json.dump(out, open(sys.argv[2], 'w'), indent=1)
 from collections import Counter
 for f in ('nerve', 'origin', 'insertion', 'action'): print(f, dict(Counter(r[f] for r in out.values())))
 print('not found:', [m for m, r in out.items() if not r['found']])

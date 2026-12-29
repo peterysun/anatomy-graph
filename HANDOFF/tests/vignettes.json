@@ -1,0 +1,195 @@
+[
+  {
+    "case": "Left ptosis with a third nerve palsy and right leg spasticity.",
+    "expected": "Left midbrain",
+    "signs": [
+      "left III",
+      "right leg UMN"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK559158/"
+  },
+  {
+    "case": "Right oculomotor deficit accompanying pyramidal weakness of the left arm and leg.",
+    "expected": "Right midbrain",
+    "signs": [
+      "right III",
+      "left arm UMN",
+      "left leg UMN"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK559158/"
+  },
+  {
+    "case": "The whole right face is weak. The left arm has an upper motor neuron deficit.",
+    "expected": "Right pons",
+    "signs": [
+      "right VII",
+      "left arm UMN"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK532907/"
+  },
+  {
+    "case": "Loss of left eye abduction and left peripheral facial weakness with a spastic right leg.",
+    "expected": "Left pons",
+    "signs": [
+      "left VI",
+      "left VII",
+      "right leg UMN"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK532907/"
+  },
+  {
+    "case": "Right hypoglossal palsy with left arm pyramidal signs and preserved facial movement.",
+    "expected": "Right medulla",
+    "signs": [
+      "right XII",
+      "left arm UMN",
+      "!left VII"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK560590/"
+  },
+  {
+    "case": "Tongue deviates left with left-sided wasting. Right arm and leg show pyramidal weakness.",
+    "expected": "Left medulla",
+    "signs": [
+      "left XII",
+      "right arm UMN",
+      "right leg UMN"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK560590/"
+  },
+  {
+    "case": "Known T10 cord injury. Right leg spasticity and impaired joint position with reduced pain perception on the left.",
+    "expected": "Right half of the spinal cord at T10",
+    "signs": [
+      "level T10",
+      "right leg UMN",
+      "right position",
+      "left pain"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK538135/"
+  },
+  {
+    "case": "After injury at C6, the left leg is spastic and right-sided temperature sensation is impaired below the injury.",
+    "expected": "Left half of the spinal cord at C6",
+    "signs": [
+      "level C6",
+      "left leg UMN",
+      "right pain"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK538135/"
+  },
+  {
+    "case": "T6 injury with reduced vibration on the left and reduced pain on the right below the injury.",
+    "expected": "Left half of the spinal cord at T6",
+    "signs": [
+      "level T6",
+      "left position",
+      "right pain"
+    ],
+    "src": "https://www.ncbi.nlm.nih.gov/books/NBK538135/"
+  },
+  {
+    "case": "Right outer shoulder numbness and a diminished biceps reflex.",
+    "expected": "Right C5 nerve root",
+    "signs": [
+      "right lateral shoulder",
+      "right biceps reflex"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/nerve-root-disorders"
+  },
+  {
+    "case": "Left thumb paresthesia accompanies a weak brachioradialis reflex.",
+    "expected": "Left C6 nerve root",
+    "signs": [
+      "left thumb",
+      "left brachioradialis reflex"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/nerve-root-disorders"
+  },
+  {
+    "case": "Diminished triceps jerk and middle-finger sensory loss on the right.",
+    "expected": "Right C7 nerve root",
+    "signs": [
+      "right triceps reflex",
+      "right middle finger"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/nerve-root-disorders"
+  },
+  {
+    "case": "Radiating symptoms reach the left little finger and medial forearm.",
+    "expected": "Left C8 nerve root",
+    "signs": [
+      "left little finger",
+      "left medial forearm"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/nerve-root-disorders"
+  },
+  {
+    "case": "Reduced sensation at the right medial ankle with a depressed patellar reflex.",
+    "expected": "Right L4 nerve root",
+    "signs": [
+      "right medial ankle",
+      "right patellar reflex"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/nerve-root-disorders"
+  },
+  {
+    "case": "Left great toe and dorsal foot numbness with weak tibialis posterior.",
+    "expected": "Left L5 nerve root",
+    "signs": [
+      "left big toe",
+      "left dorsum of foot",
+      "left muscle tibialis posterior"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/nerve-root-disorders"
+  },
+  {
+    "case": "Right lateral foot numbness with a depressed ankle jerk.",
+    "expected": "Right S1 nerve root",
+    "signs": [
+      "right lateral foot",
+      "right Achilles reflex"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/nerve-root-disorders"
+  },
+  {
+    "case": "Left ankle jerk reduced with altered sensation along the outer foot and sole.",
+    "expected": "Left S1 nerve root",
+    "signs": [
+      "left Achilles reflex",
+      "left lateral foot",
+      "left sole"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/nerve-root-disorders"
+  },
+  {
+    "case": "After sitting cross-legged, left dorsiflexion and eversion are weak while inversion is spared.",
+    "expected": "Left common fibular nerve",
+    "signs": [
+      "left muscle tibialis anterior",
+      "left muscle fibularis longus",
+      "!left muscle tibialis posterior"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/mononeuropathies"
+  },
+  {
+    "case": "Right wrist and finger extension are impaired with preserved wrist flexion on the radial side.",
+    "expected": "Right radial nerve",
+    "signs": [
+      "right muscle extensor carpi radialis longus",
+      "right muscle extensor digitorum",
+      "!right muscle flexor carpi radialis"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/mononeuropathies"
+  },
+  {
+    "case": "After elbow compression, left finger abduction and little finger opposition are weak. Thumb opposition is preserved.",
+    "expected": "Left ulnar nerve",
+    "signs": [
+      "left muscle set of dorsal interossei of hand",
+      "left muscle opponens digiti minimi of hand",
+      "!left muscle opponens pollicis"
+    ],
+    "src": "https://www.msdmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/mononeuropathies"
+  }
+]
