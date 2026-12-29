@@ -85,3 +85,6 @@ Facts come from books; wording does not. Each fact is written in the app's own w
 
 ## The node map stays local
 Never draw the whole graph: it becomes a hairball. Connections shows one structure and its direct links from data the app already holds (nerve and artery supply, injury levels, the student's cards). It adds no medical facts. The 3D body stays primary, and the nodes are pinned to it. The heatmap is one score (`mastery`) shown on the body, on the nodes and on the Progress page.
+
+## Conditions
+Only conditions that start at a part the 3D body already has. Every line is written in our own words from a linked page that was read, and StatPearls text is never copied. No treatment or doses. A clue in the test must never name the answer. No clinician has reviewed them: HANDOFF/review/conditions.csv is the sheet for that.

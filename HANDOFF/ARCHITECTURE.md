@@ -134,3 +134,4 @@ Run the default suite as in AGENTS.md. The extra environment variable `METAL=1` 
 
 ## Connections
 `connect.js` owns the `connect` view and the `#conn` SVG. `links(at)` returns two columns, `spot(x)` a point on the right side of the model, `know(x)` the heatmap score. `frame()` runs in each drawn frame so lines follow the body. `S.memo[name]` holds personal notes, `S.heat` the color switch. `quizGroup(cards, at)` in index.html runs a short quiz and returns to the view.
+`conditions.js` is data only. In Connect a condition is a node of kind `disease`; `alive()` switches the living body on for the ones with `life`, `mask(p)` hides what would cover them, and `S.dis[name]` keeps test results (box 0 to 3).

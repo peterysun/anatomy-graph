@@ -863,6 +863,38 @@ async def check_astra_grounding(pg):
 
 
 
+async def check_conditions(pg):
+    """Every condition points at parts that exist, on the right side, and the test records what was answered."""
+    keep=await pg.evaluate("JSON.stringify([S.dis??null,S.heat??null])")
+    await pg.evaluate("()=>{S.dis={};S.heat=false;setView('explore')}");await pg.click('#exIll');await pg.wait_for_selector('[data-ill]')
+    names=await pg.evaluate("CONDITIONS.map(d=>d.n)");assert len(names)==len(set(names))==await pg.locator('[data-ill]').count()>=10
+    await pg.evaluate("Promise.all([Life.load(),loadNeuro()])")
+    bad=await pg.evaluate("""()=>{const o=[];for(const d of CONDITIONS){if(d.how.length!==3||!d.find.length||!d.apart||!d.s.length||d.s.some(([,u])=>!/^https:\\/\\/www\\.ncbi\\.nlm\\.nih\\.gov\\/books\\/NBK\\d+\\/$/.test(u)))o.push([d.n,'text']);
+      const L=Connect.links({kind:'disease',name:d.n});for(const x of[...L.left,...L.right]){const q=Connect.spot(x);if(!q)o.push([d.n,x.name,'no place on the body']);if(x.kind==='muscle'&&(!M()[x.name]||q?.[0]>15))o.push([d.n,x.name]);
+        if(x.kind==='injury'&&!Injury.SITES[x.name.split('|')[0]]?.[+x.name.split('|')[1]])o.push([d.n,x.name])}
+      // a muscle listed under a nerve problem must be lost when that nerve is cut there
+      for(const w of L.left)if(w.kind==='injury'){const[n,k]=w.name.split('|'),s=Injury.SITES[n][+k];for(const x of L.right)if(!musclesOf(n).includes(x.name)||s.spare==='all'||s.spare.includes(x.name))o.push([d.n,x.name,'not weakened by this injury'])}
+      const w=d.life?.block;if(w&&!Life.part(w)?.cut)o.push([d.n,w,'cannot be blocked'])}return o}""");assert not bad,bad
+    # the blockage is the app's own blood simulation, so it has to reach the parts named
+    r=await pg.evaluate("""()=>{const o={};for(const d of CONDITIONS)if(d.life?.block){Life.block(d.life.block);const E=Life.effects();for(const[k,n]of d.h)if(k==='brain')o[n]=E.brain.some(x=>x[0]===n);else if(k==='organ'&&Life.part(n)?.cut)o[n]=E.vessels.some(p=>p.n===n);}Life.cuts=[];return o}""")
+    assert len(r)>=8 and all(r.values()),r
+    await pg.evaluate("Connect.open('disease','heart attack, front wall')");await pg.wait_for_selector('#cnMemo');await pg.wait_for_timeout(1200)
+    assert await pg.evaluate("Life.on&&Life.cuts.length===1&&Connect.nodes.length===4");await pg.screenshot(path=str(SHOTS/'conditions-heart.png'))
+    # leaving puts the body back
+    await pg.click('#cnDone');assert await pg.evaluate("view==='explore'&&!Life.on&&!Life.cuts.length&&!HLB.size")
+    # from a nerve to its condition and back
+    await pg.evaluate("Connect.open('nerve','median nerve')");await pg.wait_for_timeout(600);await pg.locator('#conn g[aria-label^="Condition: Carpal"] rect').click();await pg.wait_for_timeout(500)
+    assert await pg.inner_text('#cnName')=='Carpal tunnel syndrome';await pg.click('#cnBack');assert await pg.inner_text('#cnName')=='Median nerve'
+    # the test: nothing on the body gives the answer away, one right and one wrong are both recorded
+    await pg.evaluate("Connect.test()")
+    for want in(True,False):
+        f=await pg.inner_text('.steps');d=await pg.evaluate("f=>CONDITIONS.find(d=>f.includes(d.find[0]))",f);assert not await pg.evaluate("Connect.nodes.length||Life.on")
+        opts=await pg.locator('#cnOpts button').all_inner_texts();assert len(set(opts))==4 and d['a'] in opts
+        await pg.locator('#cnOpts button').nth(opts.index(d['a']) if want else next(i for i,x in enumerate(opts) if x!=d['a'])).click()
+        assert await pg.evaluate("n=>S.dis[n].box",d['n'])==(1 if want else 0);await pg.wait_for_function("Connect.nodes.length>0",timeout=20000);await pg.click('#cnNext')
+    await pg.click('#cnAll');assert await pg.evaluate("[...document.querySelectorAll('[data-ill] i')].filter(i=>i.style.background!=='rgb(169, 174, 171)').length")==2
+    await pg.evaluate("k=>{[S.dis,S.heat]=JSON.parse(k);S.dis??={};save();setView('explore')}",keep)
+
 async def check_connections(pg):
     """One structure, its real links, each pinned to its own place on the right side of the body."""
     import json
