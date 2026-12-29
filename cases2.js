@@ -25,9 +25,13 @@ const Quick=(()=>{
   function draw(){const s=ST();if(!c){panel.innerHTML='<h2>Quick cases</h2><p>No case could be made. Try again.</p>';return}
     panel.innerHTML=`<h2>Quick cases</h2><p class="note">${s.n?s.right+' of '+s.n+' right':'A new patient every time'}</p><p class="big">${esc(c.text)}</p><p>Where is the injury?</p>${c.opts.map((o,i)=>`<button class="btn opt" data-qo="${i}">${esc(o.label)}</button>`).join('')}<div id="fb"></div>`;
     panel.querySelectorAll('[data-qo]').forEach(b=>b.onclick=()=>answer(+b.dataset.qo))}
-  function answer(i){if(c.done)return;c.done=true;const o=c.opts[i],ok=o===c.me,s=ST(),r=s.by[c.x.id]??={right:0,wrong:0};s.n++;if(ok){s.right++;r.right++}else r.wrong++;save();
+  function record(id,ok){const s=ST(),r=s.by[id]??={right:0,wrong:0};s.n++;if(ok){s.right++;r.right++}else r.wrong++}
+  function answer(i){if(c.done)return;c.done=true;record(c.x.id,c.opts[i]===c.me);save();feedback(i)}
+  function feedback(i){const o=c.opts[i],ok=o===c.me;
     panel.querySelectorAll('[data-qo]').forEach((b,k)=>{if(c.opts[k]===c.me)b.classList.add('right');else if(k===i)b.classList.add('wrong')});
     const sp=!ok&&Ask.splitter(c.me,o);$('fb').innerHTML=`<p style="color:var(--${ok?'good':'bad'})">${ok?'Correct.':'Not quite.'}</p><p>${esc(c.x.s.tell)}</p>${!ok&&o.miss.length?`<p class="note">${esc(o.label)} ${esc(o.miss[0])}.</p>`:''}${sp?`<div class="ref"><b>The test that separates them:</b> ask the patient to ${esc(sp[0])}. Failing points to: ${esc(sp[1])}.</div>`:''}<p class="note">Typical cause: ${esc(c.x.s.cause)}.</p><div class="row"><button class="btn primary" id="qNext">Next case</button><button class="btn" id="qSee">See it on the body</button></div>`;$('qNext').onclick=()=>next();$('qSee').onclick=()=>Ask.openCand(c.me);
-    const hit=musclesOf(c.x.n);Injury.choose(c.x.n,c.x.k);const L=hit.filter(m=>!Injury.spared(m,c.x.n));Injury.choose(null);setXray(L,[c.x.n]);paint=m=>L.includes(m)?BAD:DIM;recolor();const m0=L[0]||hit[0];if(m0)focusMuscle(m0);$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}
-  return{zone,open,make,next,get cur(){return c}}
+    $('qSee').insertAdjacentHTML('afterend','<button class="btn" id="caseCompare">Compare predictions</button>');
+    $('caseCompare').onclick=()=>Contrast.open(c.me,ok?c.wrong[0]:o,()=>{draw();feedback(i)});
+    Contrast.paint(c.me,Contrast.affected(c.me));$('fb').scrollIntoView({block:'nearest',behavior:'smooth'})}
+  return{zone,record,open,make,next,get cur(){return c}}
 })();

@@ -12,7 +12,7 @@ const Shell=(()=>{
   const SEG={
     explore:[['body','Body',()=>setView('explore')],['inside','Organs',()=>setView('inside')],['skin','Skin',()=>{if(view!=='explore')setView('explore');Skin.openMap()}],['move','Joints',()=>{Injury.choose(null);setView('move')}],['slices','Slices',()=>setView('slices')]],
     injure:[['nerve','Nerve',()=>cutTo('nerve')],['artery','Artery',()=>cutTo('artery')],['neuro','Brain and cord',()=>setView('neuro')]]};
-  const place=()=>['explore','move','slices','inside'].includes(view)?'explore':['clinic','needle','scan','injury'].includes(view)?'clinic':['cut','neuro'].includes(view)?'injure':view==='deck'?'notes':'practice';
+  const place=()=>['explore','move','slices','inside'].includes(view)?'explore':['clinic','needle','scan','injury','compare'].includes(view)?'clinic':['cut','neuro'].includes(view)?'injure':view==='deck'?'notes':'practice';
   const tab=()=>view==='explore'?(Skin.isMap()?'skin':'body'):view==='cut'?cutMode:view;
   function sync(){                                   // called whenever the panel changes; does work only when the place or tab did
     const p=place(),t=tab(),k=p+t+(panel.classList.contains('expanded')?1:0);drawLayers();if(k===key)return;key=k;last[p]=t;
@@ -79,11 +79,11 @@ const Shell=(()=>{
     const keep=region;region='all';const due=dueCards().length;region=keep;const seen=Object.keys(M()).filter(m=>mastery(m)!==null).length,tot=Object.values(S.cards).reduce((a,r)=>a+r.seen,0),right=Object.values(S.cards).reduce((a,r)=>a+r.right,0),x=S.exam,l=(S.practical||[]).at(-1);
     const mine=Deck.list().length,mdue=Deck.list().filter(c=>!c.schedule||c.schedule.due<=today()).length;
     const go=(id,ic,t,d,e='')=>`<button class="go" id="${id}"><span class="ic">${icon(ic)}</span><strong>${t}</strong><small>${d}</small><em>${e}</em></button>`;
-    panel.innerHTML='<h2>Practice</h2><div class="today"><p>'+(due?due+(tot?' cards ready':' cards to learn')+' for '+esc(COURSE[S.track]):'All caught up for today')+'</p><div class="row"><button class="btn" id="prCards">'+(tot?'Continue':'Start')+' cards</button>'+(mine?'<button class="btn ghost" id="prMine">My notes, '+mdue+' due</button>':'')+'</div></div>'+
+    panel.innerHTML='<div class="kicker">Practice</div><h2>Today’s six</h2><p class="note">Recall, spotting and short cases. Misses come back for another try.</p>'+Daily.launch()+'<h3>Study on your own</h3><div><div class="row"><button class="btn" id="prCards">Cards · '+due+' ready</button>'+(mine?'<button class="btn ghost" id="prMine">My notes, '+mdue+' due</button>':'')+'</div></div>'+
       go('prLab','pin','Lab practical','Name pinned structures against the clock',l?l.got+' of '+l.max:'')+go('prQuick','signs','Quick cases','A new patient every time: where is the injury?',S.quick?.n?S.quick.right+' of '+S.quick.n:'')+go('prPatient','patient','Examine a patient','Find a hidden injury with bedside tests',x?x.n+' solved':'')+go('prSigns','signs','Work back from signs','Enter findings, compare possible causes')+go('prSlice','slice','Mystery slice','Read a real CT cross-section')+
       go('prProg','chart','Progress',tot?seen+' muscles studied, '+Math.round(100*right/tot)+'% correct':'Nothing studied yet')+
       (S.course==='pa'||S.track==='pa'?go('prCases','case','Draft PA cases','For reviewers, not scored'):'');
-    $('prCards').onclick=()=>setView('quiz');if($('prMine'))$('prMine').onclick=()=>{S.track='mine';$('track').value='mine';setView('quiz')};
+    $('startDay').onclick=()=>setView('daily');$('prCards').onclick=()=>setView('quiz');if($('prMine'))$('prMine').onclick=()=>{S.track='mine';$('track').value='mine';setView('quiz')};
     $('prLab').onclick=()=>{setView('quiz');Practical.setup()};$('prPatient').onclick=patient;$('prQuick').onclick=()=>Quick.open();$('prSigns').onclick=signs;$('prSlice').onclick=slice;$('prProg').onclick=()=>setView('progress');if($('prCases'))$('prCases').onclick=()=>{S.track='cases';$('track').value='cases';setView('quiz')};
   }
   /* ---- lights ---- */
@@ -108,8 +108,8 @@ const Shell=(()=>{
     $('ring').querySelector('svg').innerHTML='<circle cx="50" cy="50" r="40"/><path d="M50 42a5 5 0 1 0 .01 0zM41 60a9 7 0 0 1 18 0z"/>'+DIRS.map(([l,n])=>`<g id="dir${l}" role="button" tabindex="0" aria-label="View: ${n}"><circle r="12"/><text>${l}</text></g>`).join('');
     DIRS.forEach(([l,,a])=>{const g=$('dir'+l),f=()=>{anim0Yaw(a);cam.pitch=.1};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter')f()}});
     $('undo').onclick=showAll;$('gear').onclick=settings;search();sheet();
-    $('lightsTog').onchange=e=>lights(e.target.checked?'dim':'on');$('aitog').onchange=e=>{S.ai=e.target.checked;save();buildCards();if(view==='practice')practice()};$('snap').onclick=snapshotView;$('offAll').onclick=saveAll;$('openReview').onclick=()=>{$('settings').close();Review.open()};$('openIntro').onclick=()=>{$('settings').close();setView('explore');Intro.start(true)};$('askAI').onchange=e=>{S.askAI=e.target.checked;save()};$('openGuide').onclick=()=>{$('settings').close();$('guide').showModal()};
-    const rs=$('reset');rs.onclick=()=>{if(rs.dataset.arm){S.cards={};delete S.exam;delete S.practical;save();delete rs.dataset.arm;rs.textContent='Progress erased';if(view==='practice')practice()}else{rs.dataset.arm=1;rs.textContent='Tap again to erase'}};
+    $('lightsTog').onchange=e=>lights(e.target.checked?'dim':'on');$('aitog').onchange=e=>{S.ai=e.target.checked;save();buildCards();if(view==='practice')practice();if(view==='daily')setView('practice')};$('snap').onclick=snapshotView;$('offAll').onclick=saveAll;$('openReview').onclick=()=>{$('settings').close();Review.open()};$('openIntro').onclick=()=>{$('settings').close();setView('explore');Intro.start(true)};$('askAI').onchange=e=>{S.askAI=e.target.checked;save()};$('openGuide').onclick=()=>{$('settings').close();$('guide').showModal()};
+    const rs=$('reset');rs.onclick=()=>{if(rs.dataset.arm){S.cards={};delete S.exam;delete S.practical;delete S.day;delete S.quick;save();delete rs.dataset.arm;rs.textContent='Progress erased';if(view==='practice')practice()}else{rs.dataset.arm=1;rs.textContent='Tap again to erase'}};
     new MutationObserver(sync).observe(panel,{childList:true,attributes:true,attributeFilter:['class']});lights(S.lights||'on');
   }
   const tool=(id,ic,t)=>`<button class="tl" id="${id}">${icon(ic)}<span>${esc(t)}</span></button>`;

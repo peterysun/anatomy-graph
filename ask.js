@@ -76,7 +76,7 @@ const Ask=(()=>{
     return null}
   function diagnose(st){const R=solve(st),top=R.filter(r=>r.s>0&&r.s>=R[0].s-3.4).slice(0,4);if(!top.length||R[0].s<=0)return A('No single injury fits','<p>No single nerve or root in this body explains all of that together. It may be more than one injury, or something in the brain or spinal cord.</p>',null);
     const best=top[0],sp=top[1]&&splitter(best,top[1]),tie=top[1]&&best.s-top[1].s<.8,say=x=>x.charAt(0).toUpperCase()+x.slice(1),un=st.moves.filter(m=>m.bad).length+st.numb.filter(z=>z.bad).length;
-    return{title:tie?'Two injuries fit best':best.label,html:story(st,top,sp,un,say),run:()=>openCand(best),more:[],cands:top,facts:[`Best fit: ${best.label} (${best.why.join('; ')})`,sp?`Test to separate from ${top[1].label}: ask them to ${sp[0]}; failing points to ${sp[1]}`:'']}}
+    return{observed:st,title:tie?'Two injuries fit best':best.label,html:story(st,top,sp,un,say),run:()=>openCand(best),more:[],cands:top,facts:[`Best fit: ${best.label} (${best.why.join('; ')})`,sp?`Test to separate from ${top[1].label}: ask them to ${sp[0]}; failing points to ${sp[1]}`:'']}}
   const story=(st,top,sp,un,say)=>`<p class="note">Read as: ${esc(li([...st.moves.map(m=>(m.bad?'cannot ':'can ')+m.f.say),...st.numb.map(z=>z.none?'no skin is numb':(z.bad?z.say+' is numb':z.say+' feels normal'))]))}.</p>`+top.map((r,i)=>`<button class="cand" data-cand="${i}"><b>${esc(r.label)}</b><span>${esc(say(r.why[0]||''))}${r.miss.length?'. But it '+esc(r.miss[0]):''}.</span></button>`).join('')+(sp?`<div class="ref"><b>To tell the first two apart:</b> ask them to ${esc(sp[0])}. If they cannot, it points to: ${esc(sp[1])}.</div>`:'')+(un<2?'<p class="note">Add what still works, or where the skin is numb, for a sharper answer.</p>':'');
   function openCand(c){if(c.t==='nerve'){setView('cut');cutMode='nerve';region='all';Injury.choose(c.n,c.k);selectNerve(c.n);const p=Injury.point(c.n,c.k);if(p)flyTo(Shape.at(p),210)}else{Object.assign(NC,{side:'right',type:'root',level:c.l});setView('neuro')}}
   /* ---------- the panel ---------- */
@@ -86,7 +86,29 @@ const Ask=(()=>{
     if(a?.run){setTimeout(()=>{a.run();setTimeout(()=>paint_(q,a),60)},0)}else paint_(q,a);return a}
   function paint_(q,a){let b=$('answer');if(!b){b=document.createElement('section');b.id='answer';b.className='glass';b.setAttribute('aria-live','polite');document.body.append(b)}b.hidden=false;
     b.innerHTML=`<button class="x" id="anX" aria-label="Close answer"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><p class="note">${esc(q)}</p>`+(a?`<h2>${esc(a.title)}</h2><div id="anBody">${a.html}</div>${a.more.length?'<div class="row" style="margin-top:12px">'+a.more.map((m,i)=>`<button class="btn small" data-more="${i}">${m[0]}</button>`).join('')+'</div>':''}<div id="anAI"></div>`:`<h2>I could not work that out</h2><p>Name a muscle, nerve, artery or organ, or describe what a patient cannot do. For example:</p><div class="names one">${TRY.map(t=>`<button data-try="${esc(t)}">${esc(t)}</button>`).join('')}</div>`);
-    $('anX').onclick=close;b.querySelectorAll('[data-try]').forEach(x=>x.onclick=()=>ask(x.dataset.try));b.querySelectorAll('[data-more]').forEach(x=>x.onclick=()=>a.more[+x.dataset.more][1]());b.querySelectorAll('[data-am]').forEach(x=>x.onclick=()=>showM(x.dataset.am)());b.querySelectorAll('[data-cand]').forEach(x=>x.onclick=()=>openCand(a.cands[+x.dataset.cand]));b.querySelectorAll('[data-nb]').forEach(x=>x.onclick=()=>Inside.go(x.dataset.nb));wireEv(b);b.scrollTop=0;if(S.askAI&&a)explain(q,a)}
+    if(a?.changed){
+      b.querySelector('.note').textContent='What if · simulated findings';
+      $('anBody').insertAdjacentHTML('afterbegin','<button class="btn" id="restoreFindings">Restore original findings</button>');
+      $('restoreFindings').onclick=()=>ask(q)
+    }
+    if(a?.cands){
+      $('anBody').insertAdjacentHTML('afterbegin','<p class="note">Model predictions for study. A match cannot establish a diagnosis.</p>'+(a.cands.length>1?'<button class="launch" id="askCompare">Compare the first two</button>':''));
+      const st=a.observed;
+      if(st?.moves.length){
+        $('anBody').insertAdjacentHTML('beforeend','<h3>What if one finding changed?</h3>'+st.moves.map(({f,bad},j)=>
+          '<button class="example" data-flip="'+j+'">What if they '+(bad?'could ':'could not ')+esc(f.say)+'?</button>').join(''));
+        b.querySelectorAll('[data-flip]').forEach(button=>button.onclick=()=>{
+          const changed=diagnose({...st,moves:st.moves.map((x,j)=>j===+button.dataset.flip?{...x,bad:!x.bad,soft:false}:x)});
+          changed.changed=true;if(changed.run)changed.run();else setView('explore');
+          paint_(q,changed)
+        })
+      }
+      if($('askCompare'))$('askCompare').onclick=()=>{
+        // Keep comparison separate from asynchronous brain and root rendering.
+        setView('compare');Contrast.open(a.cands[0],a.cands[1],()=>{a.run();paint_(q,a)})
+      }
+    }
+    $('anX').onclick=close;b.querySelectorAll('[data-try]').forEach(x=>x.onclick=()=>ask(x.dataset.try));b.querySelectorAll('[data-more]').forEach(x=>x.onclick=()=>a.more[+x.dataset.more][1]());b.querySelectorAll('[data-am]').forEach(x=>x.onclick=()=>showM(x.dataset.am)());b.querySelectorAll('[data-cand]').forEach(x=>x.onclick=()=>openCand(a.cands[+x.dataset.cand]));b.querySelectorAll('[data-nb]').forEach(x=>x.onclick=()=>Inside.go(x.dataset.nb));wireEv(b);b.scrollTop=0;if(S.askAI&&a&&!a.changed)explain(q,a)}
   const wireEv=b=>b.querySelectorAll('.evidence').forEach(d=>d.ontoggle=async()=>{const p=d.querySelector('pre');if(!d.open||!p)return;try{passages??=JSON.parse(new TextDecoder().decode(await gunzipFetch('evidence.bin')));p.textContent=passages[p.dataset.gray]}catch{p.textContent='Passage unavailable offline.'}});
   const close=()=>{const b=$('answer');if(b)b.hidden=true;dirty=true};
   /** Optional: a model running on this computer puts the facts into a short explanation. It sees only what was found above. */

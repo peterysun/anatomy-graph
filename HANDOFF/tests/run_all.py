@@ -700,6 +700,84 @@ async def check_astra_focus(pg):
     return True
 
 
+async def check_astra_daily(pg):
+    await pg.evaluate("""()=>{window.oldState=JSON.stringify(S);delete S.day;S.track='nursing';buildCards()
+       const c=CARDS.find(c=>c.type==='nerve'&&muscleParts[c.m])
+       S.cards[c.id]={wrong:100,right:0,seen:100,box:0,due:today()}
+       window.weak=c.id;setView('practice')}""")
+    try:
+        await pg.click('#startDay')
+        assert await pg.evaluate("S.day.items[0].id===window.weak")
+        order=await pg.evaluate("S.day.items.map(i=>i.kind)")
+        assert set(order)=={'case','spot','recall'} and len(order)==6,order
+        await pg.evaluate("""()=>{const b=[...panel.querySelectorAll('[data-daily-choice]')].find(b=>b.textContent!==Daily.current.right)
+          b.click();b.click()}""")
+        assert await pg.evaluate("S.day.index===0 && S.cards[window.weak].seen===101 && !!$('dayWhy') && !!xray.length")
+        await pg.evaluate("()=>{setView('explore');S.day=JSON.parse(localStorage.getItem(SKEY)).day;$('startDay').click()}")
+        assert await pg.is_visible('#dayWhy')
+        await pg.click('#dayNext')
+        for kind in order[1:]:
+            if kind=='spot':
+                await pg.evaluate("()=>onTap(muscleParts[Daily.current.m][0])")
+            else:
+                await pg.click('[data-daily-choice]')
+            assert await pg.inner_text('#dayWhy')
+            await pg.click('#dayNext')
+        assert await pg.is_visible('#dayDone')
+        assert await pg.evaluate("!!$('dayRetry')&&S.day.index===6")
+        await pg.click('#dayRetry')
+        assert await pg.evaluate("Daily.current.id===window.weak")
+        await pg.screenshot(path=str(SHOTS/'astra-retry.png'))
+    finally:
+        await pg.evaluate("()=>{S=JSON.parse(window.oldState);save();buildCards();setView('explore')}")
+    return True
+
+
+async def check_astra_contrast(pg):
+    await pg.evaluate("()=>{setView('cut');selectNerve('radial nerve')}")
+    await pg.click('#compareLevel')
+    a=await pg.evaluate("Contrast.diff()")
+    assert a and all(x['a']!=x['b'] for x in a),a
+    await pg.click('[data-side-b]')
+    assert await pg.evaluate("Contrast.diff().length>0&&xray.length>0&&!!$('difference')")
+    await pg.screenshot(path=str(SHOTS/'astra-compare.png'))
+    await pg.evaluate("()=>{Quick.open();document.querySelectorAll('[data-qo]')[Quick.cur.opts.findIndex(o=>o!==Quick.cur.me)].click()}")
+    await pg.click('#caseCompare')
+    await pg.click('[data-side-b]')
+    await pg.click('#returnPair')
+    assert await pg.is_visible('#qNext')
+    await pg.evaluate("()=>setView('explore')")
+    return True
+
+
+async def check_astra_stories(pg):
+    # Freeze before changing presentation. Measure separately from the original held-out sets.
+    import json
+    stories=json.loads((Path(__file__).parent/'astra_stories.json').read_text())
+    first=top=0
+    for story,expected in stories:
+        options=await pg.evaluate("q=>(Ask.answer(q)?.cands||[]).map(c=>c.n)",story)
+        first+=bool(options) and options[0]==expected
+        top+=expected in options[:3]
+    print('Astra new stories',first,'first,',top,'top three of',len(stories))
+    await pg.evaluate("()=>Ask.ask(Ask.TRY[0])")
+    await pg.wait_for_selector('#askCompare')
+    await pg.click('[data-flip="0"]')
+    assert await pg.is_visible('#restoreFindings')
+    await pg.click('#restoreFindings')
+    await pg.click('#askCompare')
+    assert await pg.is_visible('#difference')
+    await pg.click('#returnPair')
+    await pg.click('#anX')
+    await pg.evaluate("setView('explore')")
+    return True
+
+
+async def check_graphics_available(pg):
+    assert await pg.evaluate('gl && !gl.isContextLost()'), 'WebGL context lost during the session'
+    return True
+
+
 async def check_offline_list(pg):
     """Every script and data file the page asks for is in the offline list or the save-on-use list."""
     import re

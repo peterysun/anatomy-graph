@@ -242,3 +242,24 @@ body.intro #side,body.intro #layers,body.intro #top,body.intro #rail,body.intro 
 #introPin{position:fixed;pointer-events:none;transform:translate(22px,-50%);font-weight:600;padding:7px 12px;border-radius:9px;background:#132e30;color:white;font-size:14px}
 #introPin::before,#introPin::after{content:'';position:absolute;background:#ffcb42;top:50%;left:-22px;width:22px;height:2px}
 #introPin::after{width:10px;height:10px;border:2px solid #513808;border-radius:50%;transform:translate(-50%,-50%)}
+
+@media(min-width:701px){
+ #answer{left:auto;right:calc(env(safe-area-inset-right) + var(--gap));width:var(--side);top:calc(env(safe-area-inset-top) + var(--gap));bottom:calc(env(safe-area-inset-bottom) + var(--gap));max-height:none;border-radius:20px}
+}
+#answer.glass{background:var(--glass-solid)}
+body:has(#answer:not([hidden])) #side{visibility:hidden}
+#answer>.note:first-of-type{margin-right:46px}
+#difference{margin-top:16px}
+.switchPair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.switchPair button{transition:none;font-size:14px;text-align:left;padding:12px;line-height:1.4;overflow-wrap:anywhere}
+.switchPair b{display:block;margin-bottom:4px}
+.switchPair button[aria-pressed=true]{background:var(--acc);color:var(--on-acc)}
+#compareWith{max-width:100%;display:block;margin:6px 0}
+#prediction{margin:12px 0}
+.diffRow{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 60px 60px;align-items:center;text-align:left;gap:6px;background:none;font-size:14px;line-height:1.35;border:0;border-bottom:1px solid var(--line);padding:10px 0}
+button.diffRow{min-height:48px;cursor:pointer;overflow-wrap:anywhere}
+button.diffRow:hover{background:var(--fill)}
+.v-lost{color:var(--bad)}.v-part{color:var(--warn)}.v-ok{color:var(--acc-ink)}
+.dayMeter{display:block;width:100%;height:6px;margin:0 0 20px;accent-color:var(--acc)}
+#dayWhy{margin-top:18px}
+#dayWhy b{display:block}

@@ -1,0 +1,13 @@
+    ask_bench 28/28 first, 28/28 in the top three
+    ask_heldout 19/20 first, 20/20 in the top three
+    ask_unseen 15/16 first, 15/16 in the top three
+PASS check_ask
+    70 cases from 20 injuries, for example: A 41-year-old cannot bring the thigh in. The inner thigh is numb.
+PASS check_quick_cases
+PASS check_review_and_intro
+PASS check_astra_focus
+PASS check_astra_daily
+PASS check_astra_contrast
+Astra new stories 5 first, 6 top three of 6
+PASS check_astra_stories
+ALL PASS
