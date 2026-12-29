@@ -145,7 +145,7 @@ const Deck=(()=>{
   const PATH=/\b(pass(?:es|ing)?|runs?|running|cours(?:e|es|ing)|between|deep to|superficial to|lateral to|medial to|anterior to|posterior to|pierc\w*|travel\w*|near|beneath|under|behind|along|through|winds?|adjacent|relations?)\b/;
   const HURT=/\b(injur\w*|damage\w*|lesion\w*|cut|sever\w*|block\w*|herniat\w*|disc|palsy|entrap\w*|compress(?:ed|ion)|neuropathy|syndrome|fracture)\b/;
   function link(card){
-    const {front,back,schedule,course,loc,origin,quote}=card;
+    const {front,back,schedule,course,loc,origin,quote,entity_id}=card;
     // A blanked-out card is linked from the student's full line, not from the line with the answer missing.
     const text=origin==='rules'&&quote?quote:front+' '+back,{t,hits}=scan(text);
     const signs=hits.flatMap(h=>h.links.filter(l=>l.via)),plain=hits.map(h=>({...h,links:h.links.filter(l=>!l.via)}));
@@ -204,7 +204,8 @@ const Deck=(()=>{
         if(positive&&back&&ok(m,intent)&&reference.split(';').concat(reference).some(v=>norm(v)===norm(back)||(' '+norm(v)+' ').startsWith(' '+norm(back)+' of the ')&&norm(back).includes(' ')))verdict='agree';
       }
     }
-    return {front,back,schedule,course,loc,origin,quote,links,intent,verdict,reference,source};
+    const grounded=entity_id&&quote&&NoteAI.candidates(quote).includes(entity_id)?entity_id:undefined;
+    return {front,back,schedule,course,loc,origin,quote,entity_id:grounded,links,intent,verdict,reference,source};
   }
   function rows(raw,sep){
     if(!sep)return raw.split('\n').map(line=>[line]);
@@ -230,7 +231,7 @@ const Deck=(()=>{
       return data.cards.map(({front,back,schedule,...meta})=>{
         if(typeof front!=='string'||typeof back!=='string'||!front.trim()||
           (schedule&&(![schedule.box,schedule.due,schedule.seen,schedule.right,schedule.wrong].every(n=>Number.isSafeInteger(n)&&n>=0)||schedule.box>5)))throw Error('Invalid card or schedule.');
-        const extra={};for(const k of ['course','loc','origin','quote'])if(typeof meta[k]==='string')extra[k]=meta[k].slice(0,2000);
+        const extra={};for(const k of ['course','loc','origin','quote','entity_id'])if(typeof meta[k]==='string')extra[k]=meta[k].slice(0,2000);
         return link({front,back,schedule,...extra});
       });
     }
@@ -252,7 +253,7 @@ const Deck=(()=>{
     }
     return out;
   }
-  const backup=(list=cards)=>JSON.stringify({version:1,cards:list.map(({front,back,schedule,course,loc,origin,quote})=>({front,back,schedule,course,loc,origin,quote}))});
+  const backup=(list=cards)=>JSON.stringify({version:1,cards:list.map(({front,back,schedule,course,loc,origin,quote,entity_id})=>({front,back,schedule,course,loc,origin,quote,entity_id}))});
   function store(list){
     const json=backup(list);
     if(json.length>max)throw Error('Deck full. Export a backup before removing cards.');

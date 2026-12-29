@@ -778,6 +778,52 @@ async def check_graphics_available(pg):
     return True
 
 
+async def check_astra_grounding(pg):
+    """No network or model is needed. Exercise the same strict completion boundary as local inference."""
+    r=await pg.evaluate("""async()=>{
+      await Deck.ready();const graph=JSON.stringify(G),count=Deck.list().length;
+      const note='Adductor longus - obturator nerve',all=Notes.split([{loc:'private.pdf',text:'- '+note}])
+      const valid={line:1,quote:note,answer:'obturator nerve',entity_id:'adductor longus'}
+      const run=async list=>{
+        let calls=0;const aiProvider={complete:async(prompt,schema)=>{
+          const context=JSON.parse(prompt)
+          if(prompt.includes('private.pdf')||prompt.includes('private course')||!schema.properties.concepts||
+             !context[0].candidates.includes(valid.entity_id))throw Error('bad context')
+          const item=list[Math.min(calls++,list.length-1)]
+          return {concepts:[item]}
+        }}
+        const {good,bad}=await Notes.draftWith('stub',all,'private course',{aiProvider})
+        return [calls,good.length,good[0]?.quote,good[0]?.back,good[0]?.origin]
+      }
+      const ok=await run([{...valid,quote:'wrong'}, {...valid,entity_id:'soleus'},valid])
+      const reject=[]
+      for(const mod of [{line:2},{entity_id:'invented'},{entity_id:'soleus'},{quote:'longus'},{answer:'fiction'},{extra:true},{answer:1}]){
+        reject.push((await run([{...valid,...mod}])).slice(0,2))
+      }
+      return [ok,reject,graph===JSON.stringify(G),count===Deck.list().length,
+        !performance.getEntriesByType('resource').some(x=>x.name.includes('web-llm'))]
+    }""")
+    assert r[0]==[3,1,'Adductor longus - obturator nerve','obturator nerve','ai'] and all(x==[3,0] for x in r[1]) and all(r[2:]),r
+    await pg.evaluate("""async()=>{setView('deck');await Deck.ready();await Notes.open()
+      Notes.use({models:async()=>{throw Error('offline')}})
+      $('raw').value='- Adductor longus - obturator nerve';$('readNotes').click()}""")
+    await pg.click('#aiFind')
+    await pg.wait_for_selector('#aiBrowser')
+    assert 'AI offline, rules only' in await pg.inner_text('#aiBox')
+    await pg.evaluate("""()=>{Notes.use({label:'Local test',models:async()=>['local'],
+      complete:async(prompt,schema)=>({concepts:[{line:1,quote:JSON.parse(prompt)[0].text,
+       entity_id:'adductor longus',answer:'obturator nerve'}]})})}""")
+    await pg.click('#aiFind')
+    await pg.click('#aiGo')
+    await pg.wait_for_selector('article:has-text("AI-drafted from your notes")')
+    assert await pg.is_enabled('#keep')
+    await pg.screenshot(path=str(SHOTS/'astra-notes.png'))
+    await pg.click('#noteBack')
+    await pg.evaluate("()=>{Notes.use(null);setView('explore')}")
+    return True
+
+
+
 async def check_offline_list(pg):
     """Every script and data file the page asks for is in the offline list or the save-on-use list."""
     import re

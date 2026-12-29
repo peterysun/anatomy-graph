@@ -4,6 +4,17 @@ A static, offline-capable anatomy study app. Use the 3D model to explore the rea
 
 **Original public site** https://peterysun.github.io/anatomy-graph/ — on iPad or iPhone, open it in Safari, tap **Share → Add to Home Screen**, and it runs full-screen and offline like an app.
 
+## Astra preview
+
+Use the `astra` checkout. For a local preview from the repository root, run
+
+```sh
+python3 build/stage.py /tmp/anatomy-astra-preview
+python3 -m http.server 8789 --bind 127.0.0.1 --directory /tmp/anatomy-astra-preview
+```
+
+Open http://127.0.0.1:8789 in a browser with WebGL 2. Choose **Start today’s six** to try the mixed session. In **Injure**, select a nerve with more than one injury site and choose **Compare levels**. In **Ask**, enter a movement that fails and one that still works. Reverse a finding to see how it changes the predictions.
+
 ## Start here
 1. In **My deck**, paste one note per line or choose an Anki text export, TSV, CSV, Markdown or JSON backup. For pasted CSV without column names, choose CSV. Export a backup before clearing browser data. Local storage is specific to the device, browser and site address.
 2. Open **Show me** on a linked card. Use the menu beside it to choose another structure. A conflict means that the graph differs from a directly stated relationship. A match is not medical verification. Personal review grades are self-reported.
@@ -96,8 +107,21 @@ The overlay uses standard anatomy. The branch tree changes for each scenario. Th
 See [the verification report](HANDOFF/REPORT.md) in the full repository. Stage public files with `python3 build/stage.py path/to/empty-site-folder`. The [iOS wrapper](native/README.md) is a separate unsigned project. The web build does not require npm or a compilation step.
 - PDF reading: pdf.js (Mozilla), Apache-2.0, in `vendor/`.
 
-## AI note reading (optional, Mac)
-Runs on your own computer through Ollama; notes are never uploaded.
-1. Install Ollama from ollama.com, then `ollama pull qwen2.5:7b`.
-2. For the public site only: `launchctl setenv OLLAMA_ORIGINS "https://peterysun.github.io"`, then quit and reopen Ollama.
-3. Use Chrome. In My deck, choose Import class notes, then Find models on this Mac.
+
+## Read your notes locally
+
+Open **Notes → Import class notes**. Paste text or choose files, then select **Make cards**. The first pass works offline with rules. Choose **Find local models** to check Ollama on this computer. The app checks `http://localhost:11434/api/tags` and filters out cloud and embedding models. Choose a locally installed text model and press **Start**.
+
+On Mac, install [Ollama](https://ollama.com), open it and pull a local model such as `ollama pull qwen2.5:7b`. If the browser blocks the site origin, allow just the origin you trust. For the GitHub Pages origin, run
+
+```sh
+launchctl setenv OLLAMA_ORIGINS "https://peterysun.github.io"
+```
+
+Quit and reopen Ollama. For the preview, substitute `http://127.0.0.1:8789` if needed. Remove the override with `launchctl unsetenv OLLAMA_ORIGINS` and restart Ollama. [Ollama configuration](https://docs.ollama.com/faq) covers other environments. Browsers may ask for local network access. A model running on a Mac is local to that Mac. On a phone, localhost points to the phone itself.
+
+For a browser with WebGPU, **Download and use WebLLM** loads the engine only on demand. It downloads model weights from Hugging Face and a WebAssembly runtime from the MLC project. Use Wi-Fi and allow space for a large download. Availability offline depends on the browser retaining those files. Model downloads make network requests. The app supplies the note text to local inference only. A failure leaves the rules preview available.
+
+Each draft hides text from an exact line of the parsed notes. Check the quotation and tick the drafts you want before choosing **Add**. Your local deck backup carries the quotation, validated entity identifier and origin. AI never edits the anatomy graph or certifies a medical claim.
+
+**Credits.** [WebLLM 0.2.89](https://www.npmjs.com/package/@mlc-ai/web-llm/v/0.2.89) by MLC AI, distributed under [Apache 2.0](vendor/web-llm-LICENSE). The browser model is [MLC’s quantization](https://huggingface.co/mlc-ai/Qwen2.5-0.5B-Instruct-q4f32_1-MLC) of [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) by the Qwen team, Apache 2.0. The model is downloaded separately.

@@ -39,6 +39,8 @@ async def run():
                   await r.update()
                   return Promise.race([done,new Promise((_,fail)=>setTimeout(()=>fail(Error('No upgrade')),90000))])
                 }""")
+            # controllerchange may fire while the new worker is still migrating volumes.
+            await page.wait_for_function("navigator.serviceWorker.controller?.state==='activated'",timeout=90000)
             keys=await page.evaluate("caches.keys()")
             assert len(keys)==1 and not keys[0].endswith('v19'),keys
             await ctx.set_offline(True)
@@ -52,6 +54,12 @@ async def run():
             }""")
             await page.click('#startDay')
             await page.wait_for_selector('[data-daily-choice]')
+            await page.click('[data-daily-choice]')
+            await page.wait_for_selector('#dayWhy')
+            await page.reload()
+            await page.wait_for_selector('#load',state='detached',timeout=120000)
+            await page.click('#startDay')
+            await page.wait_for_selector('#dayWhy')
             assert not errors,errors
             print('PASS', 'v19 upgrade' if upgrade else 'fresh install',keys,'offline reload, study, saved note, progress, optional rig')
             await ctx.close()

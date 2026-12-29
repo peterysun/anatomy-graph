@@ -1,0 +1,5 @@
+PASS check_class_notes
+PASS check_photo_notes
+PASS check_astra_grounding
+PASS check_offline_list
+ALL PASS

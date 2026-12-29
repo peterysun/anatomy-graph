@@ -151,20 +151,11 @@ const Notes=(()=>{
 
   /* ---------- 3. a model on this Mac ----------
      One small interface, so a hosted model or an API key can be added later without touching the rest:
-     provider.models() -> [names]      provider.complete({model,system,prompt,schema,signal}) -> object */
+     provider.models() -> [names]      aiProvider.complete(prompt,schema) -> object */
   const HOST='http://localhost:11434';              // this computer only; never a remote address
   const ollama={
     label:'Ollama on this Mac',
-    async models(){
-      const r=await fetch(HOST+'/api/tags',{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('Ollama answered '+r.status);
-      return(await r.json()).models.map(m=>m.name).filter(n=>!/embed/i.test(n));
-    },
-    async complete({model,system,prompt,schema,signal}){
-      const r=await fetch(HOST+'/api/chat',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:false,format:schema,think:false,
-        options:{temperature:0,num_ctx:4096},messages:[{role:'system',content:system},{role:'user',content:prompt}]})});
-      if(!r.ok)throw Error('Ollama answered '+r.status+'. '+(await r.text()).slice(0,120));
-      return JSON.parse((await r.json()).message.content);
-    },
+    models:NoteAI.models,
     // models that can see. Ollama accepts a picture for a text-only model without complaint, so ask before sending one.
     async seers(){
       const ms=await this.models(),ok=await Promise.all(ms.map(async m=>{try{const r=await fetch(HOST+'/api/show',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:m}),signal:AbortSignal.timeout(20000)});return r.ok&&((await r.json()).capabilities||[]).includes('vision')}catch{return false}}));
@@ -179,16 +170,7 @@ const Notes=(()=>{
       for(;;){const{done,value}=await rd.read();if(done)break;buf+=value;const l=buf.split('\n');buf=l.pop();l.forEach(line)}line(buf);
     }};
   let provider=ollama;
-  const SCHEMA={type:'object',required:['cards'],properties:{cards:{type:'array',items:{type:'object',required:['line','question','answer','structure'],
-    properties:{line:{type:'integer'},question:{type:'string'},answer:{type:'string'},structure:{type:'string'}}}}}};
-  const SYSTEM=`You turn a student's own lecture notes into recall cards for anatomy.
-Use ONLY what the numbered lines say. Never add, correct or complete facts, even if you know better.
-Go through the lines one by one, in order. Write one card for EVERY line that teaches a testable fact. Never combine two lines in one card. For each card give:
-- line: the number of the line the fact comes from
-- question: a short, complete question that does not contain the answer
-- answer: a few words copied from that line
-- structure: the one muscle, nerve or artery the card is about, spelled in full (for example "pec minor" is "pectoralis minor"). Use "" if there is none.
-Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"cards":[...]}`;
+  const SCHEMA=NoteAI.schema,SYSTEM=NoteAI.instruction;
   function chunks(all){
     const out=[];let c=[],n=0;
     let head='';
@@ -224,20 +206,43 @@ Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"car
     for(const l of order){const w=backs(c,l);if(!w)return{line:l};why=why||w}      // models miscount lines; trust the text, not the number
     return{why};
   }
-  async function draftWith(model,all,course,{signal,progress=()=>{}}={}){
+  async function draftWith(model,all,course,{signal,progress=()=>{},aiProvider}={}){
+    await Deck.ready();
     const parts=chunks(all),good=[],bad=[],seen=new Set();
+    const chosen=aiProvider||(provider===ollama?NoteAI.ollama(model,signal):provider);
     for(let i=0;i<parts.length;i++){
+      const part=parts[i],rows=part.map(l=>({line:l.id,text:l.text,candidates:NoteAI.candidates(l.text)}));
+      if(!rows.some(r=>r.candidates.length))continue;
       progress(i,parts.length,good.length);
-      const prompt=parts[i].map((l,j,p)=>(l.head&&l.head!==p[j-1]?.head?'Section: '+l.head+'\n':'')+l.id+': '+l.text).join('\n');let r=null;
-      for(let t=0;t<2&&!r;t++)try{r=await provider.complete({model,system:SYSTEM,prompt,schema:SCHEMA,signal});if(!Array.isArray(r?.cards))r=null}
-        catch(e){if(signal?.aborted)throw e;if(!(e instanceof SyntaxError))throw e}    // retry once on broken JSON only
-      for(const c of r?.cards||[]){
-        const{why,line:src}=check(c,parts[i]);if(why){bad.push({...c,why});continue}
-        const k=Deck.norm(c.question);if(seen.has(k))continue;seen.add(k);
-        good.push({front:c.question.trim(),back:c.answer.trim(),course,loc:[src.loc,src.head].filter(Boolean).join(' · '),origin:'ai',quote:src.text,suggest:typeof c.structure==='string'?c.structure.slice(0,80):''});
+      const prompt=JSON.stringify(rows);
+      let concepts=null;
+      for(let t=0;t<3;t++){
+        signal?.throwIfAborted();
+        try{
+          const r=await chosen.complete(prompt,SCHEMA);
+          signal?.throwIfAborted();
+          // Older integrations supplied cards. Require the exact numbered source,
+          // validate each conversion and keep individual rejection reasons.
+          if(!aiProvider&&provider!==ollama&&Array.isArray(r?.cards)){
+            concepts=[];
+            for(const c of r.cards){
+              const {why,line}=check(c,part);
+              const concept={line:c?.line,quote:line?.text,entity_id:c?.structure,answer:c?.answer};
+              if(why||!NoteAI.validate({concepts:[concept]},rows)){bad.push({why:why||'source mismatch'});continue}
+              concepts.push({...concept,front:c.question})
+            }
+          }else concepts=NoteAI.validate(r,rows);
+          if(concepts)break
+        }catch(e){if(signal?.aborted)throw e;if(!(e instanceof SyntaxError))break}
+      }
+      if(!concepts){bad.push({why:'Could not validate this batch'});continue}
+      for(const c of concepts){
+        const src=part.find(l=>l.id===c.line),front=c.front||c.quote.replaceAll(c.answer,'_____');
+        const key=front+'|'+c.answer;if(seen.has(key))continue;seen.add(key);
+        good.push({front,back:c.answer,course,loc:[src.loc,src.head].filter(Boolean).join(' · '),origin:'ai',quote:c.quote,entity_id:c.entity_id})
       }
     }
-    progress(parts.length,parts.length,good.length);return{good,bad};
+    progress(parts.length,parts.length,good.length);return{good,bad}
   }
 
   /* ---------- 4. screens ---------- */
@@ -248,7 +253,7 @@ Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"car
   }
   async function open(){
     setXray([]);paint=()=>null;npaint=()=>null;recolor();
-    panel.innerHTML='<h2>Import class notes</h2><p class="note">Preparing…</p>';await Deck.ready();if(view!=='deck')return;
+    panel.innerHTML='<h2>Import class notes</h2><p class="note">Preparing…</p>';job?.abort();job=null;await Deck.ready();if(view!=='deck')return;
     panel.innerHTML='<h2>Import class notes</h2><p>Typed lectures, slides, or photos of handwritten pages.</p><p class="note">Your files stay on this device. Nothing is uploaded.</p>'+
       '<input type="file" id="noteFile" multiple aria-label="Lecture file" accept=".pdf,.pptx,.docx,.txt,.md,image/*,.heic,.heif" style="max-width:100%;margin:8px 0">'+
       '<details><summary>Or paste text</summary><textarea id="raw" rows="6" aria-label="Notes text" placeholder="LTN: serratus anterior → winged scapula"></textarea></details>'+
@@ -276,7 +281,7 @@ Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"car
     const cs=draft.map(linked),bad=cs.filter(c=>c.verdict==='conflict').length,order=cs.map((c,i)=>i).sort((a,b)=>(cs[b].verdict==='conflict')-(cs[a].verdict==='conflict')||a-b);
     panel.innerHTML='<h2>'+esc(name)+'</h2><p>'+draft.length+' card'+(draft.length===1?'':'s')+' from '+lines.length+' lines.'+(left?' <span class="note">'+left+' line'+(left===1?'':'s')+' had nothing the rules could turn into a card.</span>':'')+'</p>'+
       (bad?'<p class="conflict">'+bad+' card'+(bad>1?'s disagree':' disagrees')+' with the app’s sources. Check '+(bad>1?'them':'it')+' against your lecture.</p>':'')+
-      '<div class="dc" id="aiBox"><strong>Read my notes with AI</strong><div class="note">Writes proper questions from messy lines, using a model that runs on this Mac.</div><div class="row"><button class="btn small" id="aiFind">Find models on this Mac</button></div><div class="note" role="status" id="aiMsg"></div></div>'+
+      '<div class="dc" id="aiBox"><strong>Read my notes with AI</strong><div class="note">Selects phrases to recall from your own lines. Review every draft before adding it.</div><div class="row"><button class="btn small" id="aiFind">Find local models</button></div><div class="note" role="status" id="aiMsg"></div></div>'+
       '<div class="row"><button class="btn primary" id="keep"></button><button class="btn small" id="none">Clear all ticks</button><button class="btn small" id="noteBack">Cancel</button></div><div class="note" role="status" id="noteMsg">'+esc(msg)+'</div>'+
       order.map(i=>{const c=cs[i];return'<article class="dc" data-i="'+i+'"><label class="row" style="margin:0"><input type="checkbox" data-on '+(draft[i].on?'checked':'')+' aria-label="Include this card"> <span class="note">'+(c.origin==='ai'?'AI-drafted from your notes':'Rules')+(c.loc?' · '+esc(c.loc):'')+'</span></label>'+
         '<textarea data-front rows="2" class="edit" aria-label="Question">'+esc(c.front)+'</textarea><textarea data-back rows="1" class="edit" aria-label="Answer">'+esc(c.back)+'</textarea>'+
@@ -290,38 +295,55 @@ Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"car
     $('none').onclick=()=>{const all=draft.some(c=>c.on);draft.forEach(c=>c.on=!all);review()};
     $('noteBack').onclick=()=>{job?.abort();draft=[];setView('deck')};
     $('keep').onclick=()=>{try{
-      const keep=draft.filter(c=>c.on).map(c=>{const g=linked(c);return g.guessed?{...quoteless(c),quote:c.quote,back:c.back,front:c.front+' ('+g.links[0].name+')'}:quoteless(c)});
+      job?.abort();const keep=draft.filter(c=>c.on).map(c=>{const g=linked(c);return g.guessed?{...quoteless(c),quote:c.quote,back:c.back,front:c.front+' ('+g.links[0].name+')'}:quoteless(c)});
       Deck.addLecture(keep,name);draft=[]}catch(e){$('noteMsg').textContent=e.message}};
-    $('aiFind').onclick=findModels;panel.scrollTop=0;
+    $('aiFind').onclick=findModels;browserChoice();panel.scrollTop=0;
   }
   function setup(model,size,id){                    // the same three steps for either kind of model
     const origin=location.origin,local=/^http:\/\/(localhost|127\.0\.0\.1)/.test(origin);
     return'<strong>No AI model reachable</strong><ol class="note" style="padding-left:18px"><li>On a Mac, install Ollama from ollama.com and open it.</li><li>In Terminal: <code>ollama pull '+model+'</code> ('+size+')</li>'+
       (local?'':'<li>Let this site use it: <code>launchctl setenv OLLAMA_ORIGINS "'+esc(origin)+'"</code>, then quit and reopen Ollama.</li>')+'<li>Use Chrome'+(local?' or Safari':'. Safari blocks websites from reaching apps on your Mac')+'.</li></ol><div class="row"><button class="btn small" id="'+id+'">Try again</button></div>';
   }
+  function browserChoice(){
+    const box=$('aiBox');if(!box||$('aiBrowser'))return;
+    box.insertAdjacentHTML('beforeend','<p class="note">No installation with WebLLM. The first use downloads a large model from Hugging Face and its runtime. Requires WebGPU. The text stays here.</p><button id="aiBrowser" class="btn small">Download and use WebLLM</button>');
+    $('aiBrowser').onclick=()=>runModel(true)
+  }
   async function findModels(){
-    const say=t=>{if($('aiMsg'))$('aiMsg').textContent=t};say('Looking for Ollama. If the browser asks to reach devices on your network, allow it.');
-    let ms;try{ms=await provider.models()}catch(e){
-      if(!$('aiBox'))return;
-      $('aiBox').innerHTML=setup('qwen2.5:7b','4.7 GB','aiFind')+'<div class="note">Your rule-made cards still work without it.</div><div class="note" role="status" id="aiMsg"></div>';
-      $('aiFind').onclick=findModels;return}
-    if(!$('aiBox'))return;
-    if(!ms.length){say('Ollama is running but has no models. In Terminal: ollama pull qwen2.5:7b');return}
+    const box=$('aiBox');$('aiMsg').textContent='Looking for Ollama on this computer…';
+    let ms=[];try{ms=await provider.models()}catch{}
+    if(!box.isConnected)return;
+    if(!ms.length){
+      box.innerHTML=setup('qwen2.5:7b','4.7 GB','aiFind')+'<div class="note" role="status" id="aiMsg">AI offline, rules only. You can still add the cards below.</div>';
+      $('aiFind').onclick=findModels;browserChoice();return
+    }
     let last='';try{last=localStorage.getItem('anatomygraph_ai_model')||''}catch{}
-    $('aiBox').innerHTML='<strong>Read my notes with AI</strong><div class="row"><select id="aiModel" class="linkpick" aria-label="Model">'+ms.map(m=>'<option '+(m===last?'selected':'')+'>'+esc(m)+'</option>').join('')+'</select><button class="btn small primary" id="aiGo">Start</button></div><div class="note" role="status" id="aiMsg">'+esc(provider.label)+'. Your notes don’t leave this computer.</div>';
-    $('aiGo').onclick=async()=>{
-      const model=$('aiModel').value,b=$('aiGo');try{localStorage.setItem('anatomygraph_ai_model',model)}catch{}
-      if(job){job.abort();return}
-      job=new AbortController();b.textContent='Stop';const mineNow=lines;
-      try{
-        const {good,bad}=await draftWith(model,lines,name,{signal:job.signal,progress:(i,n,k)=>{const m=$('aiMsg');if(m)m.textContent=`Reading part ${Math.min(i+1,n)} of ${n} · ${k} cards so far. Ticks and edits below are kept.`}});
-        if(lines!==mineNow)return;
-        // an AI card replaces the fill-in-the-blank made from the same line, unless the student edited or unticked it
-        const covered=new Set(good.map(c=>c.quote));
-        draft=[...good.map(c=>({...c,on:true})),...draft.filter(c=>c.origin==='rules').map(c=>covered.has(c.quote)?{...c,on:false}:c)];
-        job=null;review('AI wrote '+good.length+' cards'+(bad.length?'. '+bad.length+' more were thrown out because they went beyond your notes':'')+'. Fill-in-the-blank cards from the same lines are unticked.');
-      }catch(e){const stopped=job?.signal.aborted;job=null;if($('aiMsg'))$('aiMsg').textContent=stopped?'Stopped.':'The model failed: '+e.message;if($('aiGo'))$('aiGo').textContent='Start'}
-    };
+    box.innerHTML='<strong>Read my notes with AI</strong><div class="row"><select id="aiModel" class="linkpick" aria-label="Model">'+ms.map(m=>'<option '+(m===last?'selected':'')+'>'+esc(m)+'</option>').join('')+'</select><button class="btn small primary" id="aiGo">Start</button></div><div class="note" role="status" id="aiMsg">'+esc(provider.label)+'. Your notes stay here.</div>';
+    $('aiGo').onclick=()=>runModel(false);browserChoice()
+  }
+  async function runModel(browser){
+    if(job){job.abort();return}
+    const model=browser?'WebLLM':$('aiModel').value;
+    if(!browser)try{localStorage.setItem('anatomygraph_ai_model',model)}catch{}
+    const box=$('aiBox'),msg=$('aiMsg'),button=$(browser?'aiBrowser':'aiGo'),title=button.textContent;
+    const ctrl=job=new AbortController(),say=t=>{if(box.isConnected)msg.textContent=t};
+    button.textContent='Stop';
+    const others=[...box.querySelectorAll('button,select')].filter(b=>b!==button);
+    others.forEach(b=>b.disabled=true);
+    const aiProvider=browser?NoteAI.webllm(ctrl.signal,say):undefined;
+    try{
+      const {good,bad}=await draftWith(model,lines,name,{signal:ctrl.signal,aiProvider,
+        progress:(i,n,k)=>say('Reading part '+Math.min(i+1,n)+' of '+n+' · '+k+' drafts')});
+      if(!box.isConnected||ctrl.signal.aborted)return;
+      if(!good.length){say(bad.length?'AI offline, rules only. No validated drafts.':'No matching concepts. Your rule cards are unchanged.');return}
+      // Never overwrite edits. Acceptance is explicit and separate from generation.
+      draft=[...good.filter(c=>!draft.some(d=>d.origin==='ai'&&d.front===c.front&&d.back===c.back)).map(c=>({...c,on:false})),...draft];
+      review('Review the AI drafts and tick the ones to keep. Untick any duplicate rule cards.'+(bad.length?' Unverified batches were discarded.':''))
+    }catch(e){say(ctrl.signal.aborted?'Stopped.':'AI offline, rules only. '+e.message)}
+    finally{
+      if(job===ctrl)job=null;
+      if(box.isConnected){button.textContent=title;others.forEach(b=>b.disabled=false)}
+    }
   }
 
   /* ---------- 5. the lecture, played on the body ---------- */
