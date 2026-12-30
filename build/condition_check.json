@@ -103,7 +103,7 @@
    "why": "Reworded around what the page states"
   }
  ],
- "open": [
+ "owner_confirmed": [
   {
    "condition": "breast cancer",
    "line": "126f0",
@@ -111,7 +111,9 @@
    "pages_say": "One page says painless, for men. Hard and fixed were not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18564/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "A hard, fixed lump that does not hurt."
   },
   {
    "condition": "pheochromocytoma",
@@ -120,7 +122,9 @@
    "pages_say": "Metanephrines are confirmed as the test. The comparison with a panic attack was not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-145107/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "A panic attack feels similar, but metanephrines are normal."
   },
   {
    "condition": "hydrocephalus",
@@ -129,7 +133,9 @@
    "pages_say": "The page compares the grooves in scoring scans, but does not make this comparison with dementia.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-91516/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "In dementia with brain shrinkage the ventricles look large too, but the grooves are wide as well."
   },
   {
    "condition": "greater trochanteric pain syndrome",
@@ -138,7 +144,9 @@
    "pages_say": "The page lists hip arthritis as a look-alike. Groin pain as the difference was not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22895/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Hip arthritis hurts in the groin."
   },
   {
    "condition": "deep vein thrombosis",
@@ -148,7 +156,9 @@
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20298/",
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20301/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "A ruptured Baker cyst or cellulitis can look the same, so an ultrasound is used."
   },
   {
    "condition": "myocarditis",
@@ -158,7 +168,9 @@
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17161/",
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-25470/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "A raised troponin with open coronary arteries."
   },
   {
    "condition": "bronchiectasis",
@@ -167,7 +179,9 @@
    "pages_say": "The page says many people with COPD also have this. Nothing compares the amount of sputum.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18639/"
-   ]
+   ],
+   "answer": "partly",
+   "now": "COPD is strongly linked to smoking and usually gives less sputum, though chronic bronchitis can still cause a wet cough every day."
   },
   {
    "condition": "sinusitis",
@@ -176,7 +190,9 @@
    "pages_say": "The page lists facial pain and pressure, but not that bending forward makes it worse.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-35997/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Pain over the cheek or forehead that is worse on bending forward."
   },
   {
    "condition": "achalasia",
@@ -185,7 +201,9 @@
    "pages_say": "The pages do not say this order points to cancer. One says achalasia itself often starts with solids.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17083/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Trouble with solids first, then liquids, suggests a cancer."
   },
   {
    "condition": "liver cancer",
@@ -194,7 +212,9 @@
    "pages_say": "The page says most liver metastases come from the colon, but not that they outnumber primary tumors.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22805/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Most tumors in the liver have spread there from somewhere else, often the colon."
   },
   {
    "condition": "fatty liver disease",
@@ -203,7 +223,9 @@
    "pages_say": "No line says the two look the same under the microscope.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-25947/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Alcohol gives the same picture under the microscope, so intake matters."
   },
   {
    "condition": "Wilms tumor",
@@ -212,7 +234,9 @@
    "pages_say": "No page compares the two this way.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31369/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "A neuroblastoma often crosses the midline, and the child looks sick."
   },
   {
    "condition": "testicular torsion",
@@ -221,7 +245,9 @@
    "pages_say": "The slow start is confirmed. That the cremasteric reflex stays was not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29993/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Epididymitis comes on slowly, and the reflex is still there."
   },
   {
    "condition": "type 2 diabetes",
@@ -230,7 +256,9 @@
    "pages_say": "No line gives body build or speed as the way to tell them apart.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20429/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "A thin person who gets sick within weeks more likely has type 1."
   },
   {
    "condition": "ALS",
@@ -239,7 +267,9 @@
    "pages_say": "Neck disease is on the page as a look-alike. That lost feeling points to it was not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17497/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "If feeling is lost too, look at the neck: a narrowed canal can press on the cord and roots."
   },
   {
    "condition": "glioblastoma",
@@ -248,7 +278,9 @@
    "pages_say": "The page shows several metastases, but does not state this rule.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22272/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Several round tumors at once usually came from a cancer elsewhere."
   },
   {
    "condition": "brain metastases",
@@ -257,7 +289,9 @@
    "pages_say": "Nothing says a glioblastoma is usually a single tumor.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18526/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "A glioblastoma is usually one uneven tumor."
   },
   {
    "condition": "brain metastases",
@@ -266,7 +300,9 @@
    "pages_say": "The gray and white matter border was not found for metastases.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18526/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "They stick where arteries narrow, at the edge of the gray matter."
   },
   {
    "condition": "ankle sprain",
@@ -275,7 +311,9 @@
    "pages_say": "Bone tenderness and four steps are both there. The \"back edge\" was not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17600/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Tender bone at the back edge of either ankle bump, or trouble taking four steps, calls for an X-ray."
   },
   {
    "condition": "osteosarcoma",
@@ -284,7 +322,9 @@
    "pages_say": "The page only says growing pains are often blamed first.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26391/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Growing pains are in both legs and leave no lump."
   },
   {
    "condition": "Paget disease of bone",
@@ -293,7 +333,9 @@
    "pages_say": "Bone pain and skull changes are confirmed. The hat was not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26520/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Bone pain, or a hat that no longer fits."
   },
   {
    "condition": "scoliosis",
@@ -302,7 +344,9 @@
    "pages_say": "One page says an MRI is not needed in a typical case. Pain or a left curve as the reason was not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-686/"
-   ]
+   ],
+   "answer": "partly",
+   "now": "Strong pain, or an unusual curve to the left in the chest part of the spine, calls for an MRI. A left curve in the lower back can be normal."
   },
   {
    "condition": "rotator cuff tear",
@@ -313,7 +357,9 @@
     "https://www.ncbi.nlm.nih.gov/books/NBK547664/",
     "https://www.ncbi.nlm.nih.gov/books/NBK482410/",
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28651/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Supraspinatus is the one hit most often."
   },
   {
    "condition": "De Quervain tenosynovitis",
@@ -322,7 +368,9 @@
    "pages_say": "The page lists thumb arthritis as a look-alike, without the grind test.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20270/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Arthritis at the base of the thumb hurts at the joint itself when it is ground."
   },
   {
    "condition": "Marfan syndrome",
@@ -331,7 +379,9 @@
    "pages_say": "The page links both conditions to a slipped lens. The direction and the effect on thinking were not found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24744/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "The danger is aortic dissection. In homocystinuria the lens slips down and thinking is affected."
   },
   {
    "condition": "hemochromatosis",
@@ -341,7 +391,9 @@
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22724/",
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18923/"
-   ]
+   ],
+   "answer": "yes",
+   "now": "Fatty liver also raises ferritin, but transferrin saturation is usually normal."
   },
   {
    "condition": "Wilson disease",
@@ -350,7 +402,9 @@
    "pages_say": "No age cutoff was found.",
    "links": [
     "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31370/"
-   ]
+   ],
+   "answer": "partly",
+   "now": "Any person under 40 with unexplained liver or movement trouble should be tested. Newer guidelines say to test at any age if no other cause is found."
   }
  ]
 }

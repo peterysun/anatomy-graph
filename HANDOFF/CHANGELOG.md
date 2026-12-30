@@ -2,7 +2,7 @@
 
 ## Condition fact check, 2026-12-29
 
-All 1,761 statements in the 274 conditions compared with StatPearls passages. 17 changed (for example rheumatoid joints are swollen and tender, not warm; Perthes disease runs from about 4 to 10 years). 27 could not be found and now say "Not confirmed yet" in the app. 65 more source links. Details in build/condition_check.json.
+All 1,761 statements in the 274 conditions compared with StatPearls passages. 17 changed (for example rheumatoid joints are swollen and tender, not warm; Perthes disease runs from about 4 to 10 years). 27 could not be found; the owner confirmed 24 and corrected 3 (bronchiectasis, scoliosis, Wilson disease). 65 more source links. Details in build/condition_check.json.
 
 ## Astra · branch preview from v19, 2026-12-29
 
