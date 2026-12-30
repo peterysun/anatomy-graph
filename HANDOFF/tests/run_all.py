@@ -870,6 +870,7 @@ async def check_conditions(pg):
     names=await pg.evaluate("CONDITIONS.map(d=>d.n)");assert len(names)==len(set(names))==await pg.locator('[data-ill]').count()>=200
     await pg.evaluate("Promise.all([Life.load(),loadNeuro()])")
     bad=await pg.evaluate("""()=>{const o=[];for(const d of CONDITIONS){if(d.how.length!==3||!d.find.length||!d.apart||!d.a||!d.s.length||d.s.some(([t,u])=>!t||!/^(NBK\\d+|n\\/statpearls\\/article-\\d+)$/.test(u)))o.push([d.n,'text']);
+      for(const k of d.open||[])if(!/^(h[0-2]|f\\d|a0)$/.test(k)||(k[0]==='f'&&!d.find[+k[1]]))o.push([d.n,k,'open line']);
       if(d.of){const m=CONDITIONS.find(x=>x.n===d.of);if(!m||m.of)o.push([d.n,'side case of nothing'])}
       // the clues must not say the answer
       const key=d.n.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>6&&!/syndrome|disease|failure|fracture|palsy|infection|chronic|primary|cancer|stenosis|regurgitation|enlarged|artery|cerebral|posterior|anterior|injury|rupture|blocked|behind|bottom|dislocation|systemic|shoulder|obstruction|insufficiency|compression|compartment|headache|middle|pressure|abdominal|kidneys|bladder|prostate|positional|thyroid|ischemia|pregnancy|stroke|muscular|nephrotic|stable|tension|greater|pulmonary/.test(w));

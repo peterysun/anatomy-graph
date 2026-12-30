@@ -1,0 +1,356 @@
+{
+ "fixed": [
+  {
+   "condition": "rheumatoid arthritis",
+   "before": "Warm, swollen knuckles and wrists on both sides.",
+   "after": "Swollen, tender knuckles and wrists on both sides.",
+   "why": "The page says redness and warmth are usually absent"
+  },
+  {
+   "condition": "rheumatoid arthritis",
+   "before": "Stiff for more than an hour in the morning.",
+   "after": "Stiff in the morning for more than 30 minutes.",
+   "why": "A source page gives more than 30 minutes, not an hour"
+  },
+  {
+   "condition": "glomerulonephritis after infection",
+   "before": "One to three weeks after a strep infection, immune clumps settle in the filters.",
+   "after": "One to two weeks after a strep throat, or longer after a skin infection, immune clumps settle in the filters.",
+   "why": "The page gives 1 to 2 weeks after a sore throat and up to 6 weeks after a skin infection"
+  },
+  {
+   "condition": "IgA nephropathy",
+   "before": "After a strep infection the delay is one to three weeks.",
+   "after": "After a strep infection the delay is weeks, not days.",
+   "why": "Matched to the same timing"
+  },
+  {
+   "condition": "osteosarcoma",
+   "before": "Bone pain that is worse at night.",
+   "after": "Bone pain, at first with activity and later at rest too.",
+   "why": "The page says activity first, then rest"
+  },
+  {
+   "condition": "testicular torsion",
+   "before": "It can die within about 6 hours. This is an emergency.",
+   "after": "The chance of saving it drops quickly after about 6 hours. This is an emergency.",
+   "why": "The page says nearly all are saved within 6 hours and fewer after that"
+  },
+  {
+   "condition": "Perthes disease",
+   "before": "A painless limp, or mild hip or knee pain, in a boy aged about 4 to 8.",
+   "after": "A limp, or hip, groin or knee pain, in a child aged about 4 to 10, more often a boy.",
+   "why": "The page gives 4 to 10, not 4 to 8"
+  },
+  {
+   "condition": "avascular necrosis of the hip",
+   "before": "In a boy aged about 4 to 8 with a limp, it is called Perthes disease.",
+   "after": "In a child aged about 4 to 10 with a limp, it is called Perthes disease.",
+   "why": "Matched to the same age range"
+  },
+  {
+   "condition": "mastitis",
+   "before": "Skin germs enter through a cracked nipple.",
+   "after": "Skin germs can join in, sometimes through a cracked nipple.",
+   "why": "The page says cracked nipples are not the only cause"
+  },
+  {
+   "condition": "preeclampsia",
+   "before": "New high blood pressure after 20 weeks, with protein in the urine.",
+   "after": "New high blood pressure after 20 weeks, with protein in the urine or signs of organ damage.",
+   "why": "Protein is not always needed"
+  },
+  {
+   "condition": "systemic sclerosis",
+   "before": "A sudden rise in blood pressure means the kidneys are failing.",
+   "after": "A sudden rise in blood pressure can signal a kidney crisis.",
+   "why": "The old line said the kidneys are failing"
+  },
+  {
+   "condition": "Wilms tumor",
+   "before": "A smooth belly lump that stays on one side, in a child aged about 2 to 5.",
+   "after": "A smooth belly lump that stays on one side, most often in a child aged about 3 to 5.",
+   "why": "The page gives 3 to 5, not 2 to 5"
+  },
+  {
+   "condition": "colon cancer",
+   "before": "Low iron in an older adult is colon cancer until shown otherwise.",
+   "after": "Low iron in an older adult can be slow bleeding from a colon cancer, so the colon is checked.",
+   "why": "The old line was a slogan; the page calls low iron a warning sign"
+  },
+  {
+   "condition": "placenta previa",
+   "before": "A soft uterus.",
+   "after": "The uterus is not tender.",
+   "why": "The page contrasts the two by tenderness, not by a soft uterus"
+  },
+  {
+   "condition": "acromegaly",
+   "before": "Rings and shoes get tight.",
+   "after": "Hands and feet grow, so rings and shoes get tight.",
+   "why": "Reworded around what the page states"
+  },
+  {
+   "condition": "ischemic colitis",
+   "before": "Crampy left-sided pain, then bloody stool within a day, in an older adult.",
+   "after": "Sudden crampy pain, usually on the left, then bloody stool.",
+   "why": "The page confirms the left side; \"within a day\" and older age were not found, so they are gone"
+  },
+  {
+   "condition": "celiac disease",
+   "before": "Low iron that does not improve.",
+   "after": "Low iron, because the gut absorbs it badly.",
+   "why": "Reworded around what the page states"
+  }
+ ],
+ "open": [
+  {
+   "condition": "breast cancer",
+   "line": "126f0",
+   "text": "A hard, fixed lump that does not hurt.",
+   "pages_say": "One page says painless, for men. Hard and fixed were not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18564/"
+   ]
+  },
+  {
+   "condition": "pheochromocytoma",
+   "line": "140a0",
+   "text": "A panic attack feels similar, but metanephrines are normal.",
+   "pages_say": "Metanephrines are confirmed as the test. The comparison with a panic attack was not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-145107/"
+   ]
+  },
+  {
+   "condition": "hydrocephalus",
+   "line": "166a0",
+   "text": "In dementia with brain shrinkage the ventricles look large too, but the grooves are wide as well.",
+   "pages_say": "The page compares the grooves in scoring scans, but does not make this comparison with dementia.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-91516/"
+   ]
+  },
+  {
+   "condition": "greater trochanteric pain syndrome",
+   "line": "244a0",
+   "text": "Hip arthritis hurts in the groin.",
+   "pages_say": "The page lists hip arthritis as a look-alike. Groin pain as the difference was not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22895/"
+   ]
+  },
+  {
+   "condition": "deep vein thrombosis",
+   "line": "23a0",
+   "text": "A ruptured Baker cyst or cellulitis can look the same, so an ultrasound is used.",
+   "pages_say": "The page says to rule out cellulitis. It does not mention a Baker cyst.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20298/",
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20301/"
+   ]
+  },
+  {
+   "condition": "myocarditis",
+   "line": "29f1",
+   "text": "A raised troponin with open coronary arteries.",
+   "pages_say": "The page lists a raised troponin. No line says the coronary arteries are open.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17161/",
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-25470/"
+   ]
+  },
+  {
+   "condition": "bronchiectasis",
+   "line": "50a0",
+   "text": "COPD follows smoking and gives less sputum.",
+   "pages_say": "The page says many people with COPD also have this. Nothing compares the amount of sputum.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18639/"
+   ]
+  },
+  {
+   "condition": "sinusitis",
+   "line": "53f1",
+   "text": "Pain over the cheek or forehead that is worse on bending forward.",
+   "pages_say": "The page lists facial pain and pressure, but not that bending forward makes it worse.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-35997/"
+   ]
+  },
+  {
+   "condition": "achalasia",
+   "line": "56a0",
+   "text": "Trouble with solids first, then liquids, suggests a cancer.",
+   "pages_say": "The pages do not say this order points to cancer. One says achalasia itself often starts with solids.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17083/"
+   ]
+  },
+  {
+   "condition": "liver cancer",
+   "line": "75a0",
+   "text": "Most tumors in the liver have spread there from somewhere else, often the colon.",
+   "pages_say": "The page says most liver metastases come from the colon, but not that they outnumber primary tumors.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22805/"
+   ]
+  },
+  {
+   "condition": "fatty liver disease",
+   "line": "90a0",
+   "text": "Alcohol gives the same picture under the microscope, so intake matters.",
+   "pages_say": "No line says the two look the same under the microscope.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-25947/"
+   ]
+  },
+  {
+   "condition": "Wilms tumor",
+   "line": "106a0",
+   "text": "A neuroblastoma often crosses the midline, and the child looks sick.",
+   "pages_say": "No page compares the two this way.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31369/"
+   ]
+  },
+  {
+   "condition": "testicular torsion",
+   "line": "111a0",
+   "text": "Epididymitis comes on slowly, and the reflex is still there.",
+   "pages_say": "The slow start is confirmed. That the cremasteric reflex stays was not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-29993/"
+   ]
+  },
+  {
+   "condition": "type 2 diabetes",
+   "line": "142a0",
+   "text": "A thin person who gets sick within weeks more likely has type 1.",
+   "pages_say": "No line gives body build or speed as the way to tell them apart.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20429/"
+   ]
+  },
+  {
+   "condition": "ALS",
+   "line": "164a0",
+   "text": "If feeling is lost too, look at the neck: a narrowed canal can press on the cord and roots.",
+   "pages_say": "Neck disease is on the page as a look-alike. That lost feeling points to it was not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17497/"
+   ]
+  },
+  {
+   "condition": "glioblastoma",
+   "line": "167a0",
+   "text": "Several round tumors at once usually came from a cancer elsewhere.",
+   "pages_say": "The page shows several metastases, but does not state this rule.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22272/"
+   ]
+  },
+  {
+   "condition": "brain metastases",
+   "line": "180a0",
+   "text": "A glioblastoma is usually one uneven tumor.",
+   "pages_say": "Nothing says a glioblastoma is usually a single tumor.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18526/"
+   ]
+  },
+  {
+   "condition": "brain metastases",
+   "line": "180h1",
+   "text": "They stick where arteries narrow, at the edge of the gray matter.",
+   "pages_say": "The gray and white matter border was not found for metastases.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18526/"
+   ]
+  },
+  {
+   "condition": "ankle sprain",
+   "line": "218a0",
+   "text": "Tender bone at the back edge of either ankle bump, or trouble taking four steps, calls for an X-ray.",
+   "pages_say": "Bone tenderness and four steps are both there. The \"back edge\" was not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-17600/"
+   ]
+  },
+  {
+   "condition": "osteosarcoma",
+   "line": "228a0",
+   "text": "Growing pains are in both legs and leave no lump.",
+   "pages_say": "The page only says growing pains are often blamed first.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26391/"
+   ]
+  },
+  {
+   "condition": "Paget disease of bone",
+   "line": "230f1",
+   "text": "Bone pain, or a hat that no longer fits.",
+   "pages_say": "Bone pain and skull changes are confirmed. The hat was not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-26520/"
+   ]
+  },
+  {
+   "condition": "scoliosis",
+   "line": "233a0",
+   "text": "Pain, or a curve to the left, calls for an MRI.",
+   "pages_say": "One page says an MRI is not needed in a typical case. Pain or a left curve as the reason was not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-686/"
+   ]
+  },
+  {
+   "condition": "rotator cuff tear",
+   "line": "236h1",
+   "text": "Supraspinatus is the one hit most often.",
+   "pages_say": "Supraspinatus is discussed most, but no line says it tears most often.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK547664/",
+    "https://www.ncbi.nlm.nih.gov/books/NBK482410/",
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-28651/"
+   ]
+  },
+  {
+   "condition": "De Quervain tenosynovitis",
+   "line": "241a0",
+   "text": "Arthritis at the base of the thumb hurts at the joint itself when it is ground.",
+   "pages_say": "The page lists thumb arthritis as a look-alike, without the grind test.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-20270/"
+   ]
+  },
+  {
+   "condition": "Marfan syndrome",
+   "line": "266a0",
+   "text": "The danger is aortic dissection. In homocystinuria the lens slips down and thinking is affected.",
+   "pages_say": "The page links both conditions to a slipped lens. The direction and the effect on thinking were not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-24744/"
+   ]
+  },
+  {
+   "condition": "hemochromatosis",
+   "line": "267a0",
+   "text": "Fatty liver also raises ferritin, but transferrin saturation is usually normal.",
+   "pages_say": "A raised ferritin in fatty liver is confirmed. A normal transferrin saturation was not found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-22724/",
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-18923/"
+   ]
+  },
+  {
+   "condition": "Wilson disease",
+   "line": "268a0",
+   "text": "Any person under 40 with unexplained liver or movement trouble is tested.",
+   "pages_say": "No age cutoff was found.",
+   "links": [
+    "https://www.ncbi.nlm.nih.gov/books/n/statpearls/article-31370/"
+   ]
+  }
+ ]
+}

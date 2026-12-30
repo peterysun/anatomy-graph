@@ -289,3 +289,4 @@ button.diffRow:hover{background:var(--fill)}
 .example.ill{display:flex;align-items:center;gap:11px}.example.ill i{flex:none;width:11px;height:11px;border-radius:50%}
 .opt.right:disabled,.opt.wrong:disabled{opacity:1;color:var(--ink)}
 .sys{border-top:1px solid var(--line)}.sys>summary{padding:13px 0;font-weight:600;cursor:pointer}.sys>summary small{color:var(--dim);font-weight:400;margin-left:4px}.sys>.row{margin:10px 0 16px}.side{padding-left:22px}
+.tocheck{white-space:nowrap;margin-left:4px;font-weight:600;color:#a4501c}
