@@ -105,7 +105,7 @@ The overlay uses standard anatomy. The branch tree changes for each scenario. Th
 
 ## Packaging
 See [the verification report](HANDOFF/REPORT.md) in the full repository. Stage public files with `python3 build/stage.py path/to/empty-site-folder`. The [iOS wrapper](native/README.md) is a separate unsigned project. The web build does not require npm or a compilation step.
-- **Conditions:** 13 common conditions, each linked to where it starts and what it affects on the 3D body, with sources and a short test. Not yet reviewed by a clinician.
+- **Conditions:** 274 conditions in 13 systems, each linked to where it starts and what it affects on the 3D body, with look-alikes, sources and a test. Written by AI from linked sources, not yet reviewed by a clinician.
 - **Connections:** any muscle, nerve or artery with its direct links, pinned to the body, with a heatmap of what you know.
 - PDF reading: pdf.js (Mozilla), Apache-2.0, in `vendor/`.
 

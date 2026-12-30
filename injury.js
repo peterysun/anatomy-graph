@@ -52,5 +52,5 @@ const Injury=(()=>{
   const list=()=>'<h3>Common injuries</h3><div class="names one">'+COMMON.map(([t],k)=>`<button data-inj="${k}">${esc(t)}</button>`).join('')+'</div>';
   /** A marker on the nerve where it is cut. */
   function mark(){const p=site()&&point(cutN,i);if(view!=='cut')return;if(p){const q=Shape.at(p);buildPath([],[{p:q,r:4.5,col:[255,70,60,255]}])}else if(pathVAO){gl.deleteVertexArray(pathVAO.vao);pathVAO=null;dirty=true}}
-  return{SITES,COMMON,SRC,site,choose,spared,extra,point,nearest,bar,wire,open,fresh,list,mark,get nerve(){return nerve},get index(){return i}}
+  return{joint:(n,s='right')=>JT?.[s][n]||null,SITES,COMMON,SRC,site,choose,spared,extra,point,nearest,bar,wire,open,fresh,list,mark,get nerve(){return nerve},get index(){return i}}
 })();

@@ -536,7 +536,7 @@ async def check_shell(pg):
         await pg.click('.place[data-place=practice]');await pg.evaluate("setView('practice')");await pg.click('#'+b);await pg.wait_for_function("(x)=>panel.querySelector('h2')?.textContent.includes(x)",arg=text,timeout=60000);assert await pg.is_visible('#toPractice');await pg.click('#toPractice')
     await pg.click('.place[data-place=notes]');await pg.wait_for_selector('#classNotes')
     # search reaches structures, signs and tools
-    for q,js in [('wrist dr',"view==='cut'&&cutN==='radial nerve'"),('lab prac',"panel.querySelector('h2').textContent==='Lab practical'"),('fcr',"view==='explore'&&sel==='flexor carpi radialis'"),('brachial artery',"view==='cut'&&cutA==='brachial artery'"),('scaphoid',"view==='explore'&&HLB.size===1"),('erb',"view==='neuro'&&NC.level==='C5'")]:
+    for q,js in [('wrist dr',"view==='cut'&&cutN==='radial nerve'"),('lab prac',"panel.querySelector('h2').textContent==='Lab practical'"),('fcr',"view==='explore'&&sel==='flexor carpi radialis'"),('brachial artery',"view==='cut'&&cutA==='brachial artery'"),('scaphoid',"view==='explore'&&HLB.size===1"),('erb',"view==='neuro'&&NC.level==='C5'"),('appendicitis',"view==='connect'&&Connect.at?.name==='appendicitis'"),('scaphoid fr',"view==='connect'&&Connect.at?.name==='scaphoid fracture'")]:
         await pg.keyboard.press('Escape');await pg.fill('#findQ',q);await pg.press('#findQ','Enter');await pg.wait_for_function(js,timeout=60000)
     # layers, hide, isolate, direction ring
     await pg.evaluate("()=>{setView('explore');sel='external oblique';renderExplore()}")
@@ -864,35 +864,46 @@ async def check_astra_grounding(pg):
 
 
 async def check_conditions(pg):
-    """Every condition points at parts that exist, on the right side, and the test records what was answered."""
+    """Every condition points at parts that exist, and the test records what was answered."""
     keep=await pg.evaluate("JSON.stringify([S.dis??null,S.heat??null])")
-    await pg.evaluate("()=>{S.dis={};S.heat=false;setView('explore')}");await pg.click('#exIll');await pg.wait_for_selector('[data-ill]')
-    names=await pg.evaluate("CONDITIONS.map(d=>d.n)");assert len(names)==len(set(names))==await pg.locator('[data-ill]').count()>=10
+    await pg.evaluate("()=>{S.dis={};S.heat=false;setView('explore')}");await pg.click('#exIll');await pg.wait_for_selector('#cnGroups')
+    names=await pg.evaluate("CONDITIONS.map(d=>d.n)");assert len(names)==len(set(names))==await pg.locator('[data-ill]').count()>=200
     await pg.evaluate("Promise.all([Life.load(),loadNeuro()])")
-    bad=await pg.evaluate("""()=>{const o=[];for(const d of CONDITIONS){if(d.how.length!==3||!d.find.length||!d.apart||!d.s.length||d.s.some(([,u])=>!/^https:\\/\\/www\\.ncbi\\.nlm\\.nih\\.gov\\/books\\/NBK\\d+\\/$/.test(u)))o.push([d.n,'text']);
-      const L=Connect.links({kind:'disease',name:d.n});for(const x of[...L.left,...L.right]){const q=Connect.spot(x);if(!q)o.push([d.n,x.name,'no place on the body']);if(x.kind==='muscle'&&(!M()[x.name]||q?.[0]>15))o.push([d.n,x.name]);
+    bad=await pg.evaluate("""()=>{const o=[];for(const d of CONDITIONS){if(d.how.length!==3||!d.find.length||!d.apart||!d.a||!d.s.length||d.s.some(([t,u])=>!t||!/^(NBK\\d+|n\\/statpearls\\/article-\\d+)$/.test(u)))o.push([d.n,'text']);
+      if(d.of){const m=CONDITIONS.find(x=>x.n===d.of);if(!m||m.of)o.push([d.n,'side case of nothing'])}
+      // the clues must not say the answer
+      const key=d.n.toLowerCase().split(/[^a-z]+/).filter(w=>w.length>6&&!/syndrome|disease|failure|fracture|palsy|infection|chronic|primary|cancer|stenosis|regurgitation|enlarged|artery|cerebral|posterior|anterior|injury|rupture|blocked|behind|bottom|dislocation|systemic|shoulder|obstruction|insufficiency|compression|compartment|headache|middle|pressure|abdominal|kidneys|bladder|prostate|positional|thyroid|ischemia|pregnancy|stroke|muscular|nephrotic|stable|tension|greater|pulmonary/.test(w));
+      const f=d.find.join(' ').toLowerCase();for(const w of key)if(f.includes(w))o.push([d.n,w,'clue gives it away']);
+      const L=Connect.links({kind:'disease',name:d.n});for(const x of[...L.left,...L.right]){const q=Connect.spot(x);if(!q||q.some(v=>!isFinite(v)))o.push([d.n,x.name,'no place on the body']);if(x.kind==='muscle'&&(!M()[x.name]||q?.[0]>15))o.push([d.n,x.name]);if(x.kind==='nerve'&&!G.nerves[x.name])o.push([d.n,x.name]);
         if(x.kind==='injury'&&!Injury.SITES[x.name.split('|')[0]]?.[+x.name.split('|')[1]])o.push([d.n,x.name])}
       // a muscle listed under a nerve problem must be lost when that nerve is cut there
-      for(const w of L.left)if(w.kind==='injury'){const[n,k]=w.name.split('|'),s=Injury.SITES[n][+k];for(const x of L.right)if(!musclesOf(n).includes(x.name)||s.spare==='all'||s.spare.includes(x.name))o.push([d.n,x.name,'not weakened by this injury'])}
-      const w=d.life?.block;if(w&&!Life.part(w)?.cut)o.push([d.n,w,'cannot be blocked'])}return o}""");assert not bad,bad
+      for(const w of L.left)if(w.kind==='injury'){const[n,k]=w.name.split('|'),s=Injury.SITES[n][+k];for(const x of L.right)if(x.kind==='muscle'&&(!musclesOf(n).includes(x.name)||s.spare==='all'||s.spare.includes(x.name)))o.push([d.n,x.name,'not weakened by this injury'])}
+      const w=d.life?.block;if(w&&!Life.part(w)?.cut)o.push([d.n,w,'cannot be blocked'])}return o}""");assert not bad,bad[:12]
     # the blockage is the app's own blood simulation, so it has to reach the parts named
-    r=await pg.evaluate("""()=>{const o={};for(const d of CONDITIONS)if(d.life?.block){Life.block(d.life.block);const E=Life.effects();for(const[k,n]of d.h)if(k==='brain')o[n]=E.brain.some(x=>x[0]===n);else if(k==='organ'&&Life.part(n)?.cut)o[n]=E.vessels.some(p=>p.n===n);}Life.cuts=[];return o}""")
-    assert len(r)>=8 and all(r.values()),r
+    r=await pg.evaluate("""()=>{const o={};for(const d of CONDITIONS)if(d.life?.block){Life.block(d.life.block);const E=Life.effects();for(const[k,n]of d.h)if(k==='brain')o[d.n+': '+n]=E.brain.some(x=>x[0]===n);else if(k==='organ'&&Life.part(n)?.cut)o[d.n+': '+n]=E.vessels.some(p=>p.n===n);}Life.cuts=[];return o}""")
+    miss=[k for k,v in r.items() if not v];assert len(r)>=14 and not miss,miss
     await pg.evaluate("Connect.open('disease','heart attack, front wall')");await pg.wait_for_selector('#cnMemo');await pg.wait_for_timeout(1200)
-    assert await pg.evaluate("Life.on&&Life.cuts.length===1&&Connect.nodes.length===4");await pg.screenshot(path=str(SHOTS/'conditions-heart.png'))
-    # leaving puts the body back
-    await pg.click('#cnDone');assert await pg.evaluate("view==='explore'&&!Life.on&&!Life.cuts.length&&!HLB.size")
+    assert await pg.evaluate("Life.on&&Life.cuts.length===1&&Connect.nodes.length===4") and await pg.locator('#panel [data-ill]').count()==2;await pg.screenshot(path=str(SHOTS/'conditions-heart.png'))
+    # a condition of the female organs borrows her body, puts dots on it, and gives the student's own body back
+    was=await pg.evaluate("Body.state.sex");await pg.evaluate("Connect.open('disease','uterine fibroids')");await pg.wait_for_function("Connect.at?.name==='uterine fibroids'&&Connect.nodes.length>1&&Body.state.sex==='f'",timeout=60000)
+    await pg.wait_for_timeout(1200);assert await pg.evaluate("Connect.nodes.every(x=>x.q.raw)");await pg.screenshot(path=str(SHOTS/'conditions-uterus.png'))
+    await pg.click('#cnDone');await pg.wait_for_function("w=>Body.state.sex===w",arg=was,timeout=30000)
+    assert await pg.evaluate("view==='explore'&&!Life.on&&!Life.cuts.length&&!HLB.size")
+    # deep brain, then the ordinary brain surface again
+    await pg.evaluate("Connect.open('disease','Parkinson disease')");await pg.wait_for_function("Connect.nodes.length>1");await pg.evaluate("Connect.open('disease','stroke, left middle cerebral artery')");await pg.wait_for_function("Connect.nodes.length===6&&Life.cuts.length===1")
     # from a nerve to its condition and back
     await pg.evaluate("Connect.open('nerve','median nerve')");await pg.wait_for_timeout(600);await pg.locator('#conn g[aria-label^="Condition: Carpal"] rect').click();await pg.wait_for_timeout(500)
     assert await pg.inner_text('#cnName')=='Carpal tunnel syndrome';await pg.click('#cnBack');assert await pg.inner_text('#cnName')=='Median nerve'
+    # find by a finding, not only by name
+    await pg.evaluate("Connect.conditions()");await pg.fill('#cnFind','snuffbox');assert await pg.locator('#cnHits [data-ill]').first.get_attribute('data-ill')=='scaphoid fracture';await pg.fill('#cnFind','')
     # the test: nothing on the body gives the answer away, one right and one wrong are both recorded
-    await pg.evaluate("Connect.test()")
+    await pg.evaluate("Connect.test('Nerves')")
     for want in(True,False):
-        f=await pg.inner_text('.steps');d=await pg.evaluate("f=>CONDITIONS.find(d=>f.includes(d.find[0]))",f);assert not await pg.evaluate("Connect.nodes.length||Life.on")
-        opts=await pg.locator('#cnOpts button').all_inner_texts();assert len(set(opts))==4 and d['a'] in opts
-        await pg.locator('#cnOpts button').nth(opts.index(d['a']) if want else next(i for i,x in enumerate(opts) if x!=d['a'])).click()
+        f=await pg.inner_text('.steps');d=await pg.evaluate("f=>CONDITIONS.find(d=>d.find.every(t=>f.includes(t)))",f);assert d['g']=='Nerves' and not await pg.evaluate("Connect.nodes.length||Life.on")
+        opts=await pg.evaluate("[...document.querySelectorAll('#cnOpts button')].map(b=>b.textContent)");me=await pg.evaluate("n=>cap(n)",d['n']);assert len(set(opts))==4 and me in opts
+        await pg.locator('#cnOpts button').nth(opts.index(me) if want else next(i for i,x in enumerate(opts) if x!=me)).click()
         assert await pg.evaluate("n=>S.dis[n].box",d['n'])==(1 if want else 0);await pg.wait_for_function("Connect.nodes.length>0",timeout=20000);await pg.click('#cnNext')
-    await pg.click('#cnAll');assert await pg.evaluate("[...document.querySelectorAll('[data-ill] i')].filter(i=>i.style.background!=='rgb(169, 174, 171)').length")==2
+    await pg.click('#cnAll');assert await pg.evaluate("[...document.querySelectorAll('#cnGroups [data-ill] i')].filter(i=>i.style.background!=='rgb(169, 174, 171)').length")==2
     await pg.evaluate("k=>{[S.dis,S.heat]=JSON.parse(k);S.dis??={};save();setView('explore')}",keep)
 
 async def check_connections(pg):

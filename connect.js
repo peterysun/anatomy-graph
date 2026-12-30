@@ -7,7 +7,7 @@ const Connect=(()=>{
   let at=null,trail=[],nodes=[],more=0,t=0,last='';  // at = {kind,name}
   const same=(a,b)=>a&&b&&a.kind===b.kind&&a.name===b.name;
   const svg=()=>{let s=$('conn');if(!s){s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.id='conn';$('names').after(s)}return s};
-  const KIND={muscle:'Muscle',nerve:'Nerve',artery:'Artery',injury:'Injury',notes:'Your notes',disease:'Condition',organ:'Inside',brain:'Brain',bone:'Bone',place:'Tendon'};
+  const KIND={muscle:'Muscle',nerve:'Nerve',artery:'Artery',injury:'Injury',notes:'Your notes',disease:'Condition',organ:'Inside',brain:'Brain',bone:'Bone',place:'Place'};
   const cond=n=>CONDITIONS.find(d=>d.n===n);
   const nodeOf=([kind,name,label,near])=>({kind,name,label,near});
   /** Conditions that touch this muscle, nerve or artery. */
@@ -40,7 +40,7 @@ const Connect=(()=>{
   }
   const points=p=>{const o=[];for(let v=p.v[0];v<p.v[0]+p.v[1];v++)o.push([0,1,2].map(j=>P.pos[v*3+j]/65535*P.sc+P.lo[j]));return o};
   /** A point on an inner part: its own vertex nearest its middle, because vessels curve away from theirs. */
-  const seen={};function organ(n){if(seen[n])return seen[n];const D=Life.data,p=D?.parts.find(p=>p.n===n);if(!p)return null;let b=1e18,r=p.c;for(let i=p.v0;i<p.v1;i+=3){const q=[0,1,2].map(j=>D.lo[j]+D.g.pos[i*3+j]/65535*D.sc),d=(q[0]-p.c[0])**2+(q[1]-p.c[1])**2+(q[2]-p.c[2])**2;if(d<b){b=d;r=q}}return seen[n]=r}
+  const seen={};function organ(n){if(seen[n])return seen[n];const D=Life.data,p=D?.parts.find(p=>p.n===n);if(!p)return null;let b=1e18,r=p.c;for(let i=p.v0;i<p.v1;i+=3){const q=[0,1,2].map(j=>D.lo[j]+D.g.pos[i*3+j]/65535*D.sc),d=(q[0]-p.c[0])**2+(q[1]-p.c[1])**2+(q[2]-p.c[2])**2;if(d<b){b=d;r=q}}r=[...r];r.raw=p.sex==='f'||p.s==='fbone';return seen[n]=r}
   /** A real point on the right side of the body, or null when the model has no such part. */
   function spot(x){
     if(x.kind==='injury'){const[n,k]=x.name.split('|');return Injury.point(n,+k)||(x.near?spot({kind:'muscle',name:x.near}):x.label?spot({kind:'nerve',name:n}):null)}
@@ -48,6 +48,7 @@ const Connect=(()=>{
     if(x.kind==='brain')return NJ?.parts.find(p=>p.n===x.name)?.c||null;
     if(x.kind==='organ')return organ(x.name);
     if(x.kind==='bone')return P.parts.find(p=>p.k==='bone'&&p.n===x.name)?.c||null;
+    if(x.kind==='place'&&x.near){const[k,n,side]=x.near;return k==='joint'?Injury.joint(n,side):spot({kind:k,name:n})}
     if(x.kind==='place'){const p=P.parts.find(p=>p.m==='soleus'&&p.side==='right'),q=points(p),z=Math.min(...q.map(v=>v[2]))+40,b=q.filter(v=>Math.abs(v[2]-z)<6);return[0,1,2].map(j=>b.reduce((a,v)=>a+v[j],0)/b.length)} // 4 cm above the heel
     const ps=x.kind==='muscle'?(muscleParts[x.name]||[]).map(k=>P.parts[k]):P.parts.filter(p=>x.kind==='nerve'?p.nv===x.name:p.k==='artery'&&p.ar===x.name);
     const p=ps.find(p=>p.side==='right')||ps[0];if(!p)return null;
@@ -69,7 +70,9 @@ const Connect=(()=>{
 
   /* ---------- drawing ---------- */
   function area(){const w=innerWidth>700,r=$('side').getBoundingClientRect();return w?{x0:$('rail').getBoundingClientRect().right+14,x1:r.left-14,y0:78,y1:innerHeight-86,row:46,max:MAX}:{x0:8,x1:innerWidth-8,y0:66,y1:r.top-14,row:42,max:Math.max(3,Math.min(6,Math.floor((r.top-80)/42)))}}
-  function project(q){const[x,y,z]=Shape.at(q),w=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];return[(.5+.5*(VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/w)*innerWidth,(.5-.5*(VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/w)*innerHeight]}
+  /** Atlas point to the body on screen. Organs from the female scan are already in her frame. */
+  const world=q=>q.raw?q:Shape.at(q);
+  function project(q){const[x,y,z]=world(q),w=VP[3]*x+VP[7]*y+VP[11]*z+VP[15];return[(.5+.5*(VP[0]*x+VP[4]*y+VP[8]*z+VP[12])/w)*innerWidth,(.5-.5*(VP[1]*x+VP[5]*y+VP[9]*z+VP[13])/w)*innerHeight]}
   const label=x=>x.label?x.label:x.kind==='injury'?'Cut: '+siteName(x.name).replace(/^./,c=>c.toLowerCase()):x.kind==='notes'?x.n+' of your cards':cap(x.name.replace(/^set of | muscle$/g,''));
   /** Put each column in the order its targets appear, so lines do not cross. */
   function layout(){
@@ -104,23 +107,43 @@ const Connect=(()=>{
     if(x.kind==='organ'){const n=x.name;setView('inside');Inside.open().then(()=>{const k=Life.data?.parts.findIndex(p=>p.n===n);if(k>=0&&view==='inside')Inside.pickPart(Life.data.parts[k].k)});return}
     if(x.kind==='brain')return setView('neuro');
     if(x.kind==='bone')return void Inside.go(x.name.toLowerCase());
-    if(x.kind==='place')return go({kind:'muscle',name:'soleus'});
+    if(x.kind==='place')return x.near?.[0]==='muscle'?go({kind:'muscle',name:x.near[1]}):x.near?undefined:go({kind:'muscle',name:'soleus'});
     go(x)
   }
   function go(x,back){if(at&&!back&&!same(at,x))trail.push(at);if(trail.length>12)trail.shift();at={kind:x.kind,name:x.name};show()}
   /* ---------- conditions: the same view, with the living body switched on when the problem is inside ---------- */
   const NECK=/skull|mandible|frontal|parietal|temporal|occipital|sphenoid|ethmoid|maxilla|zygomatic|nasal|lacrimal|vomer|palatine|concha|tooth|hyoid/i,CAGE=/\brib\b|costal|sternum|manubrium|xiphoid|clavicle|scapula/i;
   const LIFE={heart:p=>p.s==='heart'||/coronary|interventricular|septal branch|conus artery|ascending aorta|arch of aorta/i.test(p.n)&&p.s!=='vein',brain:p=>p.s==='artery'&&/cerebral|communicating|basilar|internal carotid|vertebral|cerebellar/i.test(p.n),
-    leg:p=>p.s==='artery'&&/^right .*(femoral|popliteal|tibial|fibular|peroneal|dorsalis pedis|plantar|external iliac)/i.test(p.n),gut:p=>p.s==='organ'&&/appendix|ascending colon|ileocecal/i.test(p.n)&&!/descending|sigmoid|transverse/i.test(p.n)};
-  const inner=()=>at?.kind==='disease'&&view==='connect'?cond(at.name).life?.show:null;
+    chest:p=>p.s==='heart'||p.s==='lung'||/^trachea|main bronchus/i.test(p.n),lungs:p=>p.s==='lung'||/^trachea|main bronchus/i.test(p.n),airway:p=>p.s==='airway',
+    heartlung:p=>p.s==='lungart'||p.s==='heart'||p.n==='Lower lobe of right lung',heartliver:p=>p.s==='heart'||/^liver|caudate lobe of|inferior vena cava/i.test(p.n)||p.n==='Superior vena cava',
+    aorta:p=>/aorta|^(left|right|trunk of (left|right)) renal artery|common iliac artery|^(left|right) kidney|brachiocephalic|common carotid|subclavian artery|celiac artery|superior mesenteric artery$/i.test(p.n)&&p.s!=='vein',
+    legveins:p=>p.s==='vein'&&/^right .*(femoral|popliteal|tibial|fibular|saphenous|external iliac)/i.test(p.n),
+    circle:p=>p.s==='artery'&&/cerebral|communicating|basilar|internal carotid|vertebral|cerebellar/i.test(p.n),
+    bile:p=>p.s==='organ'&&/gallbladder|biliary|hepatic duct|cystic|pancrea|duodenum|duct of caudate/i.test(p.n)||/^liver segment (II|III|IV|IX)$/i.test(p.n)&&at.name==='pancreatic cancer',
+    gutliver:p=>p.s==='organ'&&/^liver|caudate lobe of|gallbladder|spleen|stomach|esophagus|duodenum|pancreas$|colon$/i.test(p.n)||p.n==='Hepatic portal vein'||/kidney/i.test(p.n),
+    renal:p=>/kidney|ureter|bladder|adrenal|^urethra|renal artery|renal vein|abdominal aorta|inferior vena cava|suprarenal/i.test(p.n)&&!/gall/i.test(p.n),
+    male:p=>/testis|epididymis|prostate|seminal|deferent|penis|urethra|^urinary bladder$|abdominal aorta|^left renal vein/i.test(p.n),
+    female:p=>/uter|ovar|vagina|cervix|broad lig|bladder, female|round lig|cardinal/i.test(p.n)&&!/ureter/i.test(p.n),breast:p=>/breast|axillary artery/i.test(p.n),
+    belly:p=>p.s==='organ'&&/liver|gallbladder|spleen|stomach|esophagus|duodenum|pancrea|jejunum|ileum|colon|rectum|appendix/i.test(p.n),
+    chestbelly:p=>/^trachea|bronch|pancrea|ileum|deferent/i.test(p.n)&&p.s!=='artery',whole:p=>/kidney|^liver|spleen|pancrea|esophagus|thymus|^trachea|main bronchus/i.test(p.n)&&['organ','airway'].includes(p.s)||p.s==='heart'||/^(arch of aorta|ascending aorta|descending thoracic aorta|abdominal aorta)$/i.test(p.n)||p.s==='lung'&&at?.kind==='disease'&&[...cond(at.name).w,...cond(at.name).h].some(x=>x[1]===p.n),
+    deep:p=>false,
+    leg:p=>p.s==='artery'&&/^right .*(femoral|popliteal|tibial|fibular|peroneal|dorsalis pedis|plantar|external iliac)/i.test(p.n),gut:p=>p.s==='organ'&&(at.name==='appendicitis'?/^(appendix|ascending colon|ileocecal junction)$/i.test(p.n):/esophagus|stomach|duodenum|jejunum|ileum|ileocecal|colon|rectum|appendix/i.test(p.n))||p.s==='artery'&&/superior mesenteric artery$/i.test(p.n)&&!!cond(at.name).life?.block};
+  const partOf=n=>Life.data.parts.find(p=>p.n===n);
+  const inner=()=>at?.kind==='disease'&&view==='connect'?cond(at.name).life?.show:null,head=s=>['brain','deep','circle'].includes(s);
+  const nameBrain=d=>[...d.w,...d.h].filter(x=>x[0]==='brain'||x[3]?.[0]==='brain').map(x=>x[0]==='brain'?x[1]:x[3][1]);
   /** Parts of the outer body that would hide what this condition is about. */
-  function mask(p){const d=at?.kind==='disease'&&cond(at.name);if(d?.bare)return p.k==='ctx'||p.k==='nerve'?p.side==='left'||!d.bare.includes(p.nv):p.k==='muscle'&&(p.side==='left'||!d.h.some(x=>x[1]===p.m));const s=inner();if(!s||!Life.on)return false;if(p.k==='nerve'||p.k==='ctx')return true;if(p.k==='muscle')return p.side==='left'||!links(at).right.some(x=>x.name===p.m);if(p.k!=='bone')return false;return s==='brain'?p.c[2]>SKULLZ-30&&!/vertebra/i.test(p.n):s==='leg'?false:CAGE.test(p.n)||NECK.test(p.n)}
+  const famOf=d=>d.bare||[...d.w,...d.h].filter(x=>x[0]==='injury'||x[0]==='nerve').map(x=>x[1].split('|')[0]);
+  function mask(p){const d=at?.kind==='disease'&&cond(at.name);if(d?.bare)return p.k==='ctx'||p.k==='nerve'?p.side==='left'||!d.bare.includes(p.nv):p.k==='muscle'&&(p.side==='left'||!d.h.some(x=>x[1]===p.m));const s=inner();if(!s||!Life.on)return false;if(p.k==='ctx')return true;if(p.k==='nerve')return p.side==='left'||!famOf(d).includes(p.nv);if(p.k==='muscle')return p.side==='left'||!links(at).right.some(x=>x.name===p.m);if(p.k!=='bone')return false;return head(s)?p.c[2]>SKULLZ-30&&!/vertebra/i.test(p.n):s==='leg'||s==='legveins'?false:CAGE.test(p.n)||((s==='airway'||nameBrain(d).length>0)&&NECK.test(p.n)&&p.c[2]>1350)}
   function alive(){const s=inner();if(!s||!Life.data){if(Life.on||Life.cuts.length){Life.on=false;Life.cuts=[];Life.mins=0;Life.brainOn(false)}return}
-    Life.sel=-1;Life.on=true;Life.cuts=[];Life.only=LIFE[s];const b=cond(at.name).life.block;if(b){Life.block(b);Life.mins=60}else Life.mins=0;const k=cond(at.name).life.mark;if(k)Life.sel=Life.data.parts.findIndex(p=>p.n===k);Life.brainOn(s==='brain').then(()=>{dirty=true})}
-  async function ready(){try{if(inner()&&!Life.data)await Life.load();if(inner()==='brain')await loadNeuro()}catch(e){console.error(e)}}
+    Life.sel=-1;Life.on=true;Life.cuts=[];const own=new Set([...cond(at.name).w,...cond(at.name).h].map(x=>x[0]==='organ'?x[1]:''));const liver=[...own].some(n=>/^Liver segment/.test(n));Life.only=p=>LIFE[s](p)||own.has(p.n)||(liver&&s!=='bile'&&/^liver segment|^caudate lobe of/i.test(p.n));const b=cond(at.name).life.block;if(b){Life.block(b);Life.mins=60}else Life.mins=0;const d=cond(at.name),k=d.life.mark,ks=k===1?d.w.filter(x=>x[0]==='organ').map(x=>x[1]):k?[k]:[];if(ks.length){const ps=ks.map(partOf).filter(Boolean),all=ps.some(p=>/^liver segment/i.test(p.n))?Life.data.parts.filter(p=>/^liver segment|^caudate lobe of/i.test(p.n)):ps;if(all.length){Life.sel=all[0].k;Life.mates=new Set(all.map(p=>p.k))}}Life.brainOn(s!=='circle'&&(s==='brain'||nameBrain(d).length>0||s==='deep'),s==='deep'?nameBrain(d):null).then(()=>{dirty=true})}
+  /** Some conditions name a brain part, or need the other body. */
+  const needBrain=()=>at?.kind==='disease'&&nameBrain(cond(at.name)).length>0,needSex=()=>at?.kind==='disease'&&view==='connect'?cond(at.name).sex:null;
+  let was=null;
+  async function dress(){const s=needSex(),now=Body.state.sex;if(s&&s!==now){was??=now;await Body.set({sex:s})}else if(!s&&was){const w=was;was=null;if(now!==w)await Body.set({sex:w})}}
+  async function ready(){try{if((inner()||needSex())&&!Life.data)await Life.load();await dress();if(needBrain())await loadNeuro()}catch(e){console.error(e)}}
   function colour(){
     alive();
-    if(at.kind==='disease'){const d=cond(at.name),hit=new Set(d.h.filter(x=>x[0]==='muscle').map(x=>x[1])),src=new Set(d.w.filter(x=>x[0]==='muscle').map(x=>x[1])),fam=d.bare||d.w.filter(x=>x[0]==='injury').map(x=>x[1].split('|')[0]);
+    if(at.kind==='disease'){const d=cond(at.name),hit=new Set(d.h.filter(x=>x[0]==='muscle').map(x=>x[1])),src=new Set(d.w.filter(x=>x[0]==='muscle').map(x=>x[1])),fam=famOf(d);
       paint=(m,p)=>{if(p?.side==='left'||!(hit.has(m)||src.has(m)))return DIM;if(S.heat){const k=mastery(m);return k===null?[176,172,168,255]:heat(k)}return src.has(m)?BAD:d.rest?SIB:d.w[0][0]==='muscle'?SIB:BAD};
       npaint=(n,p)=>p?.side!=='left'&&fam.includes(n)?NERVE:NDIM;apaint=()=>null;showArt=false;HLB=new Set(d.w.filter(x=>x[0]==='bone').map(x=>P.parts.findIndex(p=>p.n===x[1])));setXray([...hit,...src],fam);xray=xray.filter(k=>P.parts[k].side!=='left');recolor();return}
     HLB=new Set();
@@ -131,13 +154,15 @@ const Connect=(()=>{
   }
   /** Face the group and step back far enough to see all of it. */
   function aim(){
-    const L=links(at),q=[at,...L.left,...L.right.slice(0,MAX)].map(spot).filter(Boolean);if(!q.length)return frameRegion('all');
+    const L=links(at),all=[at,...L.left,...L.right.slice(0,MAX)].map(spot).filter(Boolean).map(world);if(!all.length)return frameRegion('all');
+    // a far-off effect (gout and the kidney) must not shrink the place where it happens
+    const q=at.kind==='disease'&&cond(at.name).life?.show!=='whole'?all.filter(v=>Math.hypot(...sub(v,all[0]))<450):all;
     const c=[0,1,2].map(j=>(Math.min(...q.map(v=>v[j]))+Math.max(...q.map(v=>v[j])))/2),r=Math.max(...q.map(v=>Math.hypot(...sub(v,c)))),o=bodyCentre(),dx=(c[0]-o[0])*.45,dy=c[1]-o[1];
-    const y=at.kind==='disease'&&cond(at.name).y;if(y)anim0Yaw(y);else if(Math.hypot(dx,dy)>8)anim0Yaw(Math.atan2(dx,-dy));flyTo(Shape.at(c),Math.max(95,Math.min(300,r*.85+50)))
+    const y=at.kind==='disease'&&cond(at.name).y;if(y)anim0Yaw(y);else if(Math.hypot(dx,dy)>8)anim0Yaw(Math.atan2(dx,-dy));flyTo(c,Math.max(95,Math.min(300,r*.85+50)))
   }
   const say=()=>{const L=links(at),n=L.right.length,s=n===1?'':'s';return at.kind==='muscle'?(n?`${n} other muscle${s} share${n===1?'s':''} its nerve.`:'No other muscle here shares its nerve.'):at.kind==='nerve'?`Supplies ${n} muscle${s} directly.`:n?`Feeds ${n} muscle${s} here.`:'No muscle here is listed under it. Follow its branches.'};
   function show(){
-    const now=at;if(at.kind==='disease'&&((inner()&&!Life.data)||(inner()==='brain'&&!NJ))&&!show.tried){show.tried=true;panel.innerHTML='<h2>'+esc(cap(at.name))+'</h2><p class="note">Loading the inside of the body (5 MB, once)…</p>';ready().then(()=>{if(view==='connect'&&at===now)show();show.tried=false});return}
+    const now=at;if(at.kind==='disease'&&((inner()&&!Life.data)||(needBrain()&&!NEU)||(needSex()&&needSex()!==Body.state.sex))&&!show.tried){show.tried=true;panel.innerHTML='<h2>'+esc(cap(at.name))+'</h2><p class="note">Loading the inside of the body (5 MB, once)…</p>';ready().then(()=>{if(view==='connect'&&at===now)show();show.tried=false});return}
     Injury.choose(null);colour();aim();if(at.kind==='disease')return ill();
     const g=links(at).right.map(x=>x.name).concat(at.kind==='muscle'?[at.name]:[]),cards=CARDS.filter(c=>g.includes(c.m)),memo=S.memo?.[at.name]||'';
     panel.innerHTML=`<div class="row">${trail.length?'<button class="btn small" id="cnBack">← '+esc(cap(trail.at(-1).name))+'</button>':''}<button class="btn small" id="cnDone">Done</button></div><div class="kicker" style="margin-top:16px">${KIND[at.kind]}</div><h2 id="cnName">${esc(cap(at.name))}</h2><p>${say()} <span id="cnMore" class="note"></span></p><p class="note">Tap a name to move there. Turn the body and the lines follow.</p>
@@ -152,35 +177,45 @@ const Connect=(()=>{
   }
   const memoArea=n=>`<h3><label for="cnMemo">My note on this</label></h3><textarea id="cnMemo" class="edit" rows="3" maxlength="2000" placeholder="A memory trick, or what your professor said">${esc(S.memo?.[n]||'')}</textarea><p class="note" id="cnSaved" role="status">Stays with this structure, on this device.</p>`;
   const wireMemo=()=>{$('cnMemo').oninput=e=>{keep(at.name,e.target.value);$('cnSaved').textContent='Saved on this device.'}};
+  /** The main condition and its side cases, without this one. */
+  const kin=d=>{const r=d.of||d.n;return CONDITIONS.filter(x=>x!==d&&(x.n===r||x.of===r))};
+  const row=d=>{const k=know({kind:'disease',name:d.n});return`<button class="example ill" data-ill="${esc(d.n)}"><i style="background:${k===null?'#a9aeab':rgb(heat(k))}"></i>${esc(cap(d.n))}</button>`};
   function ill(){
     const d=cond(at.name),li=a=>a.map(t=>'<li>'+esc(t)+'</li>').join('');
     panel.innerHTML=`<div class="row">${trail.length?'<button class="btn small" id="cnBack">← '+esc(cap(trail.at(-1).name))+'</button>':''}<button class="btn small" id="cnAll">All conditions</button><button class="btn small" id="cnDone">Done</button></div><div class="kicker" style="margin-top:16px">Condition</div><h2 id="cnName">${esc(cap(d.n))}</h2>
-      <h3>How it happens</h3><ol class="steps">${li(d.how)}</ol><h3>What you find</h3><ul class="steps">${li(d.find)}</ul><h3>Easy to confuse</h3><p>${esc(d.apart)}</p>${d.rest?'<p class="note">The names on the right are '+esc(d.rest[0].toLowerCase()+d.rest.slice(1))+'.</p>':''}
+      <h3>How it happens</h3><ol class="steps">${li(d.how)}</ol><h3>What you find</h3><ul class="steps">${li(d.find)}</ul><h3>Easy to confuse</h3><p>${esc(d.apart)}</p>${d.life?.mark?'<p class="note">The part lit in blue-green is where it starts.</p>':d.life?.block?'<p class="note">The dark part has lost its blood, worked out from the vessels in this body.</p>':''}${d.rest?'<p class="note">The names on the right are '+esc(d.rest[0].toLowerCase()+d.rest.slice(1))+'.</p>':''}
+      ${kin(d).length?'<h3 id="cnTwin">Side cases</h3>'+kin(d).map(row).join(''):''}
       <div class="set"><span>Color by what I know<small>Orange is weak, blue is strong, gray is not studied</small></span><input type="checkbox" class="sw" id="cnHeat" ${S.heat?'checked':''} aria-label="Color by what I know"></div>${S.heat?'<div class="legend">weak <i></i> strong</div>':''}
       <div class="row" style="margin-top:14px"><button class="btn primary" id="cnTest">Test me on conditions</button></div>${memoArea(at.name)}
-      <p class="note">Sources: ${d.s.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">StatPearls, ${esc(t)}</a>`).join(', ')}. Checked against these pages by AI, not yet by a clinician. For study, not for care.</p>`;
-    if($('cnBack'))$('cnBack').onclick=()=>go(trail.pop(),true);$('cnAll').onclick=conditions;$('cnDone').onclick=()=>{trail=[];setView('explore')};$('cnHeat').onchange=e=>{S.heat=e.target.checked;save();show()};$('cnTest').onclick=()=>test();wireMemo();panel.scrollTop=0;layout()
+      <p class="note">Sources: ${d.s.map(([t,u])=>`<a href="https://www.ncbi.nlm.nih.gov/books/${u}/" target="_blank" rel="noopener">StatPearls, ${esc(t)}</a>`).join(', ')}. Written and compared with these pages by AI. No clinician has reviewed it yet. For study, not for care.</p>`;
+    if($('cnTwin'))panel.querySelectorAll('[data-ill]').forEach(b=>b.onclick=()=>go({kind:'disease',name:b.dataset.ill}));if($('cnBack'))$('cnBack').onclick=()=>go(trail.pop(),true);$('cnAll').onclick=conditions;$('cnDone').onclick=()=>{trail=[];setView('explore')};$('cnHeat').onchange=e=>{S.heat=e.target.checked;save();show()};$('cnTest').onclick=()=>test(d.g);wireMemo();panel.scrollTop=0;layout()
   }
   /** Leave the current structure: whole body, no lines. */
   function clear(){at=null;nodes=[];svg().innerHTML='';alive();HLB=new Set();paint=()=>null;npaint=()=>null;apaint=()=>null;showArt=false;setXray([],[]);recolor()}
-  /** The list of conditions, grouped by where they are. */
-  async function conditions(){
-    if(view!=='connect')setView('connect');trail=[];clear();frameRegion('all');anim0Yaw(0);const gs=[...new Set(CONDITIONS.map(d=>d.g))];
-    panel.innerHTML=`<div class="row"><button class="btn small" id="cnDone">Done</button></div><h2 id="cnName" style="margin-top:16px">Conditions</h2><p>Pick one to see where it starts and what it affects.</p><div class="row"><button class="btn primary" id="cnTest">Test me</button></div>${gs.map(g=>'<h3>'+esc(g)+'</h3>'+CONDITIONS.filter(d=>d.g===g).map(d=>{const k=know({kind:'disease',name:d.n});return`<button class="example ill" data-ill="${esc(d.n)}"><i style="background:${k===null?'#a9aeab':rgb(heat(k))}"></i>${esc(cap(d.n))}</button>`}).join('')).join('')}<div class="legend">weak <i></i> strong</div><p class="note">Gray means not tested yet.</p>`;
-    $('cnDone').onclick=()=>setView('explore');$('cnTest').onclick=()=>test();panel.querySelectorAll('[data-ill]').forEach(b=>b.onclick=()=>open('disease',b.dataset.ill));panel.scrollTop=0
+  /** The list: one drawer per body system, side cases under their main condition. */
+  let openG='';
+  function conditions(){
+    if(view!=='connect')setView('connect');trail=[];clear();dress();frameRegion('all');anim0Yaw(0);const gs=[...new Set(CONDITIONS.map(d=>d.g))];
+    const block=g=>{const L=CONDITIONS.filter(d=>d.g===g),main=L.filter(d=>!d.of||!L.some(x=>x.n===d.of));return main.map(d=>row(d)+L.filter(x=>x.of===d.n).map(x=>'<div class="side">'+row(x)+'</div>').join('')).join('')};
+    panel.innerHTML=`<div class="row"><button class="btn small" id="cnDone">Done</button></div><h2 id="cnName" style="margin-top:16px">Conditions</h2><p>${CONDITIONS.length} to look up, each on the body. Side cases sit under the main one.</p><div class="row"><button class="btn primary" id="cnTest">Test me on all</button></div><input type="search" class="edit" id="cnFind" style="margin-top:14px" placeholder="Name or finding" aria-label="Find a condition by name or finding"><div id="cnHits"></div><div id="cnGroups">${gs.map(g=>`<details class="sys" data-g="${esc(g)}" ${g===openG?'open':''}><summary>${esc(g)} <small>${CONDITIONS.filter(d=>d.g===g).length}</small></summary>${block(g)}<div class="row"><button class="btn small" data-t="${esc(g)}">Test me on these</button></div></details>`).join('')}</div><div class="legend">weak <i></i> strong</div><p class="note">Gray means not tested yet. Written by AI from linked sources. No clinician has reviewed them.</p>`;
+    const wire=e=>e.querySelectorAll('[data-ill]').forEach(b=>b.onclick=()=>open('disease',b.dataset.ill));
+    $('cnDone').onclick=()=>setView('explore');$('cnTest').onclick=()=>test();panel.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>test(b.dataset.t));panel.querySelectorAll('details.sys').forEach(d=>d.ontoggle=()=>{if(d.open)openG=d.dataset.g});wire($('cnGroups'));
+    $('cnFind').oninput=e=>{const w=e.target.value.toLowerCase().split(/\s+/).filter(Boolean),hay=d=>(d.n+' '+d.also+' '+d.a+' '+d.find.join(' ')).toLowerCase(),h=w.length?CONDITIONS.filter(d=>w.every(t=>hay(d).includes(t))).sort((a,b)=>+b.n.toLowerCase().includes(w[0])-+a.n.toLowerCase().includes(w[0])).slice(0,30):[];$('cnGroups').hidden=w.length>0;$('cnHits').innerHTML=w.length?h.map(row).join('')||'<p class="note">Nothing found.</p>':'';wire($('cnHits'))};
+    panel.scrollTop=0
   }
-  /** Read the findings, name the structure. Weakest first. The body shows the answer afterwards, never before. */
+  /** Read the findings, name the condition. Weakest first, ten at a time. Side cases of the answer come first among the choices. */
   let run=null;
-  function test(){const box=d=>S.dis?.[d.n]?.box??-1;run={q:shuffle([...CONDITIONS]).sort((a,b)=>box(a)-box(b)),i:0,right:0};ask()}
+  function test(g){const box=d=>S.dis?.[d.n]?.box??-1;run={g,q:shuffle(CONDITIONS.filter(d=>!g||d.g===g)).sort((a,b)=>box(a)-box(b)).slice(0,10),i:0,right:0};ask()}
+  function choices(d){const near=shuffle(kin(d)),same=shuffle(CONDITIONS.filter(x=>x!==d&&x.g===d.g&&!near.includes(x))),far=shuffle(CONDITIONS.filter(x=>x.g!==d.g));return shuffle([d,...[...near,...same,...far].slice(0,3)])}
   function ask(){
-    const d=run.q[run.i];trail=[];clear();frameRegion('all');anim0Yaw(0);
-    if(!d){panel.innerHTML=`<h2 id="cnName">${run.right} of ${run.q.length}</h2><p>${run.right===run.q.length?'All of them.':'The ones you missed come first next time.'}</p><div class="row"><button class="btn primary" id="cnAll">See all conditions</button><button class="btn" id="cnDone">Done</button></div>`;$('cnAll').onclick=conditions;$('cnDone').onclick=()=>setView('explore');return}
-    const near=shuffle(CONDITIONS.filter(x=>x!==d&&x.g===d.g)),far=shuffle(CONDITIONS.filter(x=>x.g!==d.g)),o=shuffle([d,...[...near,...far].slice(0,3)]);
-    panel.innerHTML=`<div class="row"><button class="btn small" id="cnAll">Stop</button></div><div class="kicker" style="margin-top:16px">${run.i+1} of ${run.q.length}</div><h2 id="cnName">Where is the problem?</h2><ul class="steps">${d.find.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul><div id="cnOpts">${o.map((x,i)=>`<button class="btn opt" data-o="${i}">${esc(x.a)}</button>`).join('')}</div><div id="cnFb" role="status"></div>`;
+    const d=run.q[run.i];trail=[];clear();dress();frameRegion('all');anim0Yaw(0);
+    if(!d){panel.innerHTML=`<h2 id="cnName">${run.right} of ${run.q.length}</h2><p>${run.right===run.q.length?'All of them.':'The ones you missed come first next time.'}</p><div class="row"><button class="btn primary" id="cnMore2">Ten more</button><button class="btn" id="cnAll">See the list</button></div>`;const g=run.g;$('cnMore2').onclick=()=>test(g);$('cnAll').onclick=conditions;return}
+    const o=choices(d);
+    panel.innerHTML=`<div class="row"><button class="btn small" id="cnAll">Stop</button></div><div class="kicker" style="margin-top:16px">${run.i+1} of ${run.q.length}</div><h2 id="cnName">What is it?</h2><ul class="steps">${d.find.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul><div id="cnOpts">${o.map((x,i)=>`<button class="btn opt" data-o="${i}">${esc(cap(x.n))}</button>`).join('')}</div><div id="cnFb" role="status"></div>`;
     $('cnAll').onclick=conditions;panel.scrollTop=0;
     panel.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const x=o[+b.dataset.o],ok=x===d,r=(S.dis??={})[d.n]??={box:0,seen:0,right:0};r.seen++;r.box=ok?Math.min(3,r.box+1):0;if(ok){r.right++;run.right++}save();
       panel.querySelectorAll('[data-o]').forEach(c=>{const y=o[+c.dataset.o];c.disabled=true;if(y===d)c.classList.add('right');else if(c===b)c.classList.add('wrong')});
-      $('cnFb').innerHTML=`<h3>${ok?'Yes':'Not this time'}: ${esc(d.n)}</h3><p>${esc(ok?d.how[2]:d.how[0]+' '+d.how[1])}</p><div class="row"><button class="btn primary" id="cnNext">Next</button><button class="btn" id="cnSee">Read about it</button></div>`;
+      $('cnFb').innerHTML=`<h3>${ok?'Yes':'Not this time'}</h3><p><b>Where:</b> ${esc(d.a)}. ${esc(d.how[0])}</p><p><b>Easy to confuse:</b> ${esc(d.apart)}</p><div class="row"><button class="btn primary" id="cnNext">Next</button><button class="btn" id="cnSee">Read about it</button></div>`;
       $('cnNext').onclick=()=>{run.i++;ask()};$('cnSee').onclick=()=>open('disease',d.n);$('cnNext').focus({preventScroll:true});$('cnFb').scrollIntoView({block:'nearest'});
       at={kind:'disease',name:d.n};const me=at;ready().then(()=>{if(view==='connect'&&at===me){colour();aim();layout()}})})
   }
@@ -192,6 +227,6 @@ const Connect=(()=>{
     setView('connect');panel.innerHTML='<h2>Connections</h2><p class="note">Loading…</p>';await Promise.all([loadArteries(),Deck.ready()]);if(view!=='connect')return;
     const x=name?{kind,name}:at||{kind:'nerve',name:'radial nerve'};if(!name||!same(x,at))trail=name?[]:trail;at=x;show()
   }
-  function leave(){clearTimeout(t);last='';nodes=[];HLB=new Set();if(Life.data){Life.only=null;Life.mins=0}const s=$('conn');if(s)s.innerHTML='';apaint=()=>null;showArt=false}
+  function leave(){at=at?.kind==='disease'?null:at;if(was){const w=was;was=null;Body.set({sex:w})}clearTimeout(t);last='';nodes=[];HLB=new Set();if(Life.data){Life.only=null;Life.mins=0}const s=$('conn');if(s)s.innerHTML='';apaint=()=>null;showArt=false}
   return{open,conditions,test,mask,illOf,go,leave,frame,links,spot,know,keep,memoBox,get at(){return at},get nodes(){return nodes}}
 })();

@@ -88,3 +88,6 @@ Never draw the whole graph: it becomes a hairball. Connections shows one structu
 
 ## Conditions
 Only conditions that start at a part the 3D body already has. Every line is written in our own words from a linked page that was read, and StatPearls text is never copied. No treatment or doses. A clue in the test must never name the answer. No clinician has reviewed them: HANDOFF/review/conditions.csv is the sheet for that.
+
+### Conditions: how they were checked
+Written by AI from general knowledge, then each line was compared by script with the linked StatPearls articles (build/conditions/check_lines.py). Lines the script could not match were read by AI. This is not a clinical review. Skipped on purpose: conditions that are mostly blood counts, labs or skin, because the 3D body adds little.
