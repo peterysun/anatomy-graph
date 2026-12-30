@@ -102,7 +102,7 @@ const Practical=(()=>{
       if($('prL'))$('prL').onchange=e=>{opts.lecture=e.target.value;draw()};$('prBack').onclick=()=>nextCard();$('prGo').onclick=()=>begin()};draw();
   }
   function scope(){
-    let p=pool().filter(o=>opts.kinds.includes(o.kind));
+    const core=Classes.core();let p=pool().filter(o=>opts.kinds.includes(o.kind)&&(!core||o.kind!=='muscle'||core.has(o.name)));
     if(opts.lecture){const w=new Set(Deck.list().filter(c=>c.course===opts.lecture).flatMap(c=>c.links.filter(l=>['muscle','nerve','artery'].includes(l.kind)).map(l=>l.kind+'|'+l.name)));return p.filter(o=>w.has(o.id))}
     return opts.region==='all'?p:p.filter(o=>o.region===opts.region)}
   function draw_(){                                 // about six muscles in ten, the rest shared out

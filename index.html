@@ -38,6 +38,7 @@
   <div class="set"><span>Picture of this view</span><button class="btn small" id="snap">Save image</button></div>
   <div class="set"><span>Use without internet<small id="offNote">Saves organs, body shapes and scans on this device, about 35 MB</small></span><button class="btn small" id="offAll">Save</button></div>
   <div class="set"><span>Review the facts<small>For a teacher or doctor: approve or correct them</small></span><button class="btn small" id="openReview">Open</button></div>
+  <div class="set"><span>App version<small id="verNow"></small></span><button class="btn small" id="verGo">Check for update</button></div><p class="note" id="verMsg" role="status"></p>
   <div class="set"><span>Show the opening again</span><button class="btn small" id="openIntro">Play</button></div>
   <div class="set"><span>Help and shortcuts</span><button class="btn small" id="openGuide">Open</button></div>
   <div class="set"><span>Progress<small>Stored only on this device</small></span><button class="btn small" id="reset">Erase</button></div>
@@ -68,6 +69,8 @@
 <script src="inside.js"></script>
 <script src="needle.js"></script>
 <script src="scan.js"></script>
+<script src="courses.js"></script>
+<script src="classes.js"></script>
 <script src="dissect.js"></script>
 <script src="ask.js"></script>
 <script src="review.js"></script>
@@ -210,7 +213,7 @@ async function load(){
 const NERVE=[236,201,96,255],NDIM=[120,104,60,255],CTX=[84,66,60,255],BONE=[226,214,194,255],MUS=[176,74,62,255],DIM=[92,62,56,255],SIB=[200,120,88,255],HID=[0,0,0,0],SEL=[232,147,90,255],BAD=[226,90,79,255],GOOD=[95,191,134,255];
 let showMus=true,apaint=()=>null,SKULLZ=1e9,paint=()=>null, npaint=()=>null, showBones=true, showCtx=true, showNerves=true, region='upper limb', ctxSel=-1;
 function partColor(k){
-  const p=P.parts[k];if(view==='quiz'&&Practical.live){const c=Practical.color(k,p);if(c)return c}if(HLB.has(k))return view==='explore'?SEL:BAD;if(Shell.mask(k,p)||Dissect.maskA(p))return HID;if(Body.female&&p.k==='bone'&&/hip bone|^sacrum|coccyx/i.test(p.n))return HID;if(view==='inside'&&Inside.mask(p))return HID;if(view==='connect'&&Connect.mask(p))return HID;if(view==='needle'&&Needle.armOff&&Needle.inArm(p))return HID;if(view==='cut'&&cutMode==='artery'&&Inside.maskBlood(p))return HID;
+  const p=P.parts[k];if(view==='class')return Classes.color(k,p);if(view==='quiz'&&Practical.live){const c=Practical.color(k,p);if(c)return c}if(HLB.has(k))return view==='explore'?SEL:BAD;if(Shell.mask(k,p)||Dissect.maskA(p))return HID;if(Body.female&&p.k==='bone'&&/hip bone|^sacrum|coccyx/i.test(p.n))return HID;if(view==='inside'&&Inside.mask(p))return HID;if(view==='connect'&&Connect.mask(p))return HID;if(view==='needle'&&Needle.armOff&&Needle.inArm(p))return HID;if(view==='cut'&&cutMode==='artery'&&Inside.maskBlood(p))return HID;
   if(p.k==='artery'&&Life.on&&!/carotid|facial|temporal|maxillary|occipital|labial|angular|submental|alveolar|mylohyoid|meningeal|supra-orbital|supratrochlear|pharyngeal|lingual/i.test(p.n))return HID;if(p.k==='artery')return showArt||view==='inside'?(apaint(p.ar)||ARTC):HID;
   if(view==='neuro'&&p.c[2]>SKULLZ&&(p.k==='bone'?!/vertebra/i.test(p.n):(p.k!=='muscle'||!lesion||!lesion.R.hit.has(k))))return HID;
   if(p.k==='bone') return showBones?BONE:HID;
@@ -347,15 +350,15 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setView(b.dataset.v))
 const COURSES=new Set(['nursing','premed','pa']);
 $('track').onchange=e=>{S.track=e.target.value;if(COURSES.has(S.track))S.course=S.track;save();buildCards();if(S.track==='mine')return setView('deck');if(S.track==='cases')return setView('quiz');if(view==='quiz')nextCard();else if(view==='progress')renderProgress()};
 function setView(v){Ask.close();
-  if(view==='connect'&&v!=='connect')Connect.leave();if(v!=='quiz')group=null;
+  if(view==='connect'&&v!=='connect')Connect.leave();if(view==='class'&&v!=='class')Classes.leave();if(v!=='quiz')group=null;
   if(v==='explore'&&['daily','quiz','compare','connect'].includes(view)){stopCamera();frameRegion('all');anim0Yaw(0);cam.pitch=.12}
   if(Dissect.cutting)Dissect.stop(true);Dissect.endAttach();if(view==='scan'&&v!=='scan')frameRegion('all');if(!['cut','move'].includes(v))Injury.choose(null);Life.on=false;Life.cuts=[];Life.brainOn(false);if(view==='needle'&&v!=='needle')Needle.leave();Body.close();Vascular.reset();Skin.off();Move.stop();Practical.stop();if(v!=='slices')SliceTools.leave();view=v;panel.scrollTop=0;if(pathVAO){gl.deleteVertexArray(pathVAO.vao);pathVAO=null}sel=null;cutN=null;cutA=null;HLB=new Set();apaint=()=>null;if(v!=='cut')showArt=false;
-  ({localize:Localize.open,deck:()=>Deck.open(),inside:Inside.open,needle:Needle.open,scan:Scan.open,explore:renderExplore,cut:renderCut,quiz:()=>{nextCard()},neuro:()=>{renderNeuro().then(aimNeuro)},move:()=>Move.open(),slices:renderSlices,progress:renderProgress,compare:()=>{},connect:()=>{},daily:Daily.open,practice:Shell.practice})[v]();Shell.sync()}
+  ({localize:Localize.open,deck:()=>Deck.open(),inside:Inside.open,needle:Needle.open,scan:Scan.open,explore:renderExplore,cut:renderCut,quiz:()=>{nextCard()},neuro:()=>{renderNeuro().then(aimNeuro)},move:()=>Move.open(),slices:renderSlices,progress:renderProgress,compare:()=>{},connect:()=>{},daily:Daily.open,class:Classes.open,practice:Shell.practice})[v]();Shell.sync()}
 function onTap(k){
   if($('intro')||$('difference'))return;
   if(view==='connect'){const p=P.parts[k],n=p?.m||p?.nv;if(n&&!(p.m&&!M()[n]))Connect.go({kind:p.m?'muscle':'nerve',name:n});return}
   if(view==='daily')return Daily.tap(P.parts[k]?.m);
-  if(view==='scan')return;
+  if(view==='scan'||view==='class')return;
   if(view==='inside')return Inside.tap(k);
   if(view==='cut'&&cutMode==='artery'&&k>=30000&&k<50000)return Inside.tapBlood(k-30000,tapXY[0],tapXY[1]);
   if(Skin.isMap()){if(k>=50000)Skin.tap(k);return}
@@ -459,7 +462,8 @@ function selectNerve(n){if(!G.nerves[n]&&!KIDS[n]){return}cutMode='nerve';showAr
 let CARDS=[];
 function buildCards(){
   const t=S.track,C=[];if(t==='cases'||t==='mine'){CARDS=[];return}
-  for(const[m,r]of Object.entries(M())){
+  const core=Classes.core();for(const[m,r]of Object.entries(M())){
+    if(core&&!core.has(m))continue;   // a class that asks for 60 muscles should not be quizzed on 251
     C.push({id:'tap:'+m,type:'tap',m,q:`Tap the ${m} on the body.`});
     if(r.nerve.length&&ok(m,'nerve'))C.push({id:'nerve:'+m,type:'nerve',m});
     if(r.nerve.length&&ok(m,'nerve'))C.push({id:'reverse:'+m,type:'reverse',n:r.nerve[0],m});
@@ -728,10 +732,17 @@ function renderLoc(nDue){
     paint=(m,p)=>{const st=R.hit.get(P.parts.indexOf(p));return st==='umn'?UMNC:st==='lmn'?LMNC:st==='part'?PARTC:DIM};recolor();
     $('fb').innerHTML=(ok?'<p style="color:var(--good)">Correct.</p>':'<p style="color:var(--bad)">Not quite.</p>')+`<p class="note">Open Neuro to see this lesion's pathway.</p>`;nextBtn()})}
 /* offline support */
-/* A new version installs by itself, but the open page is still the old one: say so, and let the student choose when. */
-function cacheOffline(){if(!('serviceWorker' in navigator&&isSecureContext))return;const sw=navigator.serviceWorker,had=!!sw.controller;
-  sw.addEventListener('controllerchange',()=>{if(had)updateReady()});
-  sw.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
+/* A new version installs by itself, but the open page is still the old one. Nothing touched yet: just switch. Otherwise ask. */
+let swReg=null;
+function cacheOffline(){if(!('serviceWorker' in navigator&&isSecureContext))return;const sw=navigator.serviceWorker,had=!!sw.controller;let used=false;
+  for(const e of['pointerdown','keydown'])addEventListener(e,()=>used=true,{once:true,capture:true});
+  sw.addEventListener('controllerchange',()=>{if(had)used?updateReady():location.reload()});
+  sw.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
+/** Settings: which version this is, and a button that says what is going on. */
+async function version(){const k=self.caches&&(await caches.keys()).filter(k=>k.startsWith('anatomygraph-'));$('verNow').textContent=k?.length?'Version '+k[0].match(/[^-]*$/)[0]:'Not saved on this device yet'}
+async function checkUpdate(){const say=t=>$('verMsg').textContent=t;if(!swReg)return say('Updates are not available in this browser.');say('Checking…');
+  try{await swReg.update();const w=swReg.installing||swReg.waiting;if(!w)return say($('newVer')?'A new version is ready. Tap the notice.':'You have the newest version.');say('Downloading the new version. Keep the app open…');
+    w.addEventListener('statechange',()=>{if(w.state==='activated')say('Ready.');if(w.state==='redundant')say('The download stopped. Try again, and it carries on from there.')})}catch{say('Could not check. Are you online?')}}
 function updateReady(){if($('newVer'))return;document.body.insertAdjacentHTML('beforeend','<div id="newVer" role="status"><button id="newGo">New version ready. Tap to update</button><button id="newNo" aria-label="Later">Later</button></div>');$('newGo').onclick=()=>{save();location.reload()};$('newNo').onclick=()=>$('newVer').remove()}
 /* ===================== ADDED FEATURES =====================
    1. Block an artery   2. Anatomical variants   3. Herniated disc   4. Anki export

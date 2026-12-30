@@ -1,0 +1,23 @@
+BIOL 2401 Anatomy and Physiology I
+Spring 2027
+Grading: exams 60%, lab practicals 25%, homework 15%
+Make-up exams are given only with a documented excuse.
+Week | Date | Lecture Topic | Lab Topic
+1 Mon Jan 18 Syllabus, levels of organization, anatomical terms, body cavities   Lab 1: Intro to Human Body
+2 Mon Jan 25 Atoms, molecules, water and pH   Lab 2: Metric system
+4 Mon Feb 8 Plasma membrane, organelles
+5 Mon Feb 15 Exam 1
+5 Tue Feb 16 Practical 1 (Labs 1-6)
+7 Mon Mar 1 Tissues, integumentary system   Lab 7: Histology
+8 Mon Mar 8 Exam 2
+9 Mon Mar 15 Skeletal system: skull, vertebral column   Lab 12: Axial skeleton
+9 Wed Mar 17 Joints   Lab 13: Appendicular skeleton
+10 Mon Mar 29 Exam 3
+10 Tue Mar 30 Practical 3 (Labs 12-14)
+11 Mon Apr 5 Muscle tissue, muscular system   Lab 15: Muscles 1
+12 Mon Apr 12 Exam 4
+12 Tue Apr 13 Practical 4 (Labs 15-16)
+13 Mon Apr 19 Brain and cranial nerves, spinal cord   Lab 18: Brain dissection
+14 Mon Apr 26 Exam 5
+15 Mon May 3 Special senses: eye and ear
+16 Thu May 13 Comprehensive Final

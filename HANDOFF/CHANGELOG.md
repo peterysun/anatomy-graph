@@ -1,5 +1,19 @@
 # Changelog
 
+## My class, 2026-12-29
+
+- Checked the app against real course schedules. Results and sources: [CURRICULUM.md](CURRICULUM.md).
+- Study has Set up my class: A&P I, A&P II or gross anatomy, by exam. It reads exam dates and topics from a syllabus file or pasted schedule, on the device. The student checks the result before it is used.
+- A teacher's list can be pasted. The app finds what it has and names what it does not.
+- New quiz for bones, organs, heart, vessels, brain, nerves, terms and hormones. Only muscles had one before.
+- With an A&P class set, flashcards and the lab practical use the muscles those classes usually ask for, not all 251. Gross anatomy keeps all of them.
+- Every unit says what the class covers that this app does not.
+- Remove: delete courses.js and classes.js and their mentions in index.html, shell.js, practical.js and sw.js.
+
+## Updates that finish, 2026-12-29
+
+An update downloaded all 14 MB again and lost everything if the device closed the app first. Now unchanged large files are copied from the version on the device (checked by hash), each new file is kept as it arrives, and an interrupted update carries on. Settings shows the version and has Check for update. If nothing has been touched yet, the app switches by itself.
+
 ## Reorganized around studying, 2026-12-29
 
 - The app opens on Study: today's six, a lecture into cards, study a disease, every kind of practice, and progress. Four places instead of five: Study, Body, Injuries, My notes. Clinic is gone; its tools are in Body and Study. No tool was removed.

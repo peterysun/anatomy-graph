@@ -893,6 +893,32 @@ async def check_study_home(pg):
     await pg.evaluate("updateReady();updateReady()");assert await pg.locator('#newVer').count()==1 and await pg.is_visible('#newGo');await pg.click('#newNo');assert await pg.locator('#newVer').count()==0
     await pg.evaluate("setView('explore')")
 
+async def check_my_class(pg):
+    """Course sets point at real parts, real-style syllabi are read right, and the class quiz records answers."""
+    import json
+    keep=await pg.evaluate("JSON.stringify([S.cls??null,S.know,S.mix??null])");fx=lambda n:open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fixtures',f'syllabus-{n}.txt')).read()
+    await pg.evaluate("Promise.all([Life.load(),loadNeuro()])")
+    bad=await pg.evaluate("""()=>{const s=Classes.sets(),o=[];for(const k in s)for(const x of s[k]){if(x.kind!=='text'&&k!=='female'&&!Classes.places(x).length)o.push([x.id,'not on the body']);if(['muscle','text'].includes(x.kind)&&!Classes.action(x))o.push([x.id,'no fact'])}
+      for(const c in COURSES_)for(const u of COURSES_[c].units){if(!(u[3] instanceof RegExp))o.push([u[0],'no pattern']);if(!u[2].length&&!u[4]&&!Classes.itemsOf(u).length)o.push([u[0],'empty unit says nothing'])}return o}""");assert not bad,bad[:10]
+    read=lambda n:pg.evaluate("t=>{const r=Classes.parse(t);return[r.id,r.exams.map(e=>[e.name,e.date.slice(5),e.units.join()])]}",fx(n))
+    c,ex=await read('weekly');assert c=='ap1' and len(ex)==9,ex;d={e[0]:e[1:] for e in ex}
+    assert d['Exam 3']==['03-29','axial,limbs,joints'] and d['Practical 4']==['04-13','mhead,marm,mleg'] and d['Exam 5'][1]=='brain,cord' and d['Final'][0]=='05-13',d
+    assert await read('dates')==['ap2',[['Lab practical 1','10-05','endo,heart,vessels'],['Lab practical 2','11-02','resp,digest'],['Lab practical 3','11-23','urine,repro']]]
+    c,ex=await read('gross');assert c=='gross' and [e[2] for e in ex]==['back,upper','thorax,abdomen','pelvis,lower','head'],ex
+    await pg.evaluate("()=>{delete S.cls;S.know={};S.mix={};save();setView('practice')}");await pg.click('#stClass');await pg.click('#clSyl');await pg.fill('#clTxt',fx('weekly'));await pg.click('#clOk')
+    assert await pg.locator('[data-e]').count()==9;await pg.click('#clOk');assert await pg.evaluate("S.cls.id==='ap1'&&S.cls.exams.length===9")
+    core=await pg.evaluate("Classes.core().size");assert 50<=core<=110,core
+    await pg.evaluate("()=>{S.cls.at=S.cls.exams.findIndex(e=>e.name==='Practical 4');save();setView('class')}");await pg.click('#clList')
+    await pg.fill('#clTxt','1. Deltoid\n2. biceps brachii, triceps brachii\n3. Gluteus maximus\n4. Vastus lateralis\n5. Greater trochanter');await pg.click('#clOk');m=await pg.inner_text('#clMsg');assert m.startswith('5 found') and 'Greater trochanter' in m.split('Not found')[1],m
+    await pg.click('#clUse');await pg.click('#clGo');n=await pg.evaluate("Classes.run.q.length")
+    for i in range(n):
+        await pg.wait_for_selector('#clOpts button:not([disabled])',timeout=60000);right,ids=await pg.evaluate("[(c=>c.q==='nerve'?c.x.nerve[0]:c.x.n)(Classes.run.q[Classes.run.i]),[...document.querySelectorAll('[data-o]')].map(b=>b.dataset.o)]")
+        assert len(set(ids))==len(ids)==4 and right in ids,(right,ids)
+        await pg.evaluate("t=>[...document.querySelectorAll('[data-o]')].find(b=>b.dataset.o===t).click()",right if i else next(x for x in ids if x!=right));await pg.click('#clNext')
+    await pg.wait_for_selector('#clDone');assert f'{n-1} of {n}' in await pg.inner_text('#clDone') and await pg.evaluate("Object.keys(S.mix).length")<=1 and await pg.evaluate("Object.keys(S.know).length")>0
+    await pg.evaluate("setView('practice')");assert 'Practical 4' in await pg.inner_text('#stClass')
+    await pg.evaluate("k=>{const[c,w,m]=JSON.parse(k);if(c)S.cls=c;else delete S.cls;S.know=w;if(m)S.mix=m;else delete S.mix;save();buildCards();setView('explore')}",keep)
+
 async def check_conditions(pg):
     """Every condition points at parts that exist, and the test records what was answered."""
     keep=await pg.evaluate("JSON.stringify([S.dis??null,S.heat??null])")
@@ -977,6 +1003,8 @@ async def check_connections(pg):
 
 async def check_offline_list(pg):
     """Every script and data file the page asks for is in the offline list or the save-on-use list."""
+    import hashlib,re as _r
+    for f,h in _r.findall(r"'([\w.-]+)':'([0-9a-f]{64})'",(ROOT/'sw.js').read_text()): assert hashlib.sha256((ROOT/f).read_bytes()).hexdigest()==h,f+' changed: update its hash in sw.js'
     import re
     sw=(ROOT/'sw.js').read_text();idx=(ROOT/'index.html').read_text();shell=set(re.findall("'([^']+)'",sw.split('const shell=')[1].split(';')[0]));lazy=re.compile(sw.split('const lazy=')[1].split('/;')[0].strip('/').replace('\\/','/',1).replace('^','') if False else r'(neuro|skin|rig|life|shape|attach|ct|lab)\.bin$|photo_\d+\.webp$')
     src=set(re.findall(r'<script src="([^"]+)"',idx));js=''.join((ROOT/f).read_text() for f in src)+idx;data=set(re.findall(r"'([a-z_]+\.(?:json|bin))'",js))
