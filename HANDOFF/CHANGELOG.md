@@ -1,5 +1,14 @@
 # Changelog
 
+## Reorganized around studying, 2026-12-29
+
+- The app opens on Study: today's six, a lecture into cards, study a disease, every kind of practice, and progress. Four places instead of five: Study, Body, What goes wrong, My notes. Clinic is gone; its tools are in Body and Study. No tool was removed.
+- Tap a muscle, nerve, artery or organ and the panel offers what to do next: quiz, cut its nerve, your own cards, and the diseases that start there.
+- A sample lecture with one planted mistake, and a true example of a line becoming a card, on the empty My notes page.
+- "New version ready. Tap to update" when a new version has installed.
+- The hand-drop demo no longer opens by itself. It is a link on Study until the first session, and in settings.
+- To go back: `git checkout 13a493e`.
+
 ## Condition fact check, 2026-12-29
 
 All 1,761 statements in the 274 conditions compared with StatPearls passages. 17 changed (for example rheumatoid joints are swollen and tender, not warm; Perthes disease runs from about 4 to 10 years). 27 could not be found; the owner confirmed 24 and corrected 3 (bronchiectasis, scoliosis, Wilson disease). 65 more source links. Details in build/condition_check.json.

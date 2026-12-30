@@ -526,7 +526,7 @@ async def check_torso_layers(pg):
 async def check_shell(pg):
     """Every feature is reachable by clicking, in both sizes and both lighting modes."""
     await pg.set_viewport_size(dict(width=1180,height=820));await pg.evaluate("setView('explore')")
-    want={'explore':[('body','Tap anything'),('skin','Skin map'),('move','flexion'),('slices','Slices')],'injure':[('nerve','Which nerve'),('artery','Which artery'),('neuro','damage')]}
+    want={'explore':[('body','Tap anything'),('skin','Skin map'),('move','flexion'),('slices','Slices')],'injure':[('ill','Diseases'),('nerve','Which nerve'),('artery','Which artery'),('neuro','damage')]}
     for place,tabs in want.items():
         await pg.click(f'.place[data-place={place}]')
         for t,text in tabs:
@@ -693,7 +693,8 @@ async def check_astra_focus(pg):
     assert await pg.evaluate("""()=>xray.length>0&&xray.every(k=>P.parts[k].side!=='left')&&
        P.parts.every((p,k)=>p.side!=='left'||partColor(k)!==BAD)""")
     await pg.click('#inX')
-    assert await pg.evaluate("view==='explore'&&!xray.length&&!!$('startDay')&&!$('atlas').open")
+    assert await pg.evaluate("view==='practice'&&!xray.length&&!!$('startDay')")
+    await pg.click('.place[data-place=explore]');await pg.evaluate("setView('explore')");assert not await pg.evaluate("$('atlas').open")
     await pg.click('#atlas summary')
     await pg.fill('#atlasFilter','soleus')
     await pg.click('#list [data-m=soleus]')
@@ -718,7 +719,7 @@ async def check_astra_daily(pg):
         await pg.evaluate("""()=>{const b=[...panel.querySelectorAll('[data-daily-choice]')].find(b=>b.textContent!==Daily.current.right)
           b.click();b.click()}""")
         assert await pg.evaluate("S.day.index===0 && S.cards[window.weak].seen===101 && !!$('dayWhy') && !!xray.length")
-        await pg.evaluate("()=>{setView('explore');S.day=JSON.parse(localStorage.getItem(SKEY)).day;$('startDay').click()}")
+        await pg.evaluate("()=>{setView('practice');S.day=JSON.parse(localStorage.getItem(SKEY)).day;$('startDay').click()}")
         assert await pg.is_visible('#dayWhy')
         await pg.set_viewport_size(dict(width=390,height=844))
         await pg.wait_for_function("($('dayNext').getBoundingClientRect().bottom<=$('rail').getBoundingClientRect().top)&&$('dayNext').getBoundingClientRect().top>=panel.getBoundingClientRect().top")
@@ -863,10 +864,39 @@ async def check_astra_grounding(pg):
 
 
 
+async def check_study_home(pg):
+    """The app opens on Study; notes and diseases are one tap away; a tapped structure says what to do next."""
+    import json
+    keep=await pg.evaluate("[localStorage.getItem(SKEY),JSON.stringify(Deck.list())]");await pg.evaluate("setView('practice')")
+    assert await pg.evaluate("[...document.querySelectorAll('.place')].map(b=>b.textContent).join()")=='Study,Body,What goes wrong,My notes'
+    for b,js in [('stIll',"Connect.ill&&view==='connect'"),('prIll',"!!$('cnOpts')"),('prSlice',"view==='slices'"),('prQuick',"panel.querySelector('h2').textContent==='Quick cases'")]:
+        await pg.evaluate("setView('practice')");await pg.click('#'+b);await pg.wait_for_function(js,timeout=60000)
+    for b,v in [('exNeedle','needle'),('exScan','scan')]:
+        await pg.evaluate("setView('explore')");await pg.click('#'+b);assert await pg.evaluate("view")==v and await pg.inner_text('#toPractice')=='Body';await pg.click('#toPractice');assert await pg.evaluate("view")=='explore'
+    # next steps: a muscle, a nerve and an organ
+    await pg.evaluate("()=>{sel='flexor carpi radialis';renderExplore()}");n=await pg.inner_text('.nextup');assert 'Quiz me' in n and 'Cut its nerve' in n and 'elbow' in n,n
+    await pg.click('[data-nx=quiz]');assert await pg.evaluate("view==='quiz'")
+    await pg.evaluate("()=>{setView('explore');sel='flexor carpi radialis';renderExplore()}");await pg.click('[data-nx=cut]');assert await pg.evaluate("view==='cut'&&cutN==='median nerve'")
+    await pg.click('[data-nx=ill]');await pg.wait_for_function("Connect.at?.kind==='disease'");assert await pg.get_attribute('[data-seg=ill]','aria-pressed')=='true'
+    await pg.evaluate("setView('inside')");await pg.wait_for_function("!!panel.querySelector('[data-k]')",timeout=60000);await pg.evaluate("Inside.pickPart(Life.data.parts.findIndex(p=>/right kidney/i.test(p.n)))")
+    top=await pg.locator('.nextup .ill').first.inner_text();assert await pg.evaluate("n=>CONDITIONS.find(d=>cap(d.n)===n).w.some(x=>/kidney/i.test(x[1]))",top),top
+    await pg.click('[data-nx=more]');assert await pg.locator('#cnHits [data-ill]').count()>3
+    # the sample lecture shows a caught mistake, and the example on the page is what the importer really makes
+    await pg.evaluate("Deck.ready()");assert await pg.evaluate("()=>{const c=Notes.propose(Notes.split([{loc:'',text:Notes.EG[0]}]),'x');return c.length===1&&c[0].front===Notes.EG[1]&&Deck.norm(c[0].back)===Deck.norm(Notes.EG[2])}")
+    had=await pg.evaluate("Deck.list().length");await pg.evaluate("Notes.sample()");await pg.wait_for_selector('#keep')
+    assert await pg.locator('[data-on]').count()==7 and await pg.locator('[data-on]:checked').count()==6 and 'wrong on purpose' in await pg.inner_text('#panel')
+    await pg.click('#keep');await pg.wait_for_function("n=>Deck.list().length===n+6",arg=had);await pg.evaluate("()=>{setView('explore');sel='serratus anterior';renderExplore();selectNerve}")
+    await pg.evaluate("()=>{setView('cut');selectNerve('radial nerve')}");await pg.click('[data-nx=mine]');await pg.wait_for_function("$('lookup')?.value==='radial nerve'");await pg.wait_for_function("n=>+$('entries').textContent.match(/(\\d+) results/)[1]===n",arg=await pg.evaluate("Deck.list().filter(c=>(c.front+' '+c.back+' '+c.links.map(l=>l.name).join(' ')).toLowerCase().includes('radial nerve')).length"))
+    if had==0:  # leave no sample cards behind
+        await pg.evaluate("()=>{$('clearDeck').click();$('clearDeck').click()}");assert await pg.evaluate("Deck.list().length")==0 and await pg.is_visible('#sample')
+    # the update notice
+    await pg.evaluate("updateReady();updateReady()");assert await pg.locator('#newVer').count()==1 and await pg.is_visible('#newGo');await pg.click('#newNo');assert await pg.locator('#newVer').count()==0
+    await pg.evaluate("setView('explore')")
+
 async def check_conditions(pg):
     """Every condition points at parts that exist, and the test records what was answered."""
     keep=await pg.evaluate("JSON.stringify([S.dis??null,S.heat??null])")
-    await pg.evaluate("()=>{S.dis={};S.heat=false;setView('explore')}");await pg.click('#exIll');await pg.wait_for_selector('#cnGroups')
+    await pg.evaluate("()=>{S.dis={};S.heat=false;setView('practice')}");await pg.click('#stIll');await pg.wait_for_selector('#cnGroups')
     names=await pg.evaluate("CONDITIONS.map(d=>d.n)");assert len(names)==len(set(names))==await pg.locator('[data-ill]').count()>=200
     await pg.evaluate("Promise.all([Life.load(),loadNeuro()])")
     bad=await pg.evaluate("""()=>{const o=[];for(const d of CONDITIONS){if(d.how.length!==3||!d.find.length||!d.apart||!d.a||!d.s.length||d.s.some(([t,u])=>!t||!/^(NBK\\d+|n\\/statpearls\\/article-\\d+)$/.test(u)))o.push([d.n,'text']);
@@ -888,7 +918,7 @@ async def check_conditions(pg):
     # a condition of the female organs borrows her body, puts dots on it, and gives the student's own body back
     was=await pg.evaluate("Body.state.sex");await pg.evaluate("Connect.open('disease','uterine fibroids')");await pg.wait_for_function("Connect.at?.name==='uterine fibroids'&&Connect.nodes.length>1&&Body.state.sex==='f'",timeout=60000)
     await pg.wait_for_timeout(1200);assert await pg.evaluate("Connect.nodes.every(x=>x.q.raw)");await pg.screenshot(path=str(SHOTS/'conditions-uterus.png'))
-    await pg.click('#cnDone');await pg.wait_for_function("w=>Body.state.sex===w",arg=was,timeout=30000)
+    await pg.evaluate("setView('explore')");await pg.wait_for_function("w=>Body.state.sex===w",arg=was,timeout=30000)
     assert await pg.evaluate("view==='explore'&&!Life.on&&!Life.cuts.length&&!HLB.size")
     # deep brain, then the ordinary brain surface again
     await pg.evaluate("Connect.open('disease','Parkinson disease')");await pg.wait_for_function("Connect.nodes.length>1");await pg.evaluate("Connect.open('disease','stroke, left middle cerebral artery')");await pg.wait_for_function("Connect.nodes.length===6&&Life.cuts.length===1")

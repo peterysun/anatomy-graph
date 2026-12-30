@@ -298,7 +298,7 @@ Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"car
         if(view!=='deck')return;
         const shots=pages.filter(p=>p.canvas);shots.forEach((p,i)=>{if(!p.loc&&shots.length>1)p.loc='Photo '+(i+1)});
         if(shots.length){const seen=await Photos.screen(shots,provider,setup);if(view!=='deck')return;if(!seen)return open()}
-        lines=split(pages);draft=propose(lines,name).map(c=>({...c,on:true}));review();
+        demo=false;lines=split(pages);draft=propose(lines,name).map(c=>({...c,on:true}));review();
       }catch(e){say(e.message);if($('readNotes'))$('readNotes').disabled=false}
     };
   }
@@ -306,8 +306,8 @@ Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"car
     if(view!=='deck')return;
     const cs=draft.map(linked),bad=cs.filter(c=>c.verdict==='conflict').length,order=cs.map((c,i)=>i).sort((a,b)=>(cs[b].verdict==='conflict')-(cs[a].verdict==='conflict')||a-b);
     panel.innerHTML='<h2>'+esc(name)+'</h2><p>'+draft.length+' card'+(draft.length===1?'':'s')+' from '+lines.length+' lines.'+(left?' <span class="note">'+left+' line'+(left===1?'':'s')+' had nothing the rules could turn into a card.</span>':'')+'</p>'+
-      (bad?'<p class="conflict">'+bad+' card'+(bad>1?'s disagree':' disagrees')+' with the app’s sources. Check '+(bad>1?'them':'it')+' against your lecture.</p>':'')+
-      '<div class="dc" id="aiBox"><strong>Read my notes with AI</strong><div class="note">Writes proper questions from messy lines, using a model that runs on this Mac. Each one is checked against your notes.</div><div class="row"><button class="btn small" id="aiFind">Find models on this Mac</button></div><div class="note" role="status" id="aiMsg"></div></div>'+
+      (demo?'<p>One line in this sample is wrong on purpose. The app caught it, below, and left it unticked.</p>':bad?'<p class="conflict">'+bad+' card'+(bad>1?'s disagree':' disagrees')+' with the app’s sources. Check '+(bad>1?'them':'it')+' against your lecture.</p>':'')+
+      '<div class="dc" id="aiBox" '+(demo?'hidden':'')+'><strong>Read my notes with AI</strong><div class="note">Writes proper questions from messy lines, using a model that runs on this Mac. Each one is checked against your notes.</div><div class="row"><button class="btn small" id="aiFind">Find models on this Mac</button></div><div class="note" role="status" id="aiMsg"></div></div>'+
       '<div class="row"><button class="btn primary" id="keep"></button><button class="btn small" id="none">Clear all ticks</button><button class="btn small" id="noteBack">Cancel</button></div><div class="note" role="status" id="noteMsg">'+esc(msg)+'</div>'+
       order.map(i=>{const c=cs[i];return'<article class="dc" data-i="'+i+'"><label class="row" style="margin:0"><input type="checkbox" data-on '+(draft[i].on?'checked':'')+' aria-label="Include this card"> <span class="note">'+(c.origin==='ai'?'AI-drafted from your notes':'Rules')+(c.loc?' · '+esc(c.loc):'')+'</span></label>'+
         '<textarea data-front rows="2" class="edit" aria-label="Question">'+esc(c.front)+'</textarea><textarea data-back rows="1" class="edit" aria-label="Answer">'+esc(c.back)+'</textarea>'+
@@ -391,5 +391,10 @@ Skip headings, dates, reminders and lines that teach nothing. Return JSON: {"car
     }
     return step();
   }
-  return {open,read,split,propose,cloze,check,chunks,draftWith,hideWith,walk,SCHEMA,SYSTEM,use:p=>{provider=p||ollama}};
+  /** One tap shows what a lecture turns into. One line is wrong on purpose, and starts unticked. */
+  const EG=['Long thoracic nerve: serratus anterior → winged scapula','____: serratus anterior → winged scapula','Long thoracic nerve']; // a test checks that the importer really makes this;
+  const SAMPLE='Brachial plexus injuries\n- Long thoracic nerve: serratus anterior → winged scapula\n- Radial nerve → wrist drop\n- Axillary nerve supplies deltoid and teres minor\n- Musculocutaneous nerve supplies biceps brachii\n- Suprascapular nerve supplies supraspinatus and infraspinatus\n- Ulnar nerve supplies pronator teres\n- Median nerve supplies flexor carpi radialis';
+  let demo=false;
+  async function sample(){if(view!=='deck')setView('deck');job?.abort();job=null;await Deck.ready();if(view!=='deck')return;name='Sample: brachial plexus';lines=split([{loc:'',text:SAMPLE}]);draft=propose(lines,name).map(c=>({...c,on:linked(c).verdict!=='conflict'}));demo=true;review()}
+  return {EG,sample,open,read,split,propose,cloze,check,chunks,draftWith,hideWith,walk,SCHEMA,SYSTEM,use:p=>{provider=p||ollama}};
 })();

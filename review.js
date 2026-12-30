@@ -36,7 +36,7 @@ const Intro=(()=>{
     pin.hidden=false
   }
   const box=()=>{let b=$('intro');if(!b){b=document.createElement('section');b.id='intro';b.className='glass';document.body.append(b)}return b};
-  const end=()=>{S.seen=1;save();$('introPin')?.remove();box().remove();document.body.classList.remove('intro');setView('explore');frameRegion('all');anim0Yaw(0);cam.pitch=.12};
+  const end=()=>{S.seen=1;save();$('introPin')?.remove();box().remove();document.body.classList.remove('intro');setView('practice');frameRegion('all');anim0Yaw(0);cam.pitch=.12};
   function show(h,f){$('introPin')?.remove();const b=box();b.setAttribute('aria-live','polite');b.innerHTML='<div class="kicker">Patient’s right &nbsp; / &nbsp; '+(++step)+' of 4</div>'+h+'<button class="skip" id="inX">Skip</button>';$('inX').onclick=end;dirty=true;f?.(b)}
   function start(force){if((S.seen||navigator.webdriver)&&!force)return;document.body.classList.add('intro');setView('explore');step=0;show('<h2>Can you make a hand drop?</h2><p>Follow the yellow radial nerve down the right arm.</p><button class="btn primary" id="inA">Cut the nerve</button>',()=>{$('inA').onclick=cut});document.body.insertAdjacentHTML('beforeend','<span id="introPin" hidden>Radial nerve</span>');
     paint=()=>DIM;npaint=(n,p)=>p.side==='right'&&n==='radial nerve'?NERVE:NDIM;setXray([],['radial nerve']);xray=xray.filter(k=>P.parts[k].side==='right');recolor();const c=[-205,-80,1060];anim0Yaw(-.55);flyTo(c,215)}

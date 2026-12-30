@@ -86,6 +86,9 @@ Facts come from books; wording does not. Each fact is written in the app's own w
 ## The node map stays local
 Never draw the whole graph: it becomes a hairball. Connections shows one structure and its direct links from data the app already holds (nerve and artery supply, injury levels, the student's cards). It adds no medical facts. The 3D body stays primary, and the nodes are pinned to it. The heatmap is one score (`mastery`) shown on the body, on the nodes and on the Progress page.
 
+## Study comes first
+This is a study app that contains a body, not a body viewer with quizzes. Study is home. A new feature goes into one of the four places by what the student wants (study, look, what goes wrong, my own notes), never into a new place, and should also appear as a next step on the structure it belongs to. Do not promise AI on the notes button: the good question writer needs Ollama on the student's own computer.
+
 ## Conditions
 Only conditions that start at a part the 3D body already has. Every line is written in our own words from a linked page that was read, and StatPearls text is never copied. No treatment or doses. A clue in the test must never name the answer. No clinician has reviewed them: HANDOFF/review/conditions.csv is the sheet for that.
 

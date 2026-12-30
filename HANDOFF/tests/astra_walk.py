@@ -31,15 +31,15 @@ async def walk():
             await shot('cut',"$('inA').click()",900)
             await shot('wrist',"$('inB').click()",1300)
             await shot('answer',"document.querySelector('[data-a]').click()")
-            await shot('home',"$('inX').click();setView('explore');frameRegion('all');anim0Yaw(0)",900)
+            await shot('home',"$('inX').click();frameRegion('all');anim0Yaw(0)",900)
             await shot('structure',"sel='flexor carpi radialis';renderExplore();focusMuscle(sel)",900)
-            for group,items in [('explore','inside skin move slices'),('injure','nerve artery neuro')]:
+            for group,items in [('explore','inside skin move slices'),('injure','ill nerve artery neuro')]:
                 await p.click(f'[data-place={group}]')
                 for key in items.split():
                     await shot(key,f'document.querySelector("[data-seg={key}]").click()',1050)
-            for key in ['clinic','needle','scan','practice','quiz','progress','deck']:
+            for key in ['needle','scan','practice','quiz','progress','deck']:
                 await shot(key,f"setView('{key}')",800)
-            for key,js in [('import',"await Deck.ready();Notes.open()"),('shape',"setView('clinic');$('clBody').click()"),('patient','Shell.patient()'),('signs','Shell.signs()'),('lab',"setView('practice');$('prLab').click()"),('case','Quick.open()'),('search',"setView('explore');$('findQ').focus()"),('ask',"$('findQ').blur();Ask.ask(Ask.TRY[0])"),('settings',"$('anX')?.click();$('gear').click()"),('guide',"$('openGuide').click()"),('review',"$('guide').close();$('settings').close();Review.open()")]:
+            for key,js in [('import',"await Deck.ready();Notes.open()"),('shape','Body.open()'),('patient','Shell.patient()'),('signs','Shell.signs()'),('lab',"setView('practice');$('prLab').click()"),('case','Quick.open()'),('search',"setView('explore');$('findQ').focus()"),('ask',"$('findQ').blur();Ask.ask(Ask.TRY[0])"),('settings',"$('anX')?.click();$('gear').click()"),('guide',"$('openGuide').click()"),('review',"$('guide').close();$('settings').close();Review.open()")]:
                 await shot(key,js,850)
             if await p.evaluate("typeof Daily!=='undefined'"):
                 await shot('daily',"setView('practice');$('startDay').click()")

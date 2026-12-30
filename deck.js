@@ -360,7 +360,7 @@ const Deck=(()=>{
   }
   function results(){
     const hits=cards.map((c,i)=>[c,i]).filter(([c])=>(!course||c.course===course)&&(!filter||(filter==='plain'?!c.links.length:c.verdict===filter))&&
-      (c.front+' '+c.back).toLowerCase().includes(query.toLowerCase()));
+      (c.front+' '+c.back+' '+c.links.map(l=>l.name).join(' ')).toLowerCase().includes(query.toLowerCase()));
     const start=page*10;
     $('entries').innerHTML=hits.slice(start,start+10).map(([c,i])=>entry(c,i)).join('')+
       '<div class="row"><button class="btn small" id="prevPage" '+(!page?'disabled':'')+'>Previous</button>'+hits.length+' results<button class="btn small" id="nextPage" '+(start+10>=hits.length?'disabled':'')+'>Next</button></div>';
@@ -380,7 +380,7 @@ const Deck=(()=>{
       '<div class="row"><button class="btn primary" data-study>Study '+due().length+' due</button><button class="btn" id="walk">Walk me through it</button><button class="btn small" id="backup">Save backup</button></div>'+
       '<p class="note">'+count.size+' muscles covered directly or through a nerve or artery. Teal has one card, green has more.</p>':'')+
       (cards.length?'<div class="row"><button class="btn" id="classNotes">Import class notes</button></div>':
-        '<div class="today"><p>Turn a lecture into cards that live on the body</p><div class="row"><button class="btn" id="classNotes">Import class notes</button></div></div><p>Use slides, PDFs, Word files, or photos of handwritten pages. You check every card before it is added, and the app flags anything that disagrees with its sources.</p>')+
+        '<p>Turn a lecture into cards, each tied to its place on the body.</p><div class="eg"><small>A line in your notes</small><p>'+esc(Notes.EG[0])+'</p><small>Becomes a card</small><p><b>'+esc(Notes.EG[1])+'</b><br>'+esc(Notes.EG[2])+'</p></div><button class="launch" id="classNotes">Import class notes</button><button class="btn" id="sample">Try a sample lecture</button><p class="note">Use slides, PDFs, Word files, or photos of handwritten pages. You check every card before it is added, and the app flags anything that disagrees with its sources.</p>')+
       '<details><summary>Add Anki cards or restore a backup</summary>'+
       '<p class="note">Paste a note per line or a front and back separated by a tab. Import Anki text, CSV, Markdown, plain text or My deck JSON. Duplicate cards keep their current schedule.</p>'+
       '<textarea id="raw" rows="4" aria-label="Notes" placeholder="Try “right internal capsule lesion”"></textarea>'+
@@ -398,7 +398,7 @@ const Deck=(()=>{
         const data=await f.text();if(view==='deck')add(data,/\.csv$/i.test(f.name)?'csv':'auto');
       }catch(e){if(view==='deck')warn(e)}
     };
-    $('classNotes').onclick=()=>Notes.open();
+    $('classNotes').onclick=()=>Notes.open();if($('sample'))$('sample').onclick=Notes.sample;
     if(!cards.length)return;
     if($('lecture'))$('lecture').onchange=e=>{course=e.target.value;page=0;render()};
     $('walk').onclick=()=>Notes.walk(cards.map((c,i)=>i).filter(i=>(!course||cards[i].course===course)&&cards[i].links.length));
@@ -439,5 +439,5 @@ const Deck=(()=>{
   // the notes importer and the lecture walk use these
   async function ready(){if(!index){if(!SJ)SJ=await fetch('slices.json').then(r=>r.json());dictionary();const old=localStorage.getItem(key);if(old)cards=parse(old)}}
   function addLecture(list,name){course=name;addCards(list.map(link))}
-  return {SIGNS,ALIAS,open,show,study,parse,backup,ready,scan,link,norm,addLecture,HURT,PATH,list:()=>cards};
+  return {SIGNS,ALIAS,open,show,study,parse,backup,ready,scan,link,norm,addLecture,HURT,PATH,list:()=>cards,find:n=>{query=n;course='';filter='';page=0;setView('deck');open().then(()=>$('entries')?.scrollIntoView({block:'start'}))}};
 })();

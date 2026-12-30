@@ -124,7 +124,7 @@ const Daily=(()=>{
       S.day={...d,original:d.original||d.items,items:missed.map(({pick,...item})=>({...item,choices:shuffle(item.choices)})),retry:true,index:0};
       save();draw()
     };
-    $('dayExit').onclick=()=>{if(!d.retry)return setView('explore');S.day={version:1,date:day(),items:d.original,index:d.original.length};save();draw()}
+    $('dayExit').onclick=()=>{if(!d.retry)return setView('practice');S.day={version:1,date:day(),items:d.original,index:d.original.length};save();draw()}
   }
   return {launch,open,get current(){return S.day?.items[S.day.index]},tap(m){
     const i=this.current;if(i?.kind==='spot'&&i.choices.includes(m))answer(m)

@@ -68,7 +68,6 @@
 <script src="inside.js"></script>
 <script src="needle.js"></script>
 <script src="scan.js"></script>
-<script src="clinic.js"></script>
 <script src="dissect.js"></script>
 <script src="ask.js"></script>
 <script src="review.js"></script>
@@ -202,9 +201,9 @@ async function load(){
   buildKids();{const c3=P.parts.find(p=>p.n==='Third cervical vertebra');SKULLZ=c3?c3.c[2]+28:1e9}
   await loadNeuroJSON();await loadArteries();buildCards();
   $('load').remove();cacheOffline();Shell.init();
-  setView('explore');
+  setView('practice');
   frameRegion('all');cam.dist=anim.b.dist;cam.t=anim.b.t.slice();anim=null;
-  Review.apply();loop();Intro.start();
+  Review.apply();loop();
 }
 
 /* ---------- colouring: each view decides a colour per part ---------- */
@@ -351,7 +350,7 @@ function setView(v){Ask.close();
   if(view==='connect'&&v!=='connect')Connect.leave();if(v!=='quiz')group=null;
   if(v==='explore'&&['daily','quiz','compare','connect'].includes(view)){stopCamera();frameRegion('all');anim0Yaw(0);cam.pitch=.12}
   if(Dissect.cutting)Dissect.stop(true);Dissect.endAttach();if(view==='scan'&&v!=='scan')frameRegion('all');if(!['cut','move'].includes(v))Injury.choose(null);Life.on=false;Life.cuts=[];Life.brainOn(false);if(view==='needle'&&v!=='needle')Needle.leave();Body.close();Vascular.reset();Skin.off();Move.stop();Practical.stop();if(v!=='slices')SliceTools.leave();view=v;panel.scrollTop=0;if(pathVAO){gl.deleteVertexArray(pathVAO.vao);pathVAO=null}sel=null;cutN=null;cutA=null;HLB=new Set();apaint=()=>null;if(v!=='cut')showArt=false;
-  ({localize:Localize.open,deck:()=>Deck.open(),inside:Inside.open,needle:Needle.open,clinic:Clinic.open,scan:Scan.open,explore:renderExplore,cut:renderCut,quiz:()=>{nextCard()},neuro:()=>{renderNeuro().then(aimNeuro)},move:()=>Move.open(),slices:renderSlices,progress:renderProgress,compare:()=>{},connect:()=>{},daily:Daily.open,practice:Shell.practice})[v]();Shell.sync()}
+  ({localize:Localize.open,deck:()=>Deck.open(),inside:Inside.open,needle:Needle.open,scan:Scan.open,explore:renderExplore,cut:renderCut,quiz:()=>{nextCard()},neuro:()=>{renderNeuro().then(aimNeuro)},move:()=>Move.open(),slices:renderSlices,progress:renderProgress,compare:()=>{},connect:()=>{},daily:Daily.open,practice:Shell.practice})[v]();Shell.sync()}
 function onTap(k){
   if($('intro')||$('difference'))return;
   if(view==='connect'){const p=P.parts[k],n=p?.m||p?.nv;if(n&&!(p.m&&!M()[n]))Connect.go({kind:p.m?'muscle':'nerve',name:n});return}
@@ -371,7 +370,8 @@ function onTap(k){
   if(view==='deck'||view==='localize')return;
   if(p&&p.k==='nerve'){if(view==='quiz')return;const at=Ray.at(tapXY[0],tapXY[1]);setView('cut');Injury.choose(p.nv,Injury.nearest(p.nv,at));selectNerve(p.nv);return}
   ctxSel=-1;if(!p||!p.m){if(view==='explore'){sel=null;renderExplore()}return}
-  if(view==='explore'){sel=p.m;renderExplore();focusMuscle(p.m)}
+  if(view==='practice'){setView('explore');sel=p.m;renderExplore();focusMuscle(p.m)}
+  else if(view==='explore'){sel=p.m;renderExplore();focusMuscle(p.m)}
   else if(view==='quiz'&&quiz&&quiz.type==='tap'&&!quiz.done)answerTap(p.m);
   else if(view==='cut'){sel=p.m;renderCut()}
 }
@@ -383,9 +383,9 @@ function renderExplore(){
   if(Skin.isMap())return Skin.panelMap();
   setXray(sel?[sel]:[]);npaint=()=>null;paint=m=>m===sel?SEL:(sel?(siblings(sel).includes(m)?SIB:DIM):null);recolor();
   let h='';
-  if(!sel){h+='<div class="kicker">Anatomy Graph</div><h2>Tap anything on the body</h2><p class="note">Drag to turn. Pinch or scroll to zoom.</p>'+Daily.launch()+'<h3>Explore in 3D</h3><div class="tools">'+Shell.tool('exDis','cut','Dissect')+Shell.tool('exNam','label','Names')+Shell.tool('exQuiz','ask','Name them')+Shell.tool('exBody','body',Body.label())+'</div><details id="atlas"><summary>Browse muscles</summary><input type="search" class="edit" id="atlasFilter" placeholder="Muscle or nerve" aria-label="Filter muscles by name or nerve">'+regionBar()+'<div id="list"></div></details><h3>See the whole picture</h3><button class="example" id="exConn">How it all connects</button><button class="example" id="exIll">Common conditions, on the body</button><button class="example" id="exHeat">What I know, as a heatmap</button><h3>Try a question</h3><button class="example" id="exAsk">Cannot lift the wrist, but the elbow still straightens</button><button class="example" id="exInside">What lies behind the stomach?</button>'}
+  if(!sel){h+='<div class="kicker">Anatomy Graph</div><h2>Tap anything on the body</h2><p class="note">Drag to turn. Pinch or scroll to zoom.</p>'+'<div class="tools">'+Shell.tool('exDis','cut','Dissect')+Shell.tool('exNam','label','Names')+Shell.tool('exQuiz','ask','Name them')+Shell.tool('exBody','body',Body.label())+'</div><details id="atlas"><summary>Browse muscles</summary><input type="search" class="edit" id="atlasFilter" placeholder="Muscle or nerve" aria-label="Filter muscles by name or nerve">'+regionBar()+'<div id="list"></div></details><h3>More tools</h3><div class="tiles">'+Shell.tile('exConn','link','How it connects')+Shell.tile('exNeedle','clinic','Needle path')+Shell.tile('exScan','scan','Open a CT or MRI')+Shell.tile('exHeat','chart','What I know')+'</div><h3>Ask a question</h3><button class="example" id="exAsk">Cannot lift the wrist, but the elbow still straightens</button><button class="example" id="exInside">What lies behind the stomach?</button>'}
   else{const m=M()[sel];
-    h+=`<h2>${esc(cap(sel))}</h2><div class="note">${esc(cap(m.region))}</div><div class="row" style="margin-top:12px"><button class="btn small" id="hideIt">Hide</button><button class="btn small" id="onlyIt">${Shell.only===sel?'Show the rest':'Isolate'}</button><button class="btn small" id="attIt">${Dissect.act?'Show the muscle':'Attachments'}</button><button class="btn small" id="toslice">In a slice</button><button class="btn small" id="toconn">Connections</button><button class="btn small" id="back">All muscles</button></div>`;
+    h+=`<h2>${esc(cap(sel))}</h2><div class="note">${esc(cap(m.region))}</div>${Connect.next('muscle',sel)}<div class="row" style="margin-top:12px"><button class="btn small" id="hideIt">Hide</button><button class="btn small" id="onlyIt">${Shell.only===sel?'Show the rest':'Isolate'}</button><button class="btn small" id="attIt">${Dissect.act?'Show the muscle':'Attachments'}</button><button class="btn small" id="toslice">In a slice</button><button class="btn small" id="toconn">Connections</button><button class="btn small" id="back">All muscles</button></div>`;
     h+=`<h3>Facts</h3>`+(m.nerve.length?`<div class="fact"><b>Nerve</b>${m.nerve.map(n=>`<span class="chip" data-n="${esc(n)}">${esc(n)}</span>`).join('')}${evidence(sel,'nerve')}${m.branch?`<div class="note">${esc(m.branch)}</div>`:''}</div>`:'');
     for(const f of['action','origin','insertion'])if(m.facts[f])h+=`<div class="fact"><b>${cap(f)}</b>${esc(m.facts[f])}${evidence(sel,f)}</div>`;
     if(m.sculpted)h+=`<p class="note">This muscle is missing from the 3D source, so its shape was sculpted here from its attachment points on this body's bones. Position is anatomical; the shape is simplified.</p>`;
@@ -396,9 +396,8 @@ function renderExplore(){
     const un=Object.entries(m.unverified);if(un.length)h+=`<h3>Not yet verified</h3>`+un.map(([k,v])=>`<div class="fact"><b>${cap(k)}</b> ${esc(v)} <span class="note">(one source)</span></div>`).join('');
   }
   const open=$('atlas')?.open,filter=$('atlasFilter')?.value||'';
-  panel.innerHTML=h;wireEvidence();wireRegion(renderExplore);
+  panel.innerHTML=h;wireEvidence();wireRegion(renderExplore);Connect.wireNext();
   if(!sel){
-    $('startDay').onclick=()=>setView('daily');
     $('exAsk').onclick=()=>Ask.ask(Ask.TRY[0]);$('exInside').onclick=()=>Ask.ask(Ask.TRY[1]);
     $('atlas').open=!!open;$('atlasFilter').value=filter;
     $('atlasFilter').oninput=e=>listMuscles(e.target.value);
@@ -407,7 +406,7 @@ function renderExplore(){
   if(!sel){if(open)listMuscles(filter);$('exDis').onclick=Dissect.start;$('exNam').onclick=()=>{Dissect.toggle('names');renderExplore()};$('exQuiz').onclick=()=>{Dissect.toggle('quiz');renderExplore()};$('exBody').onclick=Body.open;if(Dissect.on)$(Dissect.mode==='quiz'?'exQuiz':'exNam').classList.add('on')}else Inside.info().then(()=>{const s=panel.querySelector('#rel');if(s){s.innerHTML=Inside.around(sel);Inside.wireNear()}});if($('hideIt')){$('hideIt').onclick=()=>Shell.hide(sel);$('onlyIt').onclick=()=>Shell.isolate(sel);$('attIt').onclick=()=>Dissect.attach(sel).then(ok=>{if(!ok&&$('attIt'))$('attIt').textContent='Not mapped for this one'})}
   panel.querySelectorAll('[data-m]').forEach(c=>c.onclick=()=>{sel=c.dataset.m;renderExplore();focusMuscle(sel)});
   panel.querySelectorAll('[data-n]').forEach(c=>c.onclick=()=>{setView('cut');selectNerve(c.dataset.n)});
-  const b=$('back');if(b)b.onclick=()=>{sel=null;renderExplore()};if($('toconn'))$('toconn').onclick=()=>Connect.open('muscle',sel);if($('exConn'))$('exConn').onclick=()=>Connect.open('nerve','radial nerve');if($('exIll'))$('exIll').onclick=()=>Connect.conditions();if($('exHeat'))$('exHeat').onclick=()=>setView('progress');const ts=$('toslice');if(ts)ts.onclick=()=>{const ks=muscleParts[sel]||[];const k=ks.find(i=>P.parts[i].side==='right')??ks[0];if(SV)jumpToPart(k);else slicePend=k;setView('slices')};
+  const b=$('back');if(b)b.onclick=()=>{sel=null;renderExplore()};if($('toconn'))$('toconn').onclick=()=>Connect.open('muscle',sel);if($('exConn'))$('exConn').onclick=()=>Connect.open('nerve','radial nerve');if($('exNeedle')){$('exNeedle').onclick=()=>setView('needle');$('exScan').onclick=()=>setView('scan')}if($('exHeat'))$('exHeat').onclick=()=>setView('progress');const ts=$('toslice');if(ts)ts.onclick=()=>{const ks=muscleParts[sel]||[];const k=ks.find(i=>P.parts[i].side==='right')??ks[0];if(SV)jumpToPart(k);else slicePend=k;setView('slices')};
 }
 function listMuscles(s){const L=panel.querySelector('#list');if(!L){sel=null;renderExplore();return}s=s.toLowerCase();
   const ms=Object.keys(M()).filter(m=>(region==='all'||M()[m].region===region)&&(m.includes(s)||M()[m].nerve.some(n=>n.includes(s)))).sort();
@@ -425,14 +424,14 @@ function renderCut(){
   const ns=Object.keys(G.nerves).filter(n=>region==='all'||musclesOf(n).some(m=>M()[m].region===region)).sort();
   let h=cutN?'<h2>'+esc(cap(cutN))+' cut</h2>':'<h2>Which nerve is cut?</h2><p class="note">Tap a yellow nerve on the body. It is cut near the spot you touch.</p>'+Injury.list()+'<h3>Every nerve</h3>'+picker();
   if(cutN){const ms=hit,drawn=P.parts.some(p=>p.k==='nerve'&&fam.includes(p.nv));
-    h+=`<p class="note">Patient’s right · Red marks affected muscles. Orange marks partial involvement.</p><div class="row">${Move.best(cutN)?'<button class="btn primary" id="seeMove">See the movement</button>':''}<button class="btn" id="cutConn">Connections</button><button class="btn" id="another">Another nerve</button></div>`+Connect.memoBox(cutN)+Injury.bar()+(document.body.classList.contains('intro')?'':Injury.site()?.skin?(Skin.off(),'<h3>Skin</h3><p>'+(Injury.site().skin==='none'?'No skin goes numb.':esc(Injury.site().skin)+'.')+'</p>'):Skin.numb({nerve:cutN}))+`<h3>${ms.length?ms.length+' muscle'+(ms.length>1?'s':'')+' affected':'No muscle is affected'}</h3>`+(fam.length>1&&!Injury.site()?.spare.length?`<p class="note">Includes its branches: ${esc(fam.slice(1).join(', '))}.</p>`:'')+
+    h+=`<p class="note">Patient’s right · Red marks affected muscles. Orange marks partial involvement.</p>${document.body.classList.contains('intro')?'':Connect.next('nerve',cutN)}<div class="row">${Move.best(cutN)?'<button class="btn primary" id="seeMove">See the movement</button>':''}<button class="btn" id="cutConn">Connections</button><button class="btn" id="another">Another nerve</button></div>`+Connect.memoBox(cutN)+Injury.bar()+(document.body.classList.contains('intro')?'':Injury.site()?.skin?(Skin.off(),'<h3>Skin</h3><p>'+(Injury.site().skin==='none'?'No skin goes numb.':esc(Injury.site().skin)+'.')+'</p>'):Skin.numb({nerve:cutN}))+`<h3>${ms.length?ms.length+' muscle'+(ms.length>1?'s':'')+' affected':'No muscle is affected'}</h3>`+(fam.length>1&&!Injury.site()?.spare.length?`<p class="note">Includes its branches: ${esc(fam.slice(1).join(', '))}.</p>`:'')+
       (drawn?`<p class="note">${P.parts.some(p=>p.k==='nerve'&&fam.includes(p.nv)&&!p.za)?'Yellow: the nerve (traced from Z-Anatomy where available, otherwise a schematic path from bone landmarks).':'Yellow: the nerve and its branches, traced meshes from Z-Anatomy.'}</p>`:'')+
       ms.map(m=>`<div class="fact"><b style="color:${V.spare.has(m)?'#ec9650':'var(--bad)'};min-width:0">●</b> ${esc(cap(m))}${V.spare.has(m)?' <span class="note">partly spared by a variant</span>':''}${M()[m].facts.action?` <span class="note">— loses: ${esc(M()[m].facts.action)}</span>`:''}${M()[m].nerve.filter(x=>!fam.includes(x)).length?` <span class="note">(also supplied by ${esc(M()[m].nerve.filter(x=>!fam.includes(x)).join(', '))}, so partly spared)</span>`:''}</div>`).join('')+
       [...V.add].map(m=>`<div class="fact"><b style="color:#ec9650;min-width:0">●</b> ${esc(cap(m))} <span class="note">partly weakened, only because of a variant</span></div>`).join('')+
       V.notes.map(v=>`<p class="note"><b>${esc(v.name)}:</b> ${esc(v.note)}</p>`).join('')}
   else Skin.off();
   h+=`<details ${Object.values(S.vars||{}).some(Boolean)?'open':''}><summary>Anatomical variants</summary><p class="note">Normal people differ. Turn a variant on and the same cut gives a different picture.</p>`+variantChips(v=>!['pre','post'].includes(v.id))+'</details>';
-  panel.innerHTML=h;wireRegion(renderCut);Skin.wire(renderCut);Injury.wire();Injury.mark();if(cutN)Contrast.offer(cutN);if($('cutConn'))$('cutConn').onclick=()=>Connect.open('nerve',cutN);if($('another'))$('another').onclick=()=>{cutN=null;renderCut()};if($('seeMove'))$('seeMove').onclick=()=>Move.to(cutN);panel.querySelectorAll('[data-n]').forEach(c=>c.onclick=()=>selectNerve(c.dataset.n));
+  panel.innerHTML=h;wireRegion(renderCut);Skin.wire(renderCut);Injury.wire();Injury.mark();Connect.wireNext();if(cutN)Contrast.offer(cutN);if($('cutConn'))$('cutConn').onclick=()=>Connect.open('nerve',cutN);if($('another'))$('another').onclick=()=>{cutN=null;renderCut()};if($('seeMove'))$('seeMove').onclick=()=>Move.to(cutN);panel.querySelectorAll('[data-n]').forEach(c=>c.onclick=()=>selectNerve(c.dataset.n));
   panel.querySelectorAll('[data-cm]').forEach(c=>c.onclick=()=>{Vascular.reset();cutMode=c.dataset.cm;cutN=null;cutA=null;showArt=cutMode==='artery';renderCut()});
   panel.querySelectorAll('[data-var]').forEach(c=>c.onclick=()=>{toggleVar(c.dataset.var);renderCut()});
 }
@@ -440,7 +439,7 @@ function renderBlock(modeBar){
   showArt=true;const B=cutA?blockArtery(cutA):{ds:new Set(),lost:[],part:[]};
   setXray([...B.lost,...B.part],[],B.ds);npaint=()=>NDIM;apaint=a=>cutA?(B.ds.has(a)?ARTH:ARTD):null;
   paint=m=>{if(!cutA)return null;return B.lost.includes(m)?BAD:B.part.includes(m)?PARTC:DIM};recolor();
-  const lc=Life.cuts[0];let h=lc||cutA?'<h2>'+esc(lc?Life.nice(lc.name):cap(cutA))+' blocked</h2>'+(lc?.spot?'<p class="note">Blocked '+Math.round(lc.at/10)+' cm from the heart, where you tapped.</p>':'')+'<div class="row"><button class="btn small" id="unblock">Unblock</button></div>':'<h2>Which artery is blocked?</h2>';
+  const lc=Life.cuts[0];let h=lc||cutA?'<h2>'+esc(lc?Life.nice(lc.name):cap(cutA))+' blocked</h2>'+(lc?.spot?'<p class="note">Blocked '+Math.round(lc.at/10)+' cm from the heart, where you tapped.</p>':'')+'<div class="row"><button class="btn small" id="unblock">Unblock</button></div>'+(cutA?Connect.next('artery',cutA):''):'<h2>Which artery is blocked?</h2>';
   h+='<div id="lifeBox"></div>'+(B.lost.length+B.part.length?'<h3>Muscles at risk</h3><p class="note">Red muscles lose every listed supply. Orange ones have another. Real flow may differ.</p>':'');
   if(cutA){const ds=[...B.ds].filter(x=>x!==cutA);if(ds.length)h+=`<p class="note">Downstream: ${esc(ds.slice(0,14).join(', '))}${ds.length>14?'…':''}</p>`;
     h+=B.lost.map(m=>`<div class="fact"><b style="color:var(--bad);min-width:0">●</b> ${esc(cap(m))} <span class="note">${esc(AJ.supply[m].join(', '))} · ${esc(AJ.src[m]||'')}</span></div>`).join('')+
@@ -448,7 +447,7 @@ function renderBlock(modeBar){
   h+=`${cutA?'<details><summary>Block another artery</summary>':''}<div class="names">${arteryList().map(a=>`<button data-ar="${esc(a)}">${esc(cap(a))}</button>`).join('')}</div>${cutA?'</details>':''}<details open><summary>Vessel variants</summary>${Vascular.controls()}</details>`;
   if(!h.includes('id="vascularEffect"'))h=h.replace('<details open><summary>Vessel variants','<details><summary>Vessel variants');
   h+=`<p class="note">Arterial supply from Wikipedia muscle infoboxes and Wikidata (${Object.keys(AJ.supply).length} muscles); branching from Wikidata plus textbook trunk links. Real collaterals are richer than any list, so "lost" here means "at risk", not "dead". Artery meshes: Z-Anatomy (CC BY-SA 4.0).</p>`;
-  panel.innerHTML=h;wireRegion(renderCut);Vascular.wire();Inside.openBlood();if($('unblock'))$('unblock').onclick=()=>{cutA=null;Inside.clear();Vascular.reset();renderCut()};
+  panel.innerHTML=h;wireRegion(renderCut);Vascular.wire();Inside.openBlood();Connect.wireNext();if($('unblock'))$('unblock').onclick=()=>{cutA=null;Inside.clear();Vascular.reset();renderCut()};
   panel.querySelectorAll('[data-cm]').forEach(c=>c.onclick=()=>{Vascular.reset();cutMode=c.dataset.cm;cutN=null;cutA=null;showArt=cutMode==='artery';renderCut()});
   panel.querySelectorAll('[data-ar]').forEach(c=>c.onclick=()=>{cutA=c.dataset.ar;Vascular.reset();Inside.byName(cutA);renderCut();const ks=P.parts.map((p,k)=>p.k==='artery'&&p.side!=='left'&&blockArtery(cutA).ds.has(p.ar)?k:-1).filter(k=>k>=0);
     if(ks.length){const c3=[0,0,0];ks.forEach(k=>P.parts[k].c.forEach((v,i)=>c3[i]+=v/ks.length));let r=0;ks.forEach(k=>r=Math.max(r,Math.hypot(...sub(P.parts[k].c,c3))+P.parts[k].r*.5));flyTo(c3,r*.6)}});
@@ -729,7 +728,11 @@ function renderLoc(nDue){
     paint=(m,p)=>{const st=R.hit.get(P.parts.indexOf(p));return st==='umn'?UMNC:st==='lmn'?LMNC:st==='part'?PARTC:DIM};recolor();
     $('fb').innerHTML=(ok?'<p style="color:var(--good)">Correct.</p>':'<p style="color:var(--bad)">Not quite.</p>')+`<p class="note">Open Neuro to see this lesion's pathway.</p>`;nextBtn()})}
 /* offline support */
-function cacheOffline(){if('serviceWorker' in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+/* A new version installs by itself, but the open page is still the old one: say so, and let the student choose when. */
+function cacheOffline(){if(!('serviceWorker' in navigator&&isSecureContext))return;const sw=navigator.serviceWorker,had=!!sw.controller;
+  sw.addEventListener('controllerchange',()=>{if(had)updateReady()});
+  sw.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
+function updateReady(){if($('newVer'))return;document.body.insertAdjacentHTML('beforeend','<div id="newVer" role="status"><button id="newGo">New version ready. Tap to update</button><button id="newNo" aria-label="Later">Later</button></div>');$('newGo').onclick=()=>{save();location.reload()};$('newNo').onclick=()=>$('newVer').remove()}
 /* ===================== ADDED FEATURES =====================
    1. Block an artery   2. Anatomical variants   3. Herniated disc   4. Anki export
    Everything is computed from the same graph the quiz uses, so a variant or a blocked artery
