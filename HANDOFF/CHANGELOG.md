@@ -2,7 +2,7 @@
 
 ## Reorganized around studying, 2026-12-29
 
-- The app opens on Study: today's six, a lecture into cards, study a disease, every kind of practice, and progress. Four places instead of five: Study, Body, What goes wrong, My notes. Clinic is gone; its tools are in Body and Study. No tool was removed.
+- The app opens on Study: today's six, a lecture into cards, study a disease, every kind of practice, and progress. Four places instead of five: Study, Body, Injuries, My notes. Clinic is gone; its tools are in Body and Study. No tool was removed.
 - Tap a muscle, nerve, artery or organ and the panel offers what to do next: quiz, cut its nerve, your own cards, and the diseases that start there.
 - A sample lecture with one planted mistake, and a true example of a line becoming a card, on the empty My notes page.
 - "New version ready. Tap to update" when a new version has installed.

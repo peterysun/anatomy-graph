@@ -1,18 +1,18 @@
 'use strict';
 /* The frame around the body: four places, one search, layers, direction ring, settings.
-   Study (view 'practice') is home. Body is what it looks like. What goes wrong is diseases, cut nerves, blocked arteries and
-   brain damage. My notes is the student's own lectures. Each maps onto the existing views, so nothing underneath had to move. */
+   Study (view 'practice') is home. Body is what it looks like. Injuries is cut nerves, blocked arteries,
+   brain damage and diseases. My notes is the student's own lectures. Each maps onto the existing views, so nothing underneath had to move. */
 const Shell=(()=>{
   const I={link:'<circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="9" r="2.500"/><circle cx="9" cy="18" r="2.500"/><path d="M8.400 6.600 15.600 8.400M6.700 8.400 8.400 15.600M16.300 10.900 10.700 16.200"/>',study:'<path d="M2.500 9 12 4.500 21.500 9 12 13.500z"/><path d="M6.500 11v5c0 1.500 2.500 3 5.500 3s5.500-1.500 5.500-3v-5M21.500 9v5.500"/>',cut:'<path d="M4 20l5-5M8 16 19 5a1.800 1.800 0 0 1 1 3L11 17z"/><path d="M13 20h7"/>',label:'<path d="M4 6h9l4 4-4 4H4zM8 10h.01M17 10l3 8"/>',ask:'<circle cx="12" cy="12" r="8.500"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.700M12 16.500h.01"/>',clinic:'<path d="M20 4 13.5 10.5M17 3l4 4M15 6.500l2.500 2.500M14.500 8 6 16.500V18h1.500L16 9.500M6 18l-3 3M9.500 13l1.500 1.500"/>',body:'<circle cx="9" cy="5" r="2.3"/><path d="M9 8c-2.500 0-3.500 1.500-3.500 3.500V15H7v6h4v-6h1.500"/><circle cx="17" cy="7" r="1.900"/><path d="M17 9.500l-2.500 6.500H16v5h2v-5h1.500z"/>',scan:'<path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16M4 12h16"/>',bone:'<path d="M8.500 6.500a2.300 2.300 0 1 0-3 3l9 9a2.300 2.300 0 1 0 3-3zM11 13l3-1.500"/>',explore:'<circle cx="12" cy="5" r="2.6"/><path d="M12 8v7M6.5 10.5 12 9l5.5 1.5M9 21.5l3-6.5 3 6.5"/>',injure:'<path d="M13 2.5 5.5 13H12l-1 8.5 7.5-10.5H12z"/>',practice:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',notes:'<path d="M6 3.5h8.5L19 8v12.5H6zM14 3.5V8.5h5M9 13h7M9 16.5h5"/>',
     cards:'<rect x="4" y="7" width="12" height="13" rx="2.5"/><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"/>',pin:'<path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 1 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.300"/>',patient:'<path d="M6 3v5a4 4 0 0 0 8 0V3M10 12v3.5a4.5 4.5 0 0 0 9 0V13"/><circle cx="19" cy="11" r="2"/>',signs:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/>',slice:'<ellipse cx="12" cy="12" rx="9" ry="6"/><ellipse cx="12" cy="14" rx="2" ry="2"/><path d="M6.5 11c1.5-2 3-1.5 3.5 0M17.5 11c-1.5-2-3-1.5-3.5 0"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/>',plus:'<path d="M12 5v14M5 12h14"/>',case:'<path d="M9 4h6v3H9zM6 5.5H5V21h14V5.5h-1M9 12h6M9 16h4"/>'};
   const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k].replace(/(\.\d)00\b/g,'$1')+'</svg>';
-  const PLACES=[['practice','Study','study'],['explore','Body','explore'],['injure','What goes wrong','patient'],['notes','My notes','notes']];
-  const HOME={explore:()=>setView('explore'),injure:()=>Connect.conditions(),practice:()=>setView('practice'),notes:()=>setView('deck')};
+  const PLACES=[['practice','Study','study'],['explore','Body','explore'],['injure','Injuries','injure'],['notes','My notes','notes']];
+  const HOME={explore:()=>setView('explore'),injure:()=>{cutMode='nerve';setView('cut')},practice:()=>setView('practice'),notes:()=>setView('deck')};
   let last={},key='';
   const cutTo=m=>{Vascular.reset();cutMode=m;showArt=m==='artery';setView('cut')};
   const SEG={
     explore:[['body','Body',()=>setView('explore')],['inside','Organs',()=>setView('inside')],['skin','Skin',()=>{if(view!=='explore')setView('explore');Skin.openMap()}],['move','Joints',()=>{Injury.choose(null);setView('move')}],['slices','Slices',()=>setView('slices')]],
-    injure:[['ill','Diseases',()=>Connect.conditions()],['nerve','Nerves',()=>cutTo('nerve')],['artery','Arteries',()=>cutTo('artery')],['neuro','Brain and cord',()=>setView('neuro')]]};
+    injure:[['nerve','Nerves',()=>cutTo('nerve')],['artery','Arteries',()=>cutTo('artery')],['neuro','Brain and cord',()=>setView('neuro')],['ill','Diseases',()=>Connect.conditions()]]};
   const ill=()=>view==='connect'&&Connect.ill;
   const place=()=>ill()||['cut','neuro','compare'].includes(view)?'injure':['explore','move','slices','inside','connect','needle','scan'].includes(view)?'explore':view==='deck'?'notes':'practice';
   const tab=()=>ill()?'ill':view==='connect'?'body':view==='explore'?(Skin.isMap()?'skin':'body'):view==='cut'?cutMode:view;

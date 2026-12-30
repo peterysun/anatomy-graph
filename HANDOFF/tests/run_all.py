@@ -868,7 +868,7 @@ async def check_study_home(pg):
     """The app opens on Study; notes and diseases are one tap away; a tapped structure says what to do next."""
     import json
     keep=await pg.evaluate("[localStorage.getItem(SKEY),JSON.stringify(Deck.list())]");await pg.evaluate("setView('practice')")
-    assert await pg.evaluate("[...document.querySelectorAll('.place')].map(b=>b.textContent).join()")=='Study,Body,What goes wrong,My notes'
+    assert await pg.evaluate("[...document.querySelectorAll('.place')].map(b=>b.textContent).join()")=='Study,Body,Injuries,My notes'
     for b,js in [('stIll',"Connect.ill&&view==='connect'"),('prIll',"!!$('cnOpts')"),('prSlice',"view==='slices'"),('prQuick',"panel.querySelector('h2').textContent==='Quick cases'")]:
         await pg.evaluate("setView('practice')");await pg.click('#'+b);await pg.wait_for_function(js,timeout=60000)
     for b,v in [('exNeedle','needle'),('exScan','scan')]:
