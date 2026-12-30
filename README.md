@@ -90,6 +90,7 @@ python3 -m http.server 8000 --bind 127.0.0.1   # open http://127.0.0.1:8000/
 - 3D skeleton and most muscles: BodyParts3D, © The Database Center for Life Science, CC BY 4.0.
 - Face, abdominal-wall, back muscles and traced nerve meshes: Z-Anatomy (Lluís Vinent Juanico, Gauthier Kervyn), CC BY-SA 4.0, registered onto the BodyParts3D skeleton (build/za_warp.py). Because of ShareAlike, `geom.bin` is distributed under CC BY-SA 4.0.
 - Shading: ambient occlusion, fibre directions and tissue types are baked per vertex (build/look_bake.py → look.bin).
+- Single bones for the markings pages (bones.bin) and most marking positions: Z-Anatomy (CC BY-SA 4.0); the ethmoid: BodyParts3D (CC BY 4.0). bones.bin is distributed under CC BY-SA 4.0.
 - Arteries: Z-Anatomy meshes (CC BY-SA 4.0). Muscle blood supply: Wikipedia infoboxes (CC BY-SA) + Wikidata P2286 (CC0); branching: Wikidata P3261 + textbook trunk links (build/art_*.py).
 - Cross-sections (Slices tab): Segmented Inner Organs of the Visible Human Male, VOXEL-MAN group (Höhne et al.), CC BY 4.0, doi:10.5281/zenodo.15882018; based on the U.S. NLM Visible Human Project. Built by build/slices_build.py.
 - Variant frequencies: Martin-Gruber 19.5% and Riche-Cannieu 55.5% (Muscle & Nerve 2016 meta-analysis); accessory deep fibular nerve 18.8% (Clin Neurol Neurosurg 2016); sciatic type B 9.8% (J Orthop Res 2016); pre/postfixed plexus ranges as cited in a 2025 review.

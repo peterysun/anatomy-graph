@@ -1,7 +1,7 @@
 // One cache per app scope. Optional binary volumes download on first use.
 const prefix='anatomygraph-'+new URL(self.registration.scope).pathname+'-';
-const C=prefix+'astra-17';
-const shell=['./','index.html','ui.css','mona.woff2','shell.js','daily.js','contrast.js','conditions.js','connect.js','courses.js','classes.js','parts.json','graph.json','arteries.json','geom.bin','look.bin','neuro.json','deck.js','ai.js','notes.js','photos.js','shape.js','life.js','inside.js','needle.js','injury.js','scan.js','dissect.js','ask.js','review.js','cases2.js','organs.json','relations.json','life.json','shape.json','attach.json','sense.js','move.js','exam.js','practical.js','body_maps.json','vascular.js','tablet.js','slice-tools.js','cases.js','localize.js','evidence.bin','slices.json','manifest.json','icon-192.png','icon-512.png','icon-180.png'];
+const C=prefix+'astra-18';
+const shell=['./','index.html','ui.css','mona.woff2','shell.js','daily.js','contrast.js','conditions.js','connect.js','marks.js','bones.json','courses.js','classes.js','parts.json','graph.json','arteries.json','geom.bin','look.bin','neuro.json','deck.js','ai.js','notes.js','photos.js','shape.js','life.js','inside.js','needle.js','injury.js','scan.js','dissect.js','ask.js','review.js','cases2.js','organs.json','relations.json','life.json','shape.json','attach.json','sense.js','move.js','exam.js','practical.js','body_maps.json','vascular.js','tablet.js','slice-tools.js','cases.js','localize.js','evidence.bin','slices.json','manifest.json','icon-192.png','icon-512.png','icon-180.png'];
 // Large files that rarely change, by content. An update copies them from the version already on the device. A test keeps this list true.
 const same={'geom.bin':'db67ef4b73f9bb16a5303100ae42f3ec76dfd7fe48cafd4cdbe10dc4819f605b',
   'look.bin':'0c81713f4065c2a07e7fddfd17249d6e9a402b748ea530e5117b15a4700bc22c',
@@ -51,7 +51,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
   }
   await self.clients.claim();
 })()));
-const lazy=/\/(neuro\.bin|skin\.bin|rig\.bin|life\.bin|shape\.bin|attach\.bin|ct\.bin|lab\.bin|web-llm\.mjs|photo_\d+\.webp|pdf(?:\.worker)?\.min\.mjs)$/;
+const lazy=/\/(neuro\.bin|skin\.bin|rig\.bin|life\.bin|shape\.bin|attach\.bin|bones\.bin|ct\.bin|lab\.bin|web-llm\.mjs|photo_\d+\.webp|pdf(?:\.worker)?\.min\.mjs)$/;
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET'||!event.request.url.startsWith(self.registration.scope))return;
   event.respondWith((async()=>{

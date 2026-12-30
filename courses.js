@@ -56,6 +56,137 @@ Phalanges of the foot||phalanx of (left|right) .*toe$
 +Triquetrum|triquetral|^(left|right) triquetral$
 +Navicular||^navicular bone
 +Cuboid||^(left|right) cuboid bone$`],
+  bmhead:['mark',`Foramen magnum||The big hole the spinal cord passes through
+Occipital condyle|occipital condyles|Rests on the atlas, so the head can nod
+External occipital protuberance|eop|The bump you can feel at the back of the head
+Mastoid process||The bump behind the ear. The sternocleidomastoid attaches here
+Styloid process of the temporal bone|styloid process of temporal; temporal styloid process|A thin spike below the ear, for muscles and ligaments of the tongue and throat
+External acoustic meatus|external auditory meatus; external auditory canal; external acoustic canal|The ear canal
+Mandibular fossa||The socket for the lower jaw
+Zygomatic process|zygomatic process of the temporal bone|Joins the cheekbone to make the zygomatic arch
+Internal acoustic meatus|internal auditory meatus; internal acoustic canal|Lets the facial and vestibulocochlear nerves through (VII and VIII)
+Carotid canal|carotid foramen|Lets the internal carotid artery into the skull
+Jugular foramen||A gap between two bones. The jugular vein leaves here, with nerves IX, X and XI
+Sella turcica||The seat for the pituitary gland
+Optic canal|optic foramen; optic foramina|Lets the optic nerve through (II)
+Greater wing|greater wing of the sphenoid; greater wings|Forms part of the temple and the back of the eye socket
+Lesser wing|lesser wing of the sphenoid; lesser wings|The shelf at the back of the front floor of the skull
+Crista galli||A ridge where the falx cerebri, a fold around the brain, attaches
+Cribriform plate|olfactory foramina|Has tiny holes for the smell nerves (I)
+Perpendicular plate||Forms the upper part of the nasal septum
+Middle nasal concha|nasal conchae; middle nasal conchae|A curled shelf inside the nose
+Infraorbital foramen||A hole below the eye, for the infraorbital nerve and vessels
+Supraorbital foramen|supraorbital notch|A hole or notch above the eye, for the supraorbital nerve
+Palatine process|palatine process of the maxilla|Forms the front of the hard palate
+Mental foramen||A hole near the chin, for the mental nerve
+Mandibular condyle|condylar process; mandibular condyles; condylar head|The rounded end of the jaw that fits the skull
++Coronoid process of the mandible|mandibular coronoid process|Where the temporalis attaches
++Ramus of the mandible|mandibular ramus|The upright part of the jaw
++Mental protuberance||The point of the chin
++Supraorbital margin||The upper edge of the eye socket
++Hypoglossal canal||Lets the hypoglossal nerve through (XII)
++Foramen ovale||Lets the mandibular nerve through (V3)
++Foramen rotundum||Lets the maxillary nerve through (V2)
++Foramen spinosum||Lets the middle meningeal artery through
++Foramen lacerum||A jagged gap, filled with cartilage in life`],
+  bmspine:['mark',`Vertebral body|centrum; body of the vertebra|The thick front part that carries weight
+Vertebral foramen||The hole for the spinal cord, or its nerve roots lower down
+Pedicle|pedicles|Joins the body to the arch
+Lamina|laminae|The flat roof of the arch, at the back
+Transverse process|transverse processes|Sticks out to the side, for muscles and ligaments
+Spinous process|spinous processes|The bump you feel down the middle of the back
+Transverse foramen|transverse foramina; foramen transversarium|Only in the neck. The vertebral artery runs through most of them
+Dens|odontoid process|The peg on the axis that the atlas turns around
+Superior costal facet|costal facet; articular facets|Where the head of a rib joins the body
+Sacral promontory||The front lip at the top of the sacrum
+Sacral foramina|anterior sacral foramina|Holes for the sacral nerves
+Head of the rib|rib head|Joins the vertebral bodies
+Tubercle of the rib|rib tubercle|Joins the transverse process
+Jugular notch|suprasternal notch; sternal notch|The dip at the top of the sternum
++Transverse costal facet||Where the tubercle of a rib joins
++Superior articular process|superior articular surface; superior articular facet|Meets the vertebra above
++Inferior articular process|inferior articular surface; inferior articular facet|Meets the vertebra below
++Costal groove|subcostal groove|Shelters the vessels and nerve under each rib
++Sternal angle||Level with the second rib, so it is used to count ribs`],
+  bmarm:['mark',`Sternal end|medial end of the clavicle|The blunt end that meets the sternum
+Acromial end|lateral end of the clavicle|The flat end that meets the scapula
+Spine of the scapula|scapular spine|The ridge across the back of the shoulder blade
+Acromion|acromion process|The bony tip of the shoulder
+Coracoid process||The hook at the front. Pectoralis minor attaches here
+Glenoid cavity|glenoid fossa|The shallow socket for the head of the humerus
+Supraspinous fossa||The hollow above the spine, for the supraspinatus
+Infraspinous fossa||The hollow below the spine, for the infraspinatus
+Subscapular fossa||The hollow at the front, for the subscapularis
+Medial border|vertebral border; medial margin|The edge next to the spine
+Inferior angle||The bottom tip of the shoulder blade
+Head of the humerus|humeral head|The ball of the shoulder joint
+Greater tubercle||Supraspinatus, infraspinatus and teres minor attach here
+Lesser tubercle||The subscapularis attaches here
+Anatomical neck||The groove right around the edge of the head
+Surgical neck||Below the tubercles. It breaks often
+Deltoid tuberosity||The rough patch where the deltoid attaches
+Capitulum||The round knob that meets the radius
+Trochlea||The spool that meets the ulna
+Coronoid fossa||Takes the coronoid process of the ulna when the elbow bends
+Olecranon fossa||Takes the olecranon when the elbow straightens
+Head of the radius|radial head|A flat disc that spins at the elbow
+Neck of the radius|radial neck|The narrow part just below the disc
+Radial tuberosity||Where the biceps attaches
+Styloid process of the radius|radial styloid process|The point on the thumb side of the wrist
+Ulnar notch||Where the head of the ulna sits, at the wrist
+Olecranon|olecranon process|The point of the elbow. The triceps attaches here
+Coronoid process of the ulna|ulnar coronoid process|The front lip of the elbow socket
+Trochlear notch|semilunar notch|The C-shaped socket that grips the humerus
+Radial notch||Where the head of the radius sits, at the elbow
+Head of the ulna|ulnar head|The small end, at the wrist
+Styloid process of the ulna|ulnar styloid process|The point on the little finger side of the wrist
++Medial epicondyle||The bump the ulnar nerve runs behind. Hit it and your hand tingles
++Lateral epicondyle||Where the wrist and finger extensors begin
++Intertubercular groove|bicipital groove; intertubercular sulcus|Holds the long tendon of the biceps
++Radial groove|spiral groove|The radial nerve runs along it
++Lateral border|axillary border; lateral margin|The edge next to the armpit
++Superior angle||The top inner corner of the shoulder blade
++Scapular notch|suprascapular notch|The suprascapular nerve passes through`],
+  bmleg:['mark',`Iliac crest||The top edge of the hip bone, where your hands rest
+Anterior superior iliac spine|asis|The point at the front of the crest. The sartorius begins here
+Anterior inferior iliac spine|aiis|The rectus femoris begins here
+Greater sciatic notch||The sciatic nerve leaves the pelvis here
+Ischial tuberosity||The bone you sit on. The hamstrings begin here
+Ischial spine||A sharp point between the two sciatic notches
+Acetabulum||The deep socket for the head of the femur
+Obturator foramen||The big hole at the front of the hip bone, mostly closed by a membrane
+Pubic symphysis surface|pubic symphysis; symphysis pubis|Where the two hip bones meet at the front
+Auricular surface|sacroiliac joint surface|Where the hip bone meets the sacrum
+Head of the femur|femoral head|The ball of the hip joint
+Neck of the femur|femoral neck|Joins the ball to the shaft. Breaks here are called hip fractures
+Fovea capitis|fovea|The pit on the head, for a small ligament
+Greater trochanter||The big outer bump. Gluteus medius and minimus attach here
+Lesser trochanter||The small inner bump. The iliopsoas attaches here
+Linea aspera||The long ridge down the back, for the adductors and part of the quadriceps
+Medial condyle of the femur|femoral medial condyle|The inner of the two big knobs at the knee
+Lateral condyle of the femur|femoral lateral condyle|The outer of the two big knobs at the knee
+Medial epicondyle of the femur|femoral medial epicondyle|The inner side bump, for the medial collateral ligament
+Lateral epicondyle of the femur|femoral lateral epicondyle|The outer side bump, for the lateral collateral ligament
+Patellar surface|patellar groove|The groove the kneecap slides in
+Medial condyle of the tibia|tibial medial condyle|The inner half of the flat top of the shin bone
+Lateral condyle of the tibia|tibial lateral condyle|The outer half of the flat top of the shin bone
+Tibial tuberosity||The bump below the kneecap, where the patellar ligament attaches
+Medial malleolus||The inner ankle bump
+Head of the fibula|fibular head|The top knob. The common fibular nerve runs just below it
+Lateral malleolus||The outer ankle bump
++Posterior superior iliac spine|psis|Under the dimple at the low back
++Lesser sciatic notch||The small notch below the ischial spine
++Iliac fossa||The smooth inner hollow, for the iliacus
++Pubic tubercle||The inguinal ligament attaches here
++Gluteal tuberosity||The rough patch where part of the gluteus maximus attaches
++Intertrochanteric line||The front ridge between the trochanters, for the iliofemoral ligament
++Intertrochanteric crest||The back ridge between the trochanters
++Intercondylar fossa|intercondylar notch|The gap at the back of the knee, for the cruciate ligaments
++Adductor tubercle||Part of the adductor magnus attaches here
++Anterior border of the tibia|anterior crest; anterior border|The sharp edge you feel down your shin
++Intercondylar eminence||The raised part between the two flat tops
++Calcaneal tuberosity|calcaneal tubercle|The heel. The Achilles tendon attaches here
++Sustentaculum tali||A shelf on the inner side that holds up the talus`],
   mhead:['muscle',`Frontalis|frontal belly; epicranius; occipitofrontalis|^frontal belly of occipitofrontalis$
 Occipitalis|occipital belly|^occipital belly of occipitofrontalis$
 Orbicularis oculi||^orbicularis oculi$
@@ -319,8 +450,10 @@ const COURSES_={
     ['terms','Body plan and terms',['terms'],/anatomical (position|terms|terminology)|directional|body (plan|cavit|organization)|language of anatomy|terminology|organi[sz]ation of the (human )?body|introduction to (the )?(human body|a&p|anatomy)|levels of organi[sz]ation/i,'Body cavities, membranes and homeostasis.'],
     ['cells','Chemistry and cells',[],/chemistry|\bcells?\b(?! respiration)|cytology|membrane (transport|potential)|organelle|\bdna\b|protein synthesis|mitosis|biomolecule/i,'All of it. This is chemistry and biology, not anatomy.'],
     ['tissue','Tissues and skin',[],/tissues?\b(?!.*(skeletal|muscle|nerv))|histolog|integument|\bskin\b/i,'All of it. There is no microscope view of tissue or skin here.'],
-    ['axial','Bones: skull, spine and chest',['axial'],/axial|skull|vertebra|bones? of the (head|face)|thoracic cage|skelet|\bbones?\b|osteology/i,'Bone tissue, bone growth, and bone markings such as the foramen magnum. The coccyx is only in the female body.','Bones and joints'],
-    ['limbs','Bones: arms and legs',['limbs'],/appendicular|pectoral girdle|pelvic girdle|(arm|leg|limb|hand|foot) bones|skelet|\bbones?\b|osteology/i,'Bone markings such as the greater trochanter. Your lab exam will probably ask for these.','Bones and joints'],
+    ['axial','Bones: skull, spine and chest',['axial'],/axial|skull|vertebra|bones? of the (head|face)|thoracic cage|skelet|\bbones?\b|osteology/i,'Bone tissue and bone growth. The coccyx is only in the female body.','Bones and joints'],
+    ['bm1','Bone markings: skull, spine and chest',['bmhead','bmspine'],/axial|skull|vertebra|bones? of the (head|face)|thoracic cage|skelet|bone markings?|\bbones?\b|osteology/i,'Sutures, the sinuses, and telling true, false and floating ribs apart.','Bones and joints'],
+    ['limbs','Bones: arms and legs',['limbs'],/appendicular|pectoral girdle|pelvic girdle|(arm|leg|limb|hand|foot) bones|skelet|\bbones?\b|osteology/i,'How to tell a left bone from a right one.','Bones and joints'],
+    ['bm2','Bone markings: arms and legs',['bmarm','bmleg'],/appendicular|pectoral girdle|pelvic girdle|(arm|leg|limb|hand|foot) bones|skelet|bone markings?|\bbones?\b|osteology/i,'How to tell a left bone from a right one.','Bones and joints'],
     ['joints','Joints and movement',['moves'],/joints?\b|articulation|body movements/i,'Types of joint, and the parts inside a joint.','Bones and joints',['move','Move the joints']],
     ['mhead','Muscles: head, neck and trunk',['mhead'],/muscl|muscular/i,'Muscle tissue and how a muscle contracts (sarcomere, actin, myosin).','Muscles and tendons'],
     ['marm','Muscles: shoulder and arm',['marm'],/muscl|muscular/i,'Muscle tissue and how a muscle contracts.','Muscles and tendons'],
@@ -342,12 +475,12 @@ const COURSES_={
     ['repro','Reproductive system',['male','female'],/reproduct|\bmale\b|\bfemale\b|gonad/i,'The menstrual cycle, sperm and egg production, and hormones over time.','Female organs and breast',['inside','See the organs']],
     ['dev','Pregnancy and development',[],/pregnan|development|embryo|fetal|heredity/i,'All of it.']]},
   gross:{name:'Gross anatomy',who:'Medical, PA, PT and dental school',units:[
-    ['back','Back',['@back'],/\bback\b|vertebral column|suboccipital/i,'Fascia and the layers of the meninges.','Bones and joints',['neuro','Damage the cord and discs']],
-    ['upper','Upper limb',['@upper limb','nerves:arm'],/upper (limb|extremit)|axilla|brachial|forearm|\bhand\b|cubital|\bpalm\b|shoulder|\barm\b/i,'Fascia, compartments and joint ligaments.','Nerves',['cut','Cut a nerve']],
+    ['back','Back',['@back','bmspine'],/\bback\b|vertebral column|suboccipital/i,'Fascia and the layers of the meninges.','Bones and joints',['neuro','Damage the cord and discs']],
+    ['upper','Upper limb',['@upper limb','nerves:arm','bmarm'],/upper (limb|extremit)|axilla|brachial|forearm|\bhand\b|cubital|\bpalm\b|shoulder|\barm\b/i,'Fascia, compartments and joint ligaments.','Nerves',['cut','Cut a nerve']],
     ['thorax','Thorax',['heart','resp','@thorax'],/thorax|thoracic wall|\bheart\b|mediastin|\blungs?\b|\bchest\b/i,'The parts of the mediastinum, pleural reflections and embryology.','Heart and vessels',['inside','See the organs']],
     ['abdomen','Abdomen',['digest','urine','@abdomen'],/abdom|inguinal|peritone|posterior abdominal/i,'Peritoneal folds and spaces, and embryology.','Stomach, bowel and liver',['inside','See the organs']],
-    ['pelvis','Pelvis and perineum',['male','female','@pelvis'],/pelvi|perineum|ischioanal/i,'Fascia, spaces and pelvic ligaments.','Male organs',['inside','See the organs']],
-    ['lower','Lower limb',['@lower limb','nerves:leg'],/lower (limb|extremit)|thigh|gluteal|popliteal|\bfoot\b|\bleg\b/i,'Fascia, compartments and joint ligaments.','Nerves',['cut','Cut a nerve']],
-    ['head','Head and neck',['axial','@head','cranial'],/head (and|&) neck|\bface\b|orbit|infratemporal|pharynx|larynx|oral cavity|nasal cavity|\bskull\b|\bneck\b/i,'Foramina of the skull, sinuses, and the eye and ear.','Eye and ear'],
+    ['pelvis','Pelvis and perineum',['male','female','@pelvis','bone:Hip bone'],/pelvi|perineum|ischioanal/i,'Fascia, spaces and pelvic ligaments.','Male organs',['inside','See the organs']],
+    ['lower','Lower limb',['@lower limb','nerves:leg','bmleg'],/lower (limb|extremit)|thigh|gluteal|popliteal|\bfoot\b|\bleg\b/i,'Fascia, compartments and joint ligaments.','Nerves',['cut','Cut a nerve']],
+    ['head','Head and neck',['axial','bmhead','@head','cranial'],/head (and|&) neck|\bface\b|orbit|infratemporal|pharynx|larynx|oral cavity|nasal cavity|\bskull\b|\bneck\b/i,'Sinuses, and the eye and ear.','Eye and ear'],
     ['neuro','Neuroanatomy',['brain'],/neuroanatomy|\bbrain\b|cranial cavity|central nervous|spinal cord/i,'Most tracts and nuclei by name.','Brain and cord',['neuro','Damage the brain and cord']]]}
 };

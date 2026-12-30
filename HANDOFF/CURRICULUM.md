@@ -22,7 +22,8 @@ A muscle is in the A&P set when at least two of the four lists ask for it. One l
 |---|---|---|
 | Terms, movements | Yes | Body cavities |
 | Chemistry, cells, tissues, skin | No | All |
-| Bones | Every bone but the male coccyx | Bone markings, bone tissue |
+| Bones | Every bone but the male coccyx | Bone tissue |
+| Bone markings | 131, on single bones | Sutures, sinuses, telling left from right |
 | Muscles | Yes, with nerve and action | Contraction |
 | Brain, cranial and spinal nerves | Yes, with injuries | Neurons, meninges, autonomic |
 | Eye and ear | No | All but the eye muscles |
@@ -35,7 +36,10 @@ A muscle is in the A&P set when at least two of the four lists ask for it. One l
 
 ## Gaps, most useful first
 
-1. Bone markings. Published lab guides for these courses ask for many of them (for example Tallahassee Community College).
-2. Eye and ear.
-3. Tissue slides.
-4. Nephron, ECG and muscle contraction.
+1. Eye and ear.
+2. Tissue slides.
+3. Nephron, ECG and muscle contraction.
+
+## How the marking list was made
+
+Compared Mercer County (NJ) 103 lab, the Robinson lab manual on LibreTexts, Northern Virginia (arms and legs only) and East Tennessee State. On by default: asked by at least two. The others are asked by one, or were added because they are common on lab models.

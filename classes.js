@@ -16,13 +16,14 @@ const Classes=(()=>{
   function region(r){
     return Object.keys(M()).filter(m=>{const g=M()[m].region,b=BODY[r];if(!b)return g===r;if(r==='head')return g==='head, neck and trunk'&&!Object.entries(BODY).some(([k,x])=>k!=='head'&&x.test(m));return b.test(m)&&(r!=='abdomen'||!/inferior|superior|capitis|oblique (part|head|aryt)/.test(m))})
       .map(m=>({id:'m:'+m,set:'@',kind:'muscle',n:cap(m),also:[],parts:[m],fact:'',nerve:ok(m,'nerve')?nervesOf(m):[],on:''}))}
-  function itemsOf(u){return u[2].flatMap(s=>s[0]==='@'?region(s.slice(1)):s.startsWith('nerves:')?sets().nerves.filter(x=>(/femoral|obturator|sciatic|tibial|fibular/i.test(x.n))===(s==='nerves:leg')&&!/phrenic/i.test(x.n)):sets()[s])}
+  const MK=['bmhead','bmspine','bmarm','bmleg'],marks=()=>MK.flatMap(k=>sets()[k]),onBone=b=>marks().filter(x=>Marks.get(x.n)?.b===b);
+  function itemsOf(u){return u[2].flatMap(s=>s[0]==='@'?region(s.slice(1)):s.startsWith('bone:')?onBone(s.slice(5)):s.startsWith('nerves:')?sets().nerves.filter(x=>(/femoral|obturator|sciatic|tibial|fibular/i.test(x.n))===(s==='nerves:leg')&&!/phrenic/i.test(x.n)):sets()[s])}
   const muscles=x=>x.parts||(x.parts=Object.keys(M()).filter(m=>x.re.test(m)));
   const action=x=>x.fact||(x.kind==='muscle'&&muscles(x).length===1&&ok(x.parts[0],'action')?cap(M()[x.parts[0]].facts.action):'');
   /* ---------- what the student chose ---------- */
   const me=()=>S.cls,course=()=>COURSES_[me()?.id],unit=id=>course().units.find(u=>u[0]===id),exam=()=>me()?.exams?.[me().at||0];
   const wanted=x=>{const p=me()?.pick?.[x.id];return p===undefined?!x.more:p};
-  const study=u=>itemsOf(u).filter(wanted);
+  const study=u=>u.all?itemsOf(u):itemsOf(u).filter(wanted);
   const kinds=x=>[x.kind==='text'?'':'name',action(x)?'does':'',x.nerve?.length?'nerve':''].filter(Boolean);
   const rec=(x,q)=>S.know?.[x.id+'|'+q];
   const units=()=>(exam()?.units||[]).map(unit).filter(Boolean);
@@ -32,7 +33,7 @@ const Classes=(()=>{
   const when=d=>{const n=days(d);return n===null?'':n<0?'past':n===0?'today':n===1?'tomorrow':'in '+n+' days'};
   /* ---------- screens ---------- */
   const show=h=>{panel.innerHTML=h;panel.scrollTop=0};
-  function rest(){run=null;target=null;Life.on=false;Life.sel=-1;Life.only=null;Life.brainOn(false);setXray([]);recolor();frameRegion('all');anim0Yaw(0)}
+  function rest(){run=null;target=null;Marks.hide();Life.on=false;Life.sel=-1;Life.only=null;Life.brainOn(false);setXray([]);recolor();frameRegion('all');anim0Yaw(0)}
   const full=u=>u[2].length>0;
   function open(){rest();if(!course())return choose();home()}
   function choose(){
@@ -117,16 +118,16 @@ const Classes=(()=>{
     $('clBack').onclick=()=>syllabus();$('clOk').onclick=()=>{const k=[...panel.querySelectorAll('[data-e]:checked')].map(b=>ex[+b.dataset.e]);if(!k.length)return;start(r.id,k);const i=k.findIndex(e=>e.date&&days(e.date)>=0);me().at=Math.max(0,i);save();open()}}
   /* ---------- the quiz ---------- */
   let run=null,target=null,other=null,busy=0;
-  function quiz(us){const all=asks(us),box=c=>rec(c.x,c.q)?.box??-1,d=today(),due=shuffle(all.filter(c=>!rec(c.x,c.q)||rec(c.x,c.q).due<=d)).sort((a,b)=>box(a)-box(b)),q=[],used=new Set();
-    for(const c of[...due,...shuffle(all)]){if(q.length>=10)break;if(!used.has(c.x.id)){used.add(c.x.id);q.push(c)}}run={us,q,i:0,right:0,miss:[]};ask()}
+  function quiz(us,back){const all=asks(us),box=c=>rec(c.x,c.q)?.box??-1,d=today(),due=shuffle(all.filter(c=>!rec(c.x,c.q)||rec(c.x,c.q).due<=d)).sort((a,b)=>box(a)-box(b)),q=[],used=new Set();
+    for(const c of[...due,...shuffle(all)]){if(q.length>=10)break;if(!used.has(c.x.id)){used.add(c.x.id);q.push(c)}}run={us,back,q,i:0,right:0,miss:[]};ask()}
   const PROMPT={name:'What is this?',does:'Which one is it?',nerve:'Which nerve supplies it?'};
   function options(c){
     if(c.q==='nerve'){const r=c.x.nerve[0],near=shuffle([...new Set(Object.values(M()).filter(m=>m.region===M()[c.x.parts[0]].region).flatMap(m=>m.nerve))].filter(n=>!c.x.nerve.includes(n)));return shuffle([r,...near.slice(0,3)])}
-    const good=x=>x.n!==c.x.n&&x.kind===c.x.kind&&x.set===c.x.set&&!(c.q==='does'&&(action(x)===action(c.x)||!action(x)))&&!clash(x,c.x),same=shuffle(itemsOf(c.u).filter(good)),far=shuffle(run.us.flatMap(itemsOf).filter(x=>x.n!==c.x.n&&x.kind===c.x.kind&&!clash(x,c.x)&&!same.some(y=>y.n===x.n)));
+    const good=x=>x.n!==c.x.n&&x.kind===c.x.kind&&x.set===c.x.set&&!(c.q==='does'&&(action(x)===action(c.x)||!action(x)))&&!clash(x,c.x),near=itemsOf(c.u).filter(good),b=c.x.kind==='mark'?Marks.get(c.x.n)?.b:0,same=b?[...shuffle(near.filter(x=>Marks.get(x.n)?.b===b)),...shuffle(near.filter(x=>Marks.get(x.n)?.b!==b))]:shuffle(near),far=shuffle(run.us.flatMap(itemsOf).filter(x=>x.n!==c.x.n&&x.kind===c.x.kind&&!clash(x,c.x)&&!same.some(y=>y.n===x.n)));
     return shuffle([...new Set([c.x.n,...same.map(x=>x.n),...far.map(x=>x.n)])].slice(0,4))}
   /** Two names for one region would make two right answers: atlas and cervical vertebrae, precentral gyrus and frontal lobe. */
   function clash(a,b){if(!a.re||!b.re||a.kind!==b.kind)return false;const p=places(a),q=new Set(places(b));return p.some(k=>q.has(k))}
-  function places(x){if(x._p)return x._p;let r=[];if(x.kind==='bone')P.parts.forEach((p,k)=>{if(p.k==='bone'&&x.re.test(p.n))r.push(k)});else if(x.kind==='muscle')r=muscles(x).flatMap(m=>muscleParts[m]||[]);else if(x.kind==='nerve')P.parts.forEach((p,k)=>{if(p.k==='nerve'&&x.re.test(p.nv))r.push(k)});
+  function places(x){if(x._p)return x._p;let r=[];if(x.kind==='mark')return Marks.get(x.n)?[x.n]:[];if(x.kind==='bone')P.parts.forEach((p,k)=>{if(p.k==='bone'&&x.re.test(p.n))r.push(k)});else if(x.kind==='muscle')r=muscles(x).flatMap(m=>muscleParts[m]||[]);else if(x.kind==='nerve')P.parts.forEach((p,k)=>{if(p.k==='nerve'&&x.re.test(p.nv))r.push(k)});
     else if(x.kind==='brain'){if(!NJ)return[];NJ.parts.forEach((p,k)=>{if(x.re.test(p.n))r.push(k)})}else if(x.kind==='organ'){if(!Life.data)return[];Life.data.parts.forEach(p=>{if(x.re.test(p.n)&&(x.on==='artery'?p.s==='artery':x.on==='vein'?p.s==='vein':x.on==='heart'?true:!['artery','vein'].includes(p.s)))r.push(p.k)})}
     return x._p=r}
   async function ask(){
@@ -135,26 +136,28 @@ const Classes=(()=>{
     if(['brain','organ'].includes(c.x.kind)&&(!Life.data||(c.x.kind==='brain'&&!NEU)))show(head+'<p class="note">Loading the inside of the body (once)…</p>');
     try{await ready(c.x)}catch(e){console.error(e);if(mine===busy&&view==='class')show('<h2>Could not load this part</h2><p>Reconnect and try again.</p>');return}if(mine!==busy||view!=='class'||!run)return;const os=options(c);
     show(head+`<h2 id="clQ">${PROMPT[c.q]}</h2>${c.q==='does'?`<p class="big">${esc(action(c.x))}</p>`:c.q==='nerve'?`<p class="big">${esc(c.x.n)}</p>`:'<p class="note">The part in blue-green. Turn the body to see it better.</p>'}<div id="clOpts">${os.map(o=>`<button class="btn opt" data-o="${esc(o)}">${esc(cap(o))}</button>`).join('')}</div><div id="clFb" role="status"></div>`);
-    $('clStop').onclick=()=>open();if(c.q!=='does')light(c.x);else{target=null;setXray([]);Life.on=false;Life.brainOn(false);recolor()}
+    $('clStop').onclick=()=>finish();if(c.q!=='does')light(c.x);else{target=null;setXray([]);Life.on=false;Life.brainOn(false);Marks.hide();recolor()}
     panel.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>answer(c,b))}
   function answer(c,b){
     const right=c.q==='nerve'?c.x.nerve[0]:c.x.n,yes=b.dataset.o===right,k=c.x.id+'|'+c.q,r=(S.know??={})[k]??={box:0,seen:0,right:0};
     r.seen++;r.box=yes?Math.min(5,r.box+1):0;r.due=today()+(yes?BOX[r.box]:0);if(yes){r.right++;run.right++}else run.miss.push(c);save();
     panel.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===right)x.classList.add('right');else if(x===b)x.classList.add('wrong')});
-    const w=!yes&&c.q!=='nerve'?run.us.flatMap(itemsOf).find(x=>x.n===b.dataset.o&&x.kind===c.x.kind):null,two=w&&!['text','brain','organ'].includes(c.x.kind);   // red is only drawn on bones, muscles and nerves
+    const w=!yes&&c.q!=='nerve'?run.us.flatMap(itemsOf).find(x=>x.n===b.dataset.o&&x.kind===c.x.kind):null,two=w&&!['text','brain','organ'].includes(c.x.kind)&&(c.x.kind!=='mark'||Marks.get(w.n)?.b===Marks.get(c.x.n).b);   // red is only drawn on bones, muscles and nerves
     if(w){const p=[c.x.n,w.n].sort().join(' / ');(S.mix??={})[p]=(S.mix[p]||0)+1;save()}
-    $('clFb').innerHTML=`<h3>${yes?'Yes':'Not quite'}</h3>${c.q!=='does'&&action(c.x)?`<p><b>${esc(c.x.n)}:</b> ${esc(action(c.x))}</p>`:''}${w&&action(w)?`<p><b>${esc(w.n)}:</b> ${esc(action(w))}</p>`:''}${two?`<p class="note">Blue-green is the ${esc(c.x.n)}. Red is the ${esc(w.n)}, which you picked.</p>`:''}<button class="btn primary" id="clNext">Next</button>`;
+    $('clFb').innerHTML=`<h3>${yes?'Yes':'Not quite'}</h3>${c.q!=='does'&&action(c.x)?`<p><b>${esc(c.x.n)}:</b> ${esc(action(c.x))}</p>`:''}${w&&action(w)?`<p><b>${esc(w.n)}:</b> ${esc(action(w))}</p>`:''}${two?`<p class="note">Blue-green is the ${esc(c.x.n)}. Red is the ${esc(w.n)}, which you picked.${c.x.kind==='mark'?' Turn the bone if you cannot see both.':''}</p>`:''}<div class="row"><button class="btn primary" id="clNext">Next</button>${c.x.kind==='mark'?'<button class="btn" id="clWhole">Show on the skeleton</button>':''}</div>`;if($('clWhole'))$('clWhole').onclick=()=>{Marks.whole=!Marks.whole;$('clWhole').textContent=Marks.whole?'Show the bone alone':'Show on the skeleton'};
     if(c.x.kind!=='text')light(c.x,two?w:null);$('clNext').onclick=()=>{run.i++;ask()};$('clNext').scrollIntoView({block:'nearest'})}
   function done(){const m=run.miss,r=run,us=r.us;rest();
     show(`<h2 id="clDone">${r.right} of ${r.q.length}</h2><p>${m.length?'The ones you missed come back first.':'All of them.'}</p>${m.length?'<ul class="steps">'+m.map(c=>`<li><b>${esc(c.x.n)}</b>${c.q==='nerve'?': '+esc(c.x.nerve[0]):action(c.x)?': '+esc(action(c.x)):''}</li>`).join('')+'</ul>':''}<div class="row"><button class="btn primary" id="clMore">Ten more</button><button class="btn" id="clBack">Done</button></div>`);
-    $('clMore').onclick=()=>quiz(us);$('clBack').onclick=()=>open()}
+    $('clMore').onclick=()=>quiz(us,r.back);$('clBack').onclick=()=>{run=r;finish()}}
+  function finish(){const b=run?.back;if(b)b();else open()}
   /* ---------- showing it on the body ---------- */
   let was=null;
-  async function ready(x){if(x.kind==='brain'||x.kind==='organ')await Life.load();if(x.kind==='brain')await loadNeuro();
+  async function ready(x){if(x.kind==='mark')return Marks.load();if(x.kind==='brain'||x.kind==='organ')await Life.load();if(x.kind==='brain')await loadNeuro();
     if(x.on==='f'&&Body.state.sex!=='f'){was??=Body.state.sex;await Body.set({sex:'f'})}else if(x.on!=='f'&&was){const w=was;was=null;await Body.set({sex:w})}}
-  async function leave(){busy++;run=null;target=other=null;Life.only=null;Life.sel=-1;if(was){const w=was;was=null;await Body.set({sex:w})}}
+  async function leave(){busy++;run=null;Marks.hide();target=other=null;Life.only=null;Life.sel=-1;if(was){const w=was;was=null;await Body.set({sex:w})}}
   function light(x,y){
     target=x;other=y||null;const k=x.kind,L=places(x);Life.brainOn(false);
+    if(k==='mark'){Life.on=false;setXray([]);const m=Marks.get(x.n);return Marks.show(m.b,m,y&&Marks.get(y.n))}Marks.hide();
     if(k==='organ'||k==='brain'){
       const own=new Set([...L,...(y&&k==='organ'?places(y):[])]);setXray([]);Life.on=true;Life.cuts=[];
       Life.only=k==='brain'?()=>false:p=>Life.sexOk(p)&&(own.has(p.k)||(x.on==='artery'?p.s==='heart'||(p.s==='artery'&&!/branch|cerebral|temporal|parietal|sulcus|choroid/i.test(p.n)):x.on==='vein'?p.s==='heart'||p.s==='vein':x.on==='heart'?p.s==='heart'||/ascending aorta|pulmonary trunk|vena cava|arch of aorta/i.test(p.n):['organ','airway','lung'].includes(p.s)));
@@ -177,5 +180,5 @@ const Classes=(()=>{
   function core(){if(!me()||me().id==='gross')return null;const o=new Set();for(const s of['mhead','marm','mleg'])for(const x of sets()[s])if(wanted(x))muscles(x).forEach(m=>o.add(m));return o}
   function tile(){                                      // the line on the Study screen
     if(!course())return['Set up my class','Pick your course, or drop in your syllabus'];const e=exam(),[a,b]=known(units());return[course().name+': '+e.name,[e.date&&days(e.date)>=0?cap(when(e.date)):'',b?a+' of '+b+' known':'Choose topics'].filter(Boolean).join(', ')]}
-  return{open,leave,color,core,tile,parse,find,date,sets,itemsOf,places,action,quiz,light,ready,asks,get run(){return run},get target(){return target}};
+  return{open,leave,color,core,tile,parse,find,date,sets,itemsOf,places,action,quiz,light,ready,asks,marks,get run(){return run},get target(){return target}};
 })();

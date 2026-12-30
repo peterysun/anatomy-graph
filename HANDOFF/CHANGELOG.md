@@ -1,5 +1,15 @@
 # Changelog
 
+## Bone markings, 2026-12-30
+
+- 131 markings on 25 bones (one is a skull base made of four, for the holes between bones). Study > Bone markings, or tap a bone in Body, or search a name.
+- Each bone is shown alone from a sharper model, with the marking lit and turned to face the student. Show on the skeleton puts it back in place.
+- A quiz per bone. Two new units in A&P I, and markings added to the gross anatomy regions. A teacher's list can now include markings.
+- A marking is on by default when at least two of four college lists ask for it. The rest are there to tick.
+- New files: marks.js, bones.json, bones.bin (4.5 MB, downloaded on first use). Made by build/marks.py and build/marks_list.py.
+- Positions: 105 are Z-Anatomy points or built from them. The other 26 were placed from the shape of the bone. Every one was looked at in a picture. No clinician has reviewed them.
+- Remove: delete those files and the mentions of Marks in index.html, shell.js, classes.js, courses.js and sw.js.
+
 ## My class, 2026-12-29
 
 - Checked the app against real course schedules. Results and sources: [CURRICULUM.md](CURRICULUM.md).

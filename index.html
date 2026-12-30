@@ -69,7 +69,7 @@
 <script src="inside.js"></script>
 <script src="needle.js"></script>
 <script src="scan.js"></script>
-<script src="courses.js"></script>
+<script src="marks.js"></script><script src="courses.js"></script>
 <script src="classes.js"></script>
 <script src="dissect.js"></script>
 <script src="ask.js"></script>
@@ -213,7 +213,7 @@ async function load(){
 const NERVE=[236,201,96,255],NDIM=[120,104,60,255],CTX=[84,66,60,255],BONE=[226,214,194,255],MUS=[176,74,62,255],DIM=[92,62,56,255],SIB=[200,120,88,255],HID=[0,0,0,0],SEL=[232,147,90,255],BAD=[226,90,79,255],GOOD=[95,191,134,255];
 let showMus=true,apaint=()=>null,SKULLZ=1e9,paint=()=>null, npaint=()=>null, showBones=true, showCtx=true, showNerves=true, region='upper limb', ctxSel=-1;
 function partColor(k){
-  const p=P.parts[k];if(view==='class')return Classes.color(k,p);if(view==='quiz'&&Practical.live){const c=Practical.color(k,p);if(c)return c}if(HLB.has(k))return view==='explore'?SEL:BAD;if(Shell.mask(k,p)||Dissect.maskA(p))return HID;if(Body.female&&p.k==='bone'&&/hip bone|^sacrum|coccyx/i.test(p.n))return HID;if(view==='inside'&&Inside.mask(p))return HID;if(view==='connect'&&Connect.mask(p))return HID;if(view==='needle'&&Needle.armOff&&Needle.inArm(p))return HID;if(view==='cut'&&cutMode==='artery'&&Inside.maskBlood(p))return HID;
+  const p=P.parts[k];if(Marks.on)return Marks.color(k,p);if(view==='class')return Classes.color(k,p);if(view==='quiz'&&Practical.live){const c=Practical.color(k,p);if(c)return c}if(HLB.has(k))return view==='explore'?SEL:BAD;if(Shell.mask(k,p)||Dissect.maskA(p))return HID;if(Body.female&&p.k==='bone'&&/hip bone|^sacrum|coccyx/i.test(p.n))return HID;if(view==='inside'&&Inside.mask(p))return HID;if(view==='connect'&&Connect.mask(p))return HID;if(view==='needle'&&Needle.armOff&&Needle.inArm(p))return HID;if(view==='cut'&&cutMode==='artery'&&Inside.maskBlood(p))return HID;
   if(p.k==='artery'&&Life.on&&!/carotid|facial|temporal|maxillary|occipital|labial|angular|submental|alveolar|mylohyoid|meningeal|supra-orbital|supratrochlear|pharyngeal|lingual/i.test(p.n))return HID;if(p.k==='artery')return showArt||view==='inside'?(apaint(p.ar)||ARTC):HID;
   if(view==='neuro'&&p.c[2]>SKULLZ&&(p.k==='bone'?!/vertebra/i.test(p.n):(p.k!=='muscle'||!lesion||!lesion.R.hit.has(k))))return HID;
   if(p.k==='bone') return showBones?BONE:HID;
@@ -246,7 +246,7 @@ function matrices(){
 }
 /* a soft shadow under the feet, so the body stands somewhere */
 let FL=null;
-function drawFloor(){
+function drawFloor(){if(Marks.on)return;
   if(!FL){const mk=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);return x},p=gl.createProgram();
     gl.attachShader(p,mk(gl.VERTEX_SHADER,`#version 300 es
 uniform mat4 VP; uniform vec3 o; out vec2 q; void main(){q=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;gl_Position=VP*vec4(o+vec3(q*620.,0.),1.);}`));
@@ -259,7 +259,7 @@ function draw(mode){
   gl.viewport(0,0,cv.width,cv.height);mode===1?gl.clearColor(0,0,0,0):gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
   gl.useProgram(prog);gl.uniformMatrix4fv(U.VP,false,VP);gl.uniform3fv(U.lo,P.lo);gl.uniform1f(U.sc,P.sc);gl.uniform3fv(U.eye,eye);gl.uniform1i(U.mode,mode);gl.uniform1f(U.look,LOOK);gl.uniform3f(U.ld,Math.sin(cam.yaw),-Math.cos(cam.yaw),Math.max(-1,Math.min(1,(cam.pitch+.6)*4)));gl.uniformMatrix4fv(U.J,false,Move.J);Shape.uniforms(U);gl.uniform1f(U.fem,Body.female?1:0);gl.vertexAttrib3f(5,0,0,0);gl.vertexAttribI4ui(7,0,0,0,0);gl.vertexAttrib1f(8,0);gl.vertexAttrib1f(6,0);gl.vertexAttrib1f(9,0);
   if(mode===0){drawFloor();gl.useProgram(prog)}gl.uniform1f(U.ov,0);const cover=Skin.isPlain()&&!Needle.armOff;gl.bindVertexArray(VAO);if(!cover)LOD.draw(mode);
-  drawNeuro(mode);if(!cover)Life.draw(mode);Skin.draw(mode,false);
+  drawNeuro(mode);if(!cover)Life.draw(mode);Skin.draw(mode,false);if(mode===0)Marks.draw();
   // X-ray overlay: redraw the focused muscles over everything, semi-transparent (skipped in the picking pass)
   if(mode===0&&xray.length){gl.clear(gl.DEPTH_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1f(U.ov,.72);
     const mk=xray.filter(k=>!['nerve','artery'].includes(P.parts[k].k)),nk=xray.filter(k=>['nerve','artery'].includes(P.parts[k].k));
@@ -350,15 +350,15 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setView(b.dataset.v))
 const COURSES=new Set(['nursing','premed','pa']);
 $('track').onchange=e=>{S.track=e.target.value;if(COURSES.has(S.track))S.course=S.track;save();buildCards();if(S.track==='mine')return setView('deck');if(S.track==='cases')return setView('quiz');if(view==='quiz')nextCard();else if(view==='progress')renderProgress()};
 function setView(v){Ask.close();
-  if(view==='connect'&&v!=='connect')Connect.leave();if(view==='class'&&v!=='class')Classes.leave();if(v!=='quiz')group=null;
+  if(view==='connect'&&v!=='connect')Connect.leave();if(view==='class'&&v!=='class')Classes.leave();if(view==='marks'&&v!=='marks')Marks.hide();if(v!=='quiz')group=null;
   if(v==='explore'&&['daily','quiz','compare','connect'].includes(view)){stopCamera();frameRegion('all');anim0Yaw(0);cam.pitch=.12}
   if(Dissect.cutting)Dissect.stop(true);Dissect.endAttach();if(view==='scan'&&v!=='scan')frameRegion('all');if(!['cut','move'].includes(v))Injury.choose(null);Life.on=false;Life.cuts=[];Life.brainOn(false);if(view==='needle'&&v!=='needle')Needle.leave();Body.close();Vascular.reset();Skin.off();Move.stop();Practical.stop();if(v!=='slices')SliceTools.leave();view=v;panel.scrollTop=0;if(pathVAO){gl.deleteVertexArray(pathVAO.vao);pathVAO=null}sel=null;cutN=null;cutA=null;HLB=new Set();apaint=()=>null;if(v!=='cut')showArt=false;
-  ({localize:Localize.open,deck:()=>Deck.open(),inside:Inside.open,needle:Needle.open,scan:Scan.open,explore:renderExplore,cut:renderCut,quiz:()=>{nextCard()},neuro:()=>{renderNeuro().then(aimNeuro)},move:()=>Move.open(),slices:renderSlices,progress:renderProgress,compare:()=>{},connect:()=>{},daily:Daily.open,class:Classes.open,practice:Shell.practice})[v]();Shell.sync()}
+  ({localize:Localize.open,deck:()=>Deck.open(),inside:Inside.open,needle:Needle.open,scan:Scan.open,explore:renderExplore,cut:renderCut,quiz:()=>{nextCard()},neuro:()=>{renderNeuro().then(aimNeuro)},move:()=>Move.open(),slices:renderSlices,progress:renderProgress,compare:()=>{},connect:()=>{},daily:Daily.open,class:Classes.open,marks:Marks.open,practice:Shell.practice})[v]();Shell.sync()}
 function onTap(k){
   if($('intro')||$('difference'))return;
   if(view==='connect'){const p=P.parts[k],n=p?.m||p?.nv;if(n&&!(p.m&&!M()[n]))Connect.go({kind:p.m?'muscle':'nerve',name:n});return}
   if(view==='daily')return Daily.tap(P.parts[k]?.m);
-  if(view==='scan'||view==='class')return;
+  if(view==='scan'||view==='class'||view==='marks')return;
   if(view==='inside')return Inside.tap(k);
   if(view==='cut'&&cutMode==='artery'&&k>=30000&&k<50000)return Inside.tapBlood(k-30000,tapXY[0],tapXY[1]);
   if(Skin.isMap()){if(k>=50000)Skin.tap(k);return}
@@ -372,7 +372,7 @@ function onTap(k){
     panel.insertAdjacentHTML('afterbegin',`<div class="fact" style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px"><b style="min-width:0">${esc(p.n)}</b><div class="note">Shown for context only; not in the deck yet.</div></div>`);return}
   if(view==='deck'||view==='localize')return;
   if(p&&p.k==='nerve'){if(view==='quiz')return;const at=Ray.at(tapXY[0],tapXY[1]);setView('cut');Injury.choose(p.nv,Injury.nearest(p.nv,at));selectNerve(p.nv);return}
-  ctxSel=-1;if(!p||!p.m){if(view==='explore'){sel=null;renderExplore()}return}
+  ctxSel=-1;if(!p||!p.m){if(view==='explore'){sel=null;renderExplore();const b=p&&p.k==='bone'&&Marks.of(p.n);if(b){panel.insertAdjacentHTML('afterbegin',`<div class="ref" id="bnTop"><b>${esc(cap(p.n))}</b><div class="row"><button class="btn primary" id="bnMarks">See its markings</button></div></div>`);panel.scrollTop=0;$('bnMarks').onclick=()=>Marks.go(b)}}return}
   if(view==='practice'){setView('explore');sel=p.m;renderExplore();focusMuscle(p.m)}
   else if(view==='explore'){sel=p.m;renderExplore();focusMuscle(p.m)}
   else if(view==='quiz'&&quiz&&quiz.type==='tap'&&!quiz.done)answerTap(p.m);
